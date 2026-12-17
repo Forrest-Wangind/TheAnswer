@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "复用自 workspace/讲法卡片_字段结构与种子库模板.md，字段裁剪为具象化所需最小集",
+    "updated_at": "2026-12-15",
+    "note": "hook_one_liner 是具象化的灵魂字段：把抽象词挂到受众先备认知上"
+  },
+  "cards": [
+    {
+      "card_id": "card_king_001",
+      "word": "king",
+      "word_zh": "国王",
+      "domain": "英语",
+      "theme": [
+        "故事",
+        "动物"
+      ],
+      "sentence_pattern": "The lion is the king of the jungle.",
+      "hook_type": "类比映射",
+      "hook_one_liner": "狮子是丛林之王——它一吼，大家都听它的。",
+      "hook_explain": "孩子已认识狮子、知道狮子很威风，把 king 挂到『说了算的那一个』上，比『戴皇冠的人』更具体。",
+      "age_band": [
+        "3-4",
+        "5-6",
+        "7-8"
+      ],
+      "prior_knowledge": [
+        "认识狮子",
+        "知道丛林/森林"
+      ],
+      "story_scene": "丛林中央的大石头上，狮子昂头站着，小动物们仰头看它。",
+      "close_up_shot": "狮子头顶那顶金王冠的特写：三只尖角、镶着宝石，狮子一昂头王冠晃了一下",
+      "teaching_beats": [
+        "领读 king 3 遍",
+        "齐念 The lion is the king 3 遍",
+        "留 3 拍等孩子开口",
+        "否定练习：Is the monkey the king? — No!"
+      ],
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "3D卡通",
+        "duration_sec": 15,
+        "ratio": "16:9"
+      }
+    },
+    {
+      "card_id": "card_queen_002",
+      "word": "queen",
+      "word_zh": "王后/女王",
+      "domain": "英语",
+      "theme": [
+        "故事",
+        "家庭"
+      ],
+      "sentence_pattern": "The queen wears a beautiful crown.",
+      "hook_type": "生活场景",
+      "hook_one_liner": "王后就是故事里戴漂亮皇冠、住在城堡里的那位女士。",
+      "hook_explain": "孩子听过童话里的王后，用『戴皇冠、住城堡』这个已有画面锚定 queen。",
+      "age_band": [
+        "3-4",
+        "5-6",
+        "7-8"
+      ],
+      "prior_knowledge": [
+        "听过灰姑娘/白雪公主等童话",
+        "知道皇冠"
+      ],
+      "story_scene": "城堡里，一位戴金色皇冠的女士站在窗边微笑。",
+      "close_up_shot": "女士头上那顶金色皇冠的特写：圆环上镶着一圈亮亮的宝石",
+      "teaching_beats": [
+        "领读 queen 3 遍",
+        "齐念 The queen wears a crown 3 遍",
+        "对比：king(国王) 和 queen(王后)"
+      ],
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "绘本风",
+        "duration_sec": 12,
+        "ratio": "16:9"
+      }
+    },
+    {
+      "card_id": "card_spring_003",
+      "word": "春天",
+      "word_zh": "春天",
+      "domain": "语文",
+      "theme": [
+        "自然",
+        "季节"
+      ],
+      "sentence_pattern": "春天来了，小草从土里探出头来。",
+      "hook_type": "生活场景",
+      "hook_one_liner": "春天就是天气变暖、小草发芽、花儿开放的时候。",
+      "hook_explain": "孩子在生活中见过小草发芽，把『春天』挂到可观察的自然现象上。",
+      "age_band": [
+        "3-4",
+        "5-6",
+        "7-8"
+      ],
+      "prior_knowledge": [
+        "见过小草/花",
+        "感受过冷和热"
+      ],
+      "story_scene": "阳光下的草地，嫩绿的小芽和几朵小花。",
+      "close_up_shot": "刚钻出土的小嫩芽特写：两片卷着的绿色小叶子上还挂着露珠",
+      "teaching_beats": [
+        "读出句子",
+        "找一找图里哪里有春天",
+        "说一句自己见过的春天"
+      ],
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "绘本风",
+        "duration_sec": 12,
+        "ratio": "16:9"
+      }
+    },
+    {
+      "card_id": "card_metaphor_004",
+      "word": "比喻",
+      "word_zh": "比喻",
+      "domain": "语文",
+      "theme": [
+        "修辞",
+        "语文"
+      ],
+      "sentence_pattern": "弯弯的月亮像小船。",
+      "hook_type": "类比映射",
+      "hook_one_liner": "比喻就是说『A 像 B』——把月亮说成小船，因为你觉得它们长得像。",
+      "hook_explain": "孩子熟悉小船和月亮的外形，用『像』字句把抽象的修辞变成可理解的比较。",
+      "age_band": [
+        "5-6",
+        "7-8"
+      ],
+      "prior_knowledge": [
+        "认识月亮",
+        "认识小船",
+        "理解『像』"
+      ],
+      "story_scene": "夜空里弯弯的月亮，旁边画一只小船作对照。",
+      "close_up_shot": "弯弯的月亮特写：细细的月牙像一只两头翘起来的小船",
+      "teaching_beats": [
+        "读句子",
+        "找出 A 和 B",
+        "自己说一个『像』的句子"
+      ],
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "绘本风",
+        "duration_sec": 15,
+        "ratio": "16:9"
+      }
+    },
+    {
+      "card_id": "card_bigsmall_005",
+      "word": "big",
+      "word_zh": "大/小",
+      "domain": "英语",
+      "theme": [
+        "对比反义",
+        "形容词"
+      ],
+      "sentence_pattern": "The elephant is big, the mouse is small.",
+      "hook_type": "对比反义",
+      "hook_one_liner": "大象很大，老鼠很小——big 是大，small 是小，比一比就记住了。",
+      "hook_explain": "孩子对大象/老鼠的体型差有直观印象，用反义对比锚定两个词。",
+      "age_band": [
+        "3-4",
+        "5-6",
+        "7-8"
+      ],
+      "prior_knowledge": [
+        "认识大象和老鼠"
+      ],
+      "story_scene": "大象和老鼠站在一起对比体型。",
+      "close_up_shot": "大象的大脚掌和小老鼠的小爪子的对比特写",
+      "teaching_beats": [
+        "领读 big/small",
+        "指出图里大的和小的",
+        "找家里的大小对比"
+      ],
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "3D卡通",
+        "duration_sec": 12,
+        "ratio": "16:9"
+      }
+    },
+    {
+      "card_id": "card_equivalent_006",
+      "word": "等量代换",
+      "word_zh": "等量代换",
+      "domain": "数学",
+      "theme": [
+        "数学",
+        "思维"
+      ],
+      "sentence_pattern": "1个西瓜 = 4个苹果，那么2个西瓜 = 8个苹果。",
+      "hook_type": "生活场景",
+      "hook_one_liner": "一个西瓜能换四个苹果，两个西瓜就能换八个——一样重就能互相换。",
+      "hook_explain": "孩子对『换东西』有生活经验，用等价替换的具体情境解释抽象概念。",
+      "age_band": [
+        "7-8"
+      ],
+      "prior_knowledge": [
+        "会数数",
+        "理解『一样多』"
+      ],
+      "story_scene": "天平上，一个西瓜和四个苹果平衡。",
+      "close_up_shot": "天平正中间指针指向刻度的特写：指针稳稳停在正中央",
+      "teaching_beats": [
+        "看天平",
+        "说出替换关系",
+        "做一道同类题"
+      ],
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "3D卡通",
+        "duration_sec": 15,
+        "ratio": "16:9"
+      }
+    }
+  ]
+}

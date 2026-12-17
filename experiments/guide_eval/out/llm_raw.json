@@ -1,0 +1,282 @@
+[
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e01",
+  "cause": "comprehension",
+  "obstacle": "没读懂题目要求",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "题目要求填的是国王，不是女王哦。",
+   "ask": "你觉得填什么更好呢？",
+   "check": "读题目要求，再想想填什么合适。"
+  },
+  "raw": "{\"cause\": \"comprehension\", \"obstacle\": \"没读懂题目要求\", \"say\": \"题目要求填的是国王，不是女王哦。\", \"ask\": \"你觉得填什么更好呢？\", \"check\": \"读题目要求，再想想填什么合适。\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e02",
+  "cause": "word_confusion",
+  "obstacle": "没看清题目要求，只看到两个眼睛",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你仔细看看题目，是不是有两个东西？",
+   "ask": "是不是有两个东西？",
+   "check": "数数看，是不是两个？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清题目要求，只看到两个眼睛\", \"say\": \"你仔细看看题目，是不是有两个东西？\", \"ask\": \"是不是有两个东西？\", \"check\": \"数数看，是不是两个？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e03",
+  "cause": "spelling_phonics",
+  "obstacle": "写错字母 e",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是字母写错了？",
+   "ask": "是不是字母 e 写错了？",
+   "check": "数一数，是不是把 e 写少了？"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"写错字母 e\", \"say\": \"是不是字母写错了？\", \"ask\": \"是不是字母 e 写错了？\", \"check\": \"数一数，是不是把 e 写少了？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e04",
+  "cause": "comprehension",
+  "obstacle": "没读懂题目要求，或没抓住题干里的线索",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "题目是要填妈妈，你填的是爸爸，是不是没读懂？",
+   "ask": "题目是要填妈妈，你填的是爸爸，是不是没读懂？",
+   "check": "读题目，是不是填妈妈"
+  },
+  "raw": "{\"cause\": \"comprehension\", \"obstacle\": \"没读懂题目要求，或没抓住题干里的线索\", \"say\": \"题目是要填妈妈，你填的是爸爸，是不是没读懂？\", \"ask\": \"题目是要填妈妈，你填的是爸爸，是不是没读懂？\", \"check\": \"读题目，是不是填妈妈\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e05",
+  "cause": "word_confusion",
+  "obstacle": "没看清题目要求，或没抓住题干里的线索",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是你没看清题目要求，或者没抓住题干里的线索？",
+   "ask": "是不是你把 banana 看成 apple 了？",
+   "check": "读一读题目，是不是把 banana 看成 apple 了？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清题目要求，或没抓住题干里的线索\", \"say\": \"是不是你没看清题目要求，或者没抓住题干里的线索？\", \"ask\": \"是不是你把 banana 看成 apple 了？\", \"check\": \"读一读题目，是不是把 banana 看成 apple 了？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e06",
+  "cause": "grammar_form",
+  "obstacle": "时态混淆",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你是不是把have和has搞混了？",
+   "ask": "have和has的区别是什么？",
+   "check": "你还会说have a book吗？"
+  },
+  "raw": "{\"cause\": \"grammar_form\", \"obstacle\": \"时态混淆\", \"say\": \"你是不是把have和has搞混了？\", \"ask\": \"have和has的区别是什么？\", \"check\": \"你还会说have a book吗？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e07",
+  "cause": "word_confusion",
+  "obstacle": "没看清题目要求，或没抓住题干里的线索",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是你看到的题目要求是鼻子，你写的是嘴巴？",
+   "ask": "你觉得是鼻子还是嘴巴？",
+   "check": "你说说你看到的题目要求是什么？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清题目要求，或没抓住题干里的线索\", \"say\": \"是不是你看到的题目要求是鼻子，你写的是嘴巴？\", \"ask\": \"你觉得是鼻子还是嘴巴？\", \"check\": \"你说说你看到的题目要求是什么？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e08",
+  "cause": "spelling_phonics",
+  "obstacle": "没看到单词的首字母是辅音",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是你看到的单词拼写错了？",
+   "ask": "是不是你看到的单词首字母是辅音？",
+   "check": "数数看，是不是苹果前面应该用an？"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"没看到单词的首字母是辅音\", \"say\": \"是不是你看到的单词拼写错了？\", \"ask\": \"是不是你看到的单词首字母是辅音？\", \"check\": \"数数看，是不是苹果前面应该用an？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e09",
+  "cause": "word_confusion",
+  "obstacle": "混淆了on和in的位置概念",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你是不是把猫放在了盒子里？",
+   "ask": "你觉得猫应该在盒子里的哪个位置？",
+   "check": "你能不能在纸上画一下猫在盒子里的位置？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"混淆了on和in的位置概念\", \"say\": \"你是不是把猫放在了盒子里？\", \"ask\": \"你觉得猫应该在盒子里的哪个位置？\", \"check\": \"你能不能在纸上画一下猫在盒子里的位置？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "e10",
+  "cause": "word_confusion",
+  "obstacle": "混淆角色/部位/方位边界",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你是不是把Who和What弄混了？",
+   "ask": "What是问名字的词，Who是问人的词，对吗？",
+   "check": "试着用What问一下你的名字，看看对不对？"
+  },
+  "raw": "{\n  \"cause\": \"word_confusion\",\n  \"obstacle\": \"混淆角色/部位/方位边界\",\n  \"say\": \"你是不是把Who和What弄混了？\",\n  \"ask\": \"What是问名字的词，Who是问人的词，对吗？\",\n  \"check\": \"试着用What问一下你的名字，看看对不对？\"\n}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z01",
+  "cause": "word_confusion",
+  "obstacle": "没看清‘日’加一笔变成‘目’，混淆了‘田’",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你加笔画变成的字不对哦，仔细看看吧。",
+   "ask": "你加笔画变成的字是田吗？",
+   "check": "你加笔画变成的字是目吗？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清‘日’加一笔变成‘目’，混淆了‘田’\", \"say\": \"你加笔画变成的字不对哦，仔细看看吧。\", \"ask\": \"你加笔画变成的字是田吗？\", \"check\": \"你加笔画变成的字是目吗？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z02",
+  "cause": "word_confusion",
+  "obstacle": "没看清部首是女不是马",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是部首是马呀？看看是不是错了？",
+   "ask": "部首是女对吗？",
+   "check": "部首是女对吗？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清部首是女不是马\", \"say\": \"是不是部首是马呀？看看是不是错了？\", \"ask\": \"部首是女对吗？\", \"check\": \"部首是女对吗？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z03",
+  "cause": "word_confusion",
+  "obstacle": "没看清题目要求，或没抓住题干里的线索",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "题目问的是大字的反义词，你写的是多字，不是反义词啊。",
+   "ask": "大字的反义词是什么？",
+   "check": "你再仔细看看题目，大字的反义词是什么？"
+  },
+  "raw": "{\n\"cause\": \"word_confusion\",\n\"obstacle\": \"没看清题目要求，或没抓住题干里的线索\",\n\"say\": \"题目问的是大字的反义词，你写的是多字，不是反义词啊。\",\n\"ask\": \"大字的反义词是什么？\",\n\"check\": \"你再仔细看看题目，大字的反义词是什么？\"\n}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z04",
+  "cause": "spelling_phonics",
+  "obstacle": "孩子写的是横而不是竖",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你写的不是上字的第一笔，第一笔应该是竖，对吗？",
+   "ask": "上字的第一笔是什么？",
+   "check": "你再写一次上字的第一笔，是竖吗？"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"孩子写的是横而不是竖\", \"say\": \"你写的不是上字的第一笔，第一笔应该是竖，对吗？\", \"ask\": \"上字的第一笔是什么？\", \"check\": \"你再写一次上字的第一笔，是竖吗？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z05",
+  "cause": "spelling_phonics",
+  "obstacle": "拼写错误，写成了suǐ而不是shuǐ",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你写的是suǐ，不是shuǐ，对吗？",
+   "ask": "水的拼音是shuǐ，对吗？",
+   "check": "读读拼音，看看是不是shuǐ"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"拼写错误，写成了suǐ而不是shuǐ\", \"say\": \"你写的是suǐ，不是shuǐ，对吗？\", \"ask\": \"水的拼音是shuǐ，对吗？\", \"check\": \"读读拼音，看看是不是shuǐ\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z06",
+  "cause": "word_confusion",
+  "obstacle": "没看清木字旁，混词",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是木字旁啊，你看看是不是木字旁？",
+   "ask": "是不是木字旁啊？",
+   "check": "木字旁是什么样子的？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清木字旁，混词\", \"say\": \"是不是木字旁啊，你看看是不是木字旁？\", \"ask\": \"是不是木字旁啊？\", \"check\": \"木字旁是什么样子的？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z07",
+  "cause": "spelling_phonics",
+  "obstacle": "孩子写错字，看错笔画数",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是你写错字了，或者数错了笔画？",
+   "ask": "爸这个字是几笔？",
+   "check": "数一数，爸这个字是几笔？"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"孩子写错字，看错笔画数\", \"say\": \"是不是你写错字了，或者数错了笔画？\", \"ask\": \"爸这个字是几笔？\", \"check\": \"数一数，爸这个字是几笔？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z08",
+  "cause": "spelling_phonics",
+  "obstacle": "拼写错误",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "可能是笔画写错了，检查一下吧。",
+   "ask": "你仔细检查一下，是不是笔画写错了？",
+   "check": "你再读一遍拼音，是不是笔画写错了？"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"拼写错误\", \"say\": \"可能是笔画写错了，检查一下吧。\", \"ask\": \"你仔细检查一下，是不是笔画写错了？\", \"check\": \"你再读一遍拼音，是不是笔画写错了？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z09",
+  "cause": "word_confusion",
+  "obstacle": "没看清题目要求，或没抓住题干里的线索",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "是不是你加错了笔画？",
+   "ask": "你加的是哪一笔？",
+   "check": "你再加一笔试试？"
+  },
+  "raw": "{\"cause\": \"word_confusion\", \"obstacle\": \"没看清题目要求，或没抓住题干里的线索\", \"say\": \"是不是你加错了笔画？\", \"ask\": \"你加的是哪一笔？\", \"check\": \"你再加一笔试试？\"}"
+ },
+ {
+  "strategy": "S3_本地3B诊断",
+  "item_id": "z10",
+  "cause": "spelling_phonics",
+  "obstacle": "拼写错误，混淆了māo和máo",
+  "recipe_id": null,
+  "hook_type": null,
+  "guide": {
+   "say": "你写的是máo，不是māo，对吗？",
+   "ask": "你想想，猫的拼音是哪个？",
+   "check": "你再读一遍māo，看看是不是这个？"
+  },
+  "raw": "{\"cause\": \"spelling_phonics\", \"obstacle\": \"拼写错误，混淆了māo和máo\", \"say\": \"你写的是máo，不是māo，对吗？\", \"ask\": \"你想想，猫的拼音是哪个？\", \"check\": \"你再读一遍māo，看看是不是这个？\"}"
+ }
+]

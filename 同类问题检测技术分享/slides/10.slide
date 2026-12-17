@@ -1,0 +1,65 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>04 · 原理：LLM 与 tokenizer</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>tokenizer：从文字到语义的第一道门</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column', gap: 18 }}>
+    {/* 顶部：切分示例 */}
+    <Box style={{ background: '#0B2359', borderRadius: 8, padding: '24px 30px', flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#8FBDF5', letterSpacing: 1 }}>同一种意思，切出的 token 序列可能完全不同</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+        <Box style={{ background: 'rgba(255,255,255,0.10)', borderRadius: 6, padding: '10px 16px' }}>
+          <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, color: '#FFFFFF' }}>unhappy</Text>
+        </Box>
+        <FAIcon name='arrow-right' style={{ fill: '#5B9BFF', width: 22, height: 22 }} />
+        <Box style={{ background: '#175EEC', borderRadius: 6, padding: '10px 14px' }}>
+          <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, color: '#FFFFFF' }}>un</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#8FBDF5' }}>+</Text>
+        <Box style={{ background: '#175EEC', borderRadius: 6, padding: '10px 14px' }}>
+          <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, color: '#FFFFFF' }}>happy</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 16, color: '#B9D2F5', marginLeft: 8 }}>否定前缀被单独切出，语义才被注意到</Text>
+      </Box>
+    </Box>
+
+    {/* 下部：两点说明 */}
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 20 }}>
+      <Box style={{ flex: 1, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 26, flexDirection: 'column', gap: 12 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 42, height: 42, borderRadius: 21, background: '#175EEC', alignItems: 'center', justifyContent: 'center' }}>
+            <FAIcon name='door-open' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+          </Box>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 21, fontWeight: 'bold', color: '#12377F' }}>它是第一道加工</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F', lineHeight: 1.6 }}>
+          切分粒度、词表覆盖、多语言处理，决定了模型眼里的最小语义单位，一路影响到最终的判断起点。
+        </Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 8, padding: 26, flexDirection: 'column', gap: 12 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 42, height: 42, borderRadius: 21, background: '#0036D8', alignItems: 'center', justifyContent: 'center' }}>
+            <FAIcon name='link' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+          </Box>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 21, fontWeight: 'bold', color: '#0B2359' }}>它解释了前面的坑</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F', lineHeight: 1.6 }}>
+          同义归一、跨语言对齐的问题，很多就发生在这道门上：同义不同说法、不同语言，切出完全不同的 token。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>10</Text>
+  </Box>
+</Slide>

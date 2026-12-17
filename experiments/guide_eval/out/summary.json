@@ -1,0 +1,47 @@
+{
+ "S0_只给答案": {
+  "n": 20,
+  "cause_acc": 0.0,
+  "cause_strict": 0.0,
+  "cause_n": 0,
+  "hook_acc": null,
+  "hook_n": 0,
+  "parse_fail": 1.0
+ },
+ "S1_按题配配方": {
+  "n": 20,
+  "cause_acc": 0.0,
+  "cause_strict": 0.0,
+  "cause_n": 0,
+  "hook_acc": 0.95,
+  "hook_n": 20,
+  "parse_fail": 1.0
+ },
+ "S2_诊断后配配方": {
+  "n": 20,
+  "cause_acc": 0.85,
+  "cause_strict": 0.8,
+  "cause_n": 20,
+  "hook_acc": 0.95,
+  "hook_n": 20,
+  "parse_fail": 0.0
+ },
+ "S3_本地3B诊断": {
+  "n": 20,
+  "cause_acc": 0.75,
+  "cause_strict": 0.65,
+  "cause_n": 20,
+  "hook_acc": null,
+  "hook_n": 0,
+  "parse_fail": 0.0
+ },
+ "S4_3B诊断+规则配方": {
+  "n": 20,
+  "cause_acc": 0.75,
+  "cause_strict": 0.65,
+  "cause_n": 20,
+  "hook_acc": 0.9,
+  "hook_n": 20,
+  "parse_fail": 0.0
+ }
+}

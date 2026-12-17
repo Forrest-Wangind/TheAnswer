@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>意图具象化引擎 · 验证原型</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">意</span>
+    <div>
+      <h1>意图具象化引擎</h1>
+      <p>把简单的话，变成孩子听得懂的具体表达 · 本地验证原型 v0.1</p>
+    </div>
+  </div>
+  <div class="status" id="status">检测服务中…</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="profile">① 画像预设</button>
+  <button class="tab" data-tab="ask">② 提问 &amp; 具象化</button>
+  <button class="tab" data-tab="feedback">③ 反馈</button>
+  <button class="tab" data-tab="cards">④ 卡片库</button>
+  <button class="tab" data-tab="tests">⑤ 测试集 &amp; 结果</button>
+  <button class="tab" data-tab="lab">⑥ 卡片实验台</button>
+  <button class="tab" data-tab="history">⑦ 具象化意图历史</button>
+</nav>
+
+<main>
+  <!-- 画像预设 -->
+  <section id="tab-profile" class="panel active">
+    <div class="card">
+      <h2>预设画像 <span class="hint">（一般由孩子父母填写，保存后可复用）</span></h2>
+      <div class="grid2">
+        <div class="block">
+          <h3>受众（孩子）</h3>
+          <label>身份<input id="aud-role" value="孩子"></label>
+          <label>性别<select id="aud-gender">
+            <option value="">未指定</option>
+            <option value="男">男</option>
+            <option value="女">女</option>
+          </select></label>
+          <label>出生年月<input id="aud-birth" type="month" value="2020-06"></label>
+          <label>当前班级/年级<input id="aud-grade" value="幼儿园大班" placeholder="如：幼儿园大班 / 一年级"></label>
+        </div>
+        <div class="block">
+          <h3>使用者（如爷爷）</h3>
+          <label>身份<input id="spk-role" value="爷爷"></label>
+          <label>出生年月<input id="spk-birth" type="month" value="1955-03"></label>
+          <label>学历<select id="spk-edu">
+            <option>小学</option><option>初中</option><option>高中</option>
+            <option>大专</option><option selected>本科</option><option>本科以上</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="block">
+        <h3>涉及领域</h3>
+        <div class="chips" id="domain-chips">
+          <button class="chip active" data-domain="英语">英语</button>
+          <button class="chip" data-domain="语文">语文</button>
+          <button class="chip" data-domain="数学">数学</button>
+          <button class="chip" data-domain="通用">通用</button>
+        </div>
+      </div>
+      <div class="block">
+        <h3>答案讲解语言 <span class="hint">（内置 AI 据此生成不同答案）</span></h3>
+        <div class="chips" id="lang-chips">
+          <button class="chip active" data-lang="bilingual">中英结合 <span class="hint">· 便于使用者理解</span></button>
+          <button class="chip" data-lang="english">全英语讲解 <span class="hint">· 利于孩子提高英语</span></button>
+        </div>
+        <p class="hint" style="margin:8px 0 0">
+          <b>中英结合</b>：讲解以中文为主、附英文对照，父母/长辈更容易看懂和辅导（默认）。<br>
+          <b>全英语</b>：整段答案只用简单英语，贴合孩子水平，帮助孩子提升英语；使用者若不懂英语可能较难理解。<br>
+          <b>生效范围</b>：<em>全英语只在英语类问题生效</em>（如"用英语打招呼""讲英语单词"）；数学、语文、物理等非英语问题即使选了全英语，也会自动回落为中英结合，避免孩子"知识没懂、语言也不懂"。
+        </p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="save-profile">保存画像</button>
+        <button class="tool hidden" id="cancel-edit">取消编辑</button>
+        <span id="profile-msg" class="msg"></span>
+      </div>
+      <div id="profile-preview" class="preview hidden"></div>
+    </div>
+    <div class="card">
+      <h2>已保存的画像</h2>
+      <div id="profile-list" class="list">加载中…</div>
+    </div>
+  </section>
+
+  <!-- 提问 -->
+  <section id="tab-ask" class="panel">
+    <div class="card">
+      <h2>使用者提问</h2>
+      <p class="hint">选择已保存画像，然后用文字 / 语音 / 拍照说出简单需求。</p>
+      <label>使用画像<select id="ask-profile"></select></label>
+      <div class="input-tools">
+        <button id="mic-btn" class="tool">🎤 语音输入</button>
+        <label class="tool file-btn">📷 拍照/上传<input type="file" id="photo-input" accept="image/*" capture="environment" hidden></label>
+        <span id="photo-name" class="hint"></span>
+      </div>
+      <textarea id="question" rows="3" placeholder='例如：生成一段有关"国王"的英文视频介绍，让6岁的孩子理解这个单词的意思'>生成一段有关"国王"的英文视频介绍，让6岁的孩子理解这个单词的意思</textarea>
+      <div class="actions">
+        <button class="primary" id="ask-btn">生成具象化意图 →</button>
+        <span id="ask-msg" class="msg"></span>
+      </div>
+      <div id="photo-preview" class="hidden"></div>
+    </div>
+
+    <!-- 低置信度：候选卡选择 -->
+    <div id="selection-area" class="card hidden">
+      <h2>请选择一个讲法 <span class="hint">（AI 不确定哪张最适合这个孩子，请父母挑选）</span></h2>
+      <p id="selection-hint" class="hint"></p>
+      <div id="candidate-list" class="candidate-list"></div>
+      <p id="selection-msg" class="msg"></p>
+    </div>
+
+    <div id="result-area" class="hidden">
+      <div class="compare">
+        <div class="col">
+          <h3>原始表达</h3>
+          <div id="orig-text" class="bubble gray"></div>
+        </div>
+        <div class="col">
+          <h3>具象化意图 <span id="conc-lang-tag" class="tag"></span>
+            <button class="tool" id="copy-conc" style="float:right;padding:4px 10px;font-size:12px">复制</button>
+          </h3>
+          <div id="conc-text" class="bubble accent"></div>
+          <p id="delivery-note" class="hint hidden"></p>
+          <details id="conc-zh-wrap" class="hidden">
+            <summary class="hint" style="cursor:pointer">查看改写前的原始中文意图（内部参考）</summary>
+            <div id="conc-zh-text" class="bubble gray" style="margin-top:8px"></div>
+          </details>
+        </div>
+      </div>
+      <div class="card">
+        <h3>改动说明 <span class="hint">每一步都可解释</span></h3>
+        <table id="changes-table"><thead><tr><th>从</th><th>到</th><th>为什么</th><th>来源</th></tr></thead><tbody></tbody></table>
+        <p id="evidence" class="hint"></p>
+        <p id="warnings" class="warnings"></p>
+      </div>
+      <div class="card">
+        <h3>内置 AI 生成的答案 <span id="backend-tag" class="tag"></span></h3>
+        <pre id="answer-text" class="answer"></pre>
+        <button id="go-feedback" class="tool">去反馈 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 反馈 -->
+  <section id="tab-feedback" class="panel">
+    <div class="card">
+      <h2>效果反馈</h2>
+      <p class="hint">如：孩子刚完成的作业照片，或一句"这次听懂了 / 没听懂"。</p>
+      <label>关联会话 ID<input id="fb-session" placeholder="提问后自动填入，也可手动粘贴"></label>
+      <div class="rating" id="rating">
+        <button data-r="5">😀 很好</button>
+        <button data-r="4">🙂 还行</button>
+        <button data-r="3">😐 一般</button>
+        <button data-r="2">🙁 不太好</button>
+        <button data-r="1">😣 没听懂</button>
+      </div>
+      <label class="tool file-btn">📷 上传作业/反馈照片<input type="file" id="fb-photo" accept="image/*" capture="environment" hidden></label>
+      <span id="fb-photo-name" class="hint"></span>
+      <textarea id="fb-text" rows="3" placeholder="说说效果，例如：孩子指着狮子说‘国王！’"></textarea>
+      <div class="actions">
+        <button class="primary" id="fb-submit">提交反馈</button>
+        <span id="fb-msg" class="msg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卡片库 -->
+  <section id="tab-cards" class="panel">
+    <div class="card">
+      <h2>动态讲法卡片库 <span class="hint">（AI 生成 / 你选用后入库，均关联画像与原始问题）</span></h2>
+      <p class="hint">冷启动默认为空；库内卡片积累后，新问题会优先复用相关卡片再交给 AI 回答。</p>
+      <div class="actions">
+        <span id="cards-stats" class="tag"></span>
+        <button id="refresh-cards" class="tool">刷新</button>
+        <button id="reset-cards" class="tool danger">清空回到冷启动</button>
+      </div>
+      <p id="cards-msg" class="hint hidden"></p>
+      <div id="cards-list" class="cards-list">加载中…</div>
+    </div>
+  </section>
+
+  <!-- 测试 -->
+  <section id="tab-tests" class="panel">
+    <div class="card">
+      <h2>测试集 &amp; 结果集</h2>
+      <p class="hint">点"运行测试"调用本地测试脚本，生成结果集 JSON 并展示对比。测试集覆盖多学科、多年龄/性别、场景化英语、兜底与非任务输入。</p>
+
+      <details class="howto" id="test-howto">
+        <summary>先看这里：怎么读这份结果？</summary>
+        <div class="howto-body">
+          <p><b>1. PASS / FAIL 的依据</b>：每条用例预先声明若干「断言」（期望值 vs 实际值）。<b>全部断言成立 = PASS</b>，任一不成立 = FAIL。展开每条用例可看到逐条断言。生成与答案用确定性 Mock，不消耗 token、不联网。</p>
+          <p><b>2. 用例编号是什么意思</b>：<code>F01_cold_select</code> 这类 ID 由「前缀 + 序号 + 流程名」组成——</p>
+          <ul id="id-prefix-legend"></ul>
+          <p>末尾的英文是流程名（flow），例如 <code>cold_select</code>=冷启动分流、<code>concretize</code>=具象化质量。完整含义见每条用例的中文说明。</p>
+          <p><b>3. 讲法卡命中率</b>：见下方指标卡的说明（鼠标悬停或点开指标卡可看口径）。命中率衡量的是「具象化时有没有真的用上讲法卡」，走规则兜底的不算命中。</p>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button class="primary" id="run-tests">运行测试并生成结果集</button>
+        <span id="test-msg" class="msg"></span>
+      </div>
+      <div id="test-summary" class="hidden"></div>
+      <div id="test-table-wrap" class="hidden">
+        <div class="table-toolbar">
+          <h3>逐条结果 <span id="table-count" class="muted"></span></h3>
+          <div class="filters">
+            <select id="filter-flow"><option value="">全部流程</option></select>
+            <select id="filter-result"><option value="">全部结果</option><option value="pass">仅 PASS</option><option value="fail">仅 FAIL</option></select>
+            <input id="filter-kw" type="text" placeholder="搜索问题 / 编号 / 场景">
+          </div>
+        </div>
+        <div id="test-table"></div>
+      </div>
+      <p class="hint">结果集文件：<code>intention_engine/tests/results/result_latest.json</code>　测试集：<code>tests/test_set.json</code></p>
+    </div>
+  </section>
+
+  <!-- 卡片实验台 -->
+  <section id="tab-lab" class="panel">
+    <div class="card">
+      <h2>卡片实验台 <span class="hint">（训练集 → AI 生成 → AI 审核 → 人工确认入库）</span></h2>
+      <details class="howto" open>
+        <summary>先看这里：完整流程与关键原则</summary>
+        <div class="howto-body">
+          <p>这个页面演示一条<strong>安全的内容生产流水线</strong>：AI 只负责“生成”和“审核”，<strong>入库必须由人工确认</strong>。这样可以批量扩卡，又不会让不合格的卡片污染正式卡片库。</p>
+          <ol class="step-list">
+            <li><b>① 训练集</b>：每条 = <code>受众（年龄段 / 性别 / 兴趣）+ 一个简单问题</code>，确定性好、不消耗 token。</li>
+            <li><b>② AI 生成</b>：调用真实 AI，为每条训练数据生成 2 张卡片——刻意做成一张<b>通用卡</b> + 一张<b>受众专属卡</b>，并标注<code>受众适配度</code>。生成的卡片<strong>只进暂存区，不进卡片库</strong>。</li>
+            <li><b>③ AI 审核</b>：AI 统一复核每张卡对“当前受众 + 当前问题”是否合适，判断是否<b>过难 / 过易 / 恰好</b>，并给出问题和建议。</li>
+            <li><b>④ 人工确认</b>：你勾选认可的卡片后，才会写入正式卡片库。默认一张都不勾选。</li>
+          </ol>
+          <p class="rate-def">🔒 隔离保证：暂存区文件是 <code>data/lab_staging.json</code>，正式库是 <code>data/cards.json</code>。未经人工确认，AI 绝不写入正式库。</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- 步骤 1 -->
+    <div class="card">
+      <div class="step-head"><span class="step-no">1</span><h3>训练集 &amp; 生成</h3></div>
+      <p class="hint">受众含年龄段 / 性别 / 兴趣，简单问题来自不同学科。先让 AI 生成一套“受众适配标签”，再为训练数据生成卡片。</p>
+      <div class="actions">
+        <button id="lab-gen-labels" class="tool">生成适配标签</button>
+        <button id="lab-gen" class="primary">② AI 生成卡片（进暂存区）</button>
+        <label class="inline-label">条数上限<input id="lab-limit" type="number" value="23" min="1" max="23" style="width:80px"></label>
+        <span id="lab-gen-msg" class="msg"></span>
+      </div>
+      <div id="lab-labels-view" class="hidden"></div>
+      <div class="table-toolbar" style="margin-top:14px">
+        <h3>训练集 <span id="lab-train-count" class="muted"></span></h3>
+      </div>
+      <div id="lab-training" class="lab-training">加载中…</div>
+    </div>
+
+    <!-- 步骤 2 & 3 -->
+    <div class="card">
+      <div class="step-head"><span class="step-no">2</span><h3>暂存区 · AI 生成结果</h3><span id="lab-stage-stats" class="tag"></span></div>
+      <p class="hint">每张卡标注了<b>受众适配度</b>（通用卡 / 受众专属，适合哪些年龄段、性别、兴趣）。此时它们<strong>尚未入库</strong>。</p>
+      <div class="actions">
+        <button id="lab-review" class="primary">③ AI 统一审核</button>
+        <button id="lab-refresh" class="tool">刷新暂存区</button>
+        <button id="lab-reset" class="tool danger">清空暂存区</button>
+        <span id="lab-review-msg" class="msg"></span>
+      </div>
+      <div id="lab-staging" class="lab-staging"><p class="hint">暂存区为空，请先执行上一步“AI 生成卡片”。</p></div>
+    </div>
+
+    <!-- 步骤 4 -->
+    <div class="card">
+      <div class="step-head"><span class="step-no">4</span><h3>人工确认入库</h3></div>
+      <p class="hint">勾选你认可的卡片，点击确认后才会写入正式卡片库。<b>审核结论仅供参考</b>：标记为“过难/过易”的卡默认不勾选，但你可以自行判断。</p>
+      <div class="filters" style="margin:8px 0">
+        <label><input type="checkbox" id="lab-select-fit"> 全选“恰好适配”的卡片</label>
+      </div>
+      <div class="actions">
+        <button id="lab-confirm" class="primary">④ 确认勾选的卡片入库</button>
+        <span id="lab-confirm-msg" class="msg"></span>
+      </div>
+      <div id="lab-confirm-result" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- 具象化意图历史 -->
+  <section id="tab-history" class="panel">
+    <div class="block">
+      <h2>具象化意图历史记录 <span class="hint">（自动保存每次提问的原问题、具象化意图、讲法卡与答案）</span></h2>
+      <p class="hint" style="margin:6px 0 0">
+        每次生成答案后，系统会把完整会话写入本地 <code>data/sessions/</code>。这里按时间倒序回看：<b>搜索</b>可按问题/意图文本过滤，点某条的<b>查看详情</b>可展开原问题、具象化意图、改动说明、命中卡片、证据与答案；全英文模式下会同时保留改写后的英文交付提示词与原始中文意图。
+      </p>
+      <div class="table-toolbar" style="margin-top:12px">
+        <button class="tool" id="hist-refresh">↻ 刷新</button>
+        <input id="hist-search" placeholder="搜索问题 / 具象化意图…" style="flex:1;min-width:180px">
+        <button class="tool danger" id="hist-clear">清空全部</button>
+        <span id="hist-msg" class="msg"></span>
+      </div>
+      <p class="hint" id="hist-count" style="margin:8px 0 0">加载中…</p>
+      <div id="hist-list"></div>
+      <div id="hist-detail" class="hidden" style="margin-top:14px"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 卡片详情弹窗（入库库 / 实验台暂存区共用） -->
+<div id="card-modal" class="modal-mask hidden">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="card-modal-title">卡片详情</h3>
+      <button id="card-modal-close" class="tool" title="关闭">✕</button>
+    </div>
+    <div id="card-modal-meta" class="card-modal-meta"></div>
+    <div id="card-modal-body" class="card-modal-body"></div>
+    <div id="card-modal-msg" class="msg hidden"></div>
+    <div class="modal-foot">
+      <button id="card-modal-save" class="tool primary">保存修改</button>
+      <button id="card-modal-delete" class="tool danger">删除卡片</button>
+      <button id="card-modal-cancel" class="tool">取消</button>
+    </div>
+  </div>
+</div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

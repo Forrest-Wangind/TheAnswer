@@ -1,0 +1,101 @@
+﻿item_id,subject,stem,key,raw,gold,strategy,cause,hook_type,say,ask,check
+e01,english,The lion is the ___ of the jungle.,king,queen,word_confusion,S0_只给答案,,,答案是 king。,,让他记住这个答案
+e01,english,The lion is the ___ of the jungle.,king,queen,word_confusion,S1_按题配配方,,contrast,国王和王后都戴王冠，男的是 king，女的是 queen,这道题你会做吗？,让他说一遍：The king wears a crown.
+e01,english,The lion is the ___ of the jungle.,king,queen,word_confusion,S2_诊断后配配方,word_confusion,contrast,国王和王后都戴王冠，男的是 king，女的是 queen,你刚才写的是 queen，我们看看 king 和它差在哪？,再问一遍：The king wears a crown. 里该填哪个？
+e02,english,I have two ___.,eyes,eye,grammar_form,S0_只给答案,,,答案是 eyes。,,让他记住这个答案
+e02,english,I have two ___.,eyes,eye,grammar_form,S1_按题配配方,,chant,一只眼睛 eye，两只眼睛就加 s —— eyes,这道题你会做吗？,"让他说一遍：One eye, two eyes."
+e02,english,I have two ___.,eyes,eye,grammar_form,S2_诊断后配配方,grammar_form,chant,一只眼睛 eye，两只眼睛就加 s —— eyes,这句话里说的是一个还是好几个？是“我”还是“他”？,"让他把整句再说一遍：One eye, two eyes."
+e03,english,Look at the ___. It is big.,elephant,elefant,spelling_phonics,S0_只给答案,,,答案是 elephant。,,让他记住这个答案
+e03,english,Look at the ___. It is big.,elephant,elefant,spelling_phonics,S1_按题配配方,,phonics,ph 两个字母一起读 /f/，像 phone 一样,这道题你会做吗？,让他说一遍：ph says /f/: elephant.
+e03,english,Look at the ___. It is big.,elephant,elefant,spelling_phonics,S2_诊断后配配方,spelling_phonics,phonics,ph 两个字母一起读 /f/，像 phone 一样,我们一起把声音拉长一点，听听是这个音吗？,让他重写/重读一遍：ph says /f/: elephant.
+e04,english,This is my ___. She is a teacher.,mother,father,word_confusion/comprehension,S0_只给答案,,,答案是 mother。,,让他记住这个答案
+e04,english,This is my ___. She is a teacher.,mother,father,word_confusion/comprehension,S1_按题配配方,,contrast,she 是“她”，所以是妈妈 mother，不是爸爸 father,这道题你会做吗？,让他说一遍：She is my mother.
+e04,english,This is my ___. She is a teacher.,mother,father,word_confusion/comprehension,S2_诊断后配配方,word_confusion,contrast,she 是“她”，所以是妈妈 mother，不是爸爸 father,你刚才写的是 father，我们看看 mother 和它差在哪？,再问一遍：She is my mother. 里该填哪个？
+e05,english,The ___ is yellow.,banana,apple,comprehension/word_confusion,S0_只给答案,,,答案是 banana。,,让他记住这个答案
+e05,english,The ___ is yellow.,banana,apple,comprehension/word_confusion,S1_按题配配方,,scene,黄色的、弯弯的、要剥皮的——那是 banana,这道题你会做吗？,让他说一遍：The banana is yellow.
+e05,english,The ___ is yellow.,banana,apple,comprehension/word_confusion,S2_诊断后配配方,word_confusion,scene,黄色的、弯弯的、要剥皮的——那是 banana,你刚才写的是 apple，我们看看 banana 和它差在哪？,再问一遍：The banana is yellow. 里该填哪个？
+e06,english,I ___ a book.,have,has,grammar_form,S0_只给答案,,,答案是 have。,,让他记住这个答案
+e06,english,I ___ a book.,have,has,grammar_form,S1_按题配配方,,chant,"I 用 have，he/she 才用 has：I have, he has",这道题你会做吗？,让他说一遍：I have a book. He has a book.
+e06,english,I ___ a book.,have,has,grammar_form,S2_诊断后配配方,grammar_form,chant,"I 用 have，he/she 才用 has：I have, he has",这句话里说的是一个还是好几个？是“我”还是“他”？,让他把整句再说一遍：I have a book. He has a book.
+e07,english,Touch your ___.,nose,mouth,word_confusion,S0_只给答案,,,答案是 nose。,,让他记住这个答案
+e07,english,Touch your ___.,nose,mouth,word_confusion,S1_按题配配方,,scene,指一指鼻子——鼻子在上面，嘴巴在下面,这道题你会做吗？,让他说一遍：Touch your nose.
+e07,english,Touch your ___.,nose,mouth,word_confusion,S2_诊断后配配方,word_confusion,scene,指一指鼻子——鼻子在上面，嘴巴在下面,你刚才写的是 mouth，我们看看 nose 和它差在哪？,再问一遍：Touch your nose. 里该填哪个？
+e08,english,It is ___ apple.,an,a,grammar_form,S0_只给答案,,,答案是 an。,,让他记住这个答案
+e08,english,It is ___ apple.,an,a,grammar_form,S1_按题配配方,,chant,apple 开头是 a-e-i-o-u，遇到它们用 an,这道题你会做吗？,"让他说一遍：An apple, an egg."
+e08,english,It is ___ apple.,an,a,grammar_form,S2_诊断后配配方,grammar_form,chant,apple 开头是 a-e-i-o-u，遇到它们用 an,这句话里说的是一个还是好几个？是“我”还是“他”？,"让他把整句再说一遍：An apple, an egg."
+e09,english,The cat is ___ the box.,in,on,word_confusion,S0_只给答案,,,答案是 in。,,让他记住这个答案
+e09,english,The cat is ___ the box.,in,on,word_confusion,S1_按题配配方,,contrast,在盒子里面是 in，在盒子上面是 on,这道题你会做吗？,让他说一遍：The cat is in the box.
+e09,english,The cat is ___ the box.,in,on,word_confusion,S2_诊断后配配方,word_confusion,contrast,在盒子里面是 in，在盒子上面是 on,你刚才写的是 on，我们看看 in 和它差在哪？,再问一遍：The cat is in the box. 里该填哪个？
+e10,english,___ is your name?,What,Who,word_confusion/comprehension,S0_只给答案,,,答案是 What。,,让他记住这个答案
+e10,english,___ is your name?,What,Who,word_confusion/comprehension,S1_按题配配方,,contrast,问“是什么”用 What，问“是谁”才用 Who,这道题你会做吗？,让他说一遍：What is your name?
+e10,english,___ is your name?,What,Who,word_confusion/comprehension,S2_诊断后配配方,word_confusion,contrast,问“是什么”用 What，问“是谁”才用 Who,你刚才写的是 Who，我们看看 What 和它差在哪？,再问一遍：What is your name? 里该填哪个？
+z01,chinese,“日”字加一笔，可以变成哪个字？,目,田,word_confusion,S0_只给答案,,,答案是 目。,,让他记住这个答案
+z01,chinese,“日”字加一笔，可以变成哪个字？,目,田,word_confusion,S1_按题配配方,,contrast,“日”中间再加一横，就变成眼睛的“目”,这道题你会做吗？,让他说一遍：日 → 目
+z01,chinese,“日”字加一笔，可以变成哪个字？,目,田,word_confusion,S2_诊断后配配方,word_confusion,contrast,“日”中间再加一横，就变成眼睛的“目”,你刚才写的是 田，我们看看 目 和它差在哪？,再问一遍：日 → 目 里该填哪个？
+z02,chinese,“妈”字的部首是什么？,女,马,word_confusion,S0_只给答案,,,答案是 女。,,让他记住这个答案
+z02,chinese,“妈”字的部首是什么？,女,马,word_confusion,S1_按题配配方,,contrast,“妈”是女字旁，“马”只是它的读音,这道题你会做吗？,让他说一遍：妈 = 女 + 马
+z02,chinese,“妈”字的部首是什么？,女,马,word_confusion,S2_诊断后配配方,word_confusion,contrast,“妈”是女字旁，“马”只是它的读音,你刚才写的是 马，我们看看 女 和它差在哪？,再问一遍：妈 = 女 + 马 里该填哪个？
+z03,chinese,“大”的反义词是什么？,小,多,word_confusion/comprehension,S0_只给答案,,,答案是 小。,,让他记住这个答案
+z03,chinese,“大”的反义词是什么？,小,多,word_confusion/comprehension,S1_按题配配方,,contrast,“大”说的是大小，“多”说的是多少，不是一回事,这道题你会做吗？,让他说一遍：大 ↔ 小
+z03,chinese,“大”的反义词是什么？,小,多,word_confusion/comprehension,S2_诊断后配配方,word_confusion,contrast,“大”说的是大小，“多”说的是多少，不是一回事,你刚才写的是 多，我们看看 小 和它差在哪？,再问一遍：大 ↔ 小 里该填哪个？
+z04,chinese,“上”字的第一笔是什么？,竖,横,comprehension,S0_只给答案,,,答案是 竖。,,让他记住这个答案
+z04,chinese,“上”字的第一笔是什么？,竖,横,comprehension,S1_按题配配方,,scene,写“上”先竖再横——竖是最先落笔的那一下,这道题你会做吗？,让他说一遍：上：竖、横、横
+z04,chinese,“上”字的第一笔是什么？,竖,横,comprehension,S2_诊断后配配方,word_confusion,scene,写“上”先竖再横——竖是最先落笔的那一下,你刚才写的是 横，我们看看 竖 和它差在哪？,再问一遍：上：竖、横、横 里该填哪个？
+z05,chinese,“水”的拼音是？,shuǐ,suǐ,spelling_phonics,S0_只给答案,,,答案是 shuǐ。,,让他记住这个答案
+z05,chinese,“水”的拼音是？,shuǐ,suǐ,spelling_phonics,S1_按题配配方,,phonics,sh 要翘舌，像“是”的开头，不是“四”,这道题你会做吗？,让他说一遍：shuǐ
+z05,chinese,“水”的拼音是？,shuǐ,suǐ,spelling_phonics,S2_诊断后配配方,spelling_phonics,phonics,sh 要翘舌，像“是”的开头，不是“四”,我们一起把声音拉长一点，听听是这个音吗？,让他重写/重读一遍：shuǐ
+z06,chinese,下面哪个字是木字旁？树 / 林 / 森,树,林,word_confusion,S0_只给答案,,,答案是 树。,,让他记住这个答案
+z06,chinese,下面哪个字是木字旁？树 / 林 / 森,树,林,word_confusion,S1_按题配配方,,contrast,“树”的木在左边，是木字旁；“林”是两个木并排,这道题你会做吗？,让他说一遍：树：木在左
+z06,chinese,下面哪个字是木字旁？树 / 林 / 森,树,林,word_confusion,S2_诊断后配配方,word_confusion,contrast,“树”的木在左边，是木字旁；“林”是两个木并排,你刚才写的是 林，我们看看 树 和它差在哪？,再问一遍：树：木在左 里该填哪个？
+z07,chinese,“爸”字一共有几画？,8,7,careless/comprehension,S0_只给答案,,,答案是 8。,,让他记住这个答案
+z07,chinese,“爸”字一共有几画？,8,7,careless/comprehension,S1_按题配配方,,check,一个部件一个部件数，数完再数一遍,这道题你会做吗？,让他说一遍：爸：父(4) + 巴(4)
+z07,chinese,“爸”字一共有几画？,8,7,careless/comprehension,S2_诊断后配配方,vocab_unknown,check,一个部件一个部件数，数完再数一遍,这个字/词你以前见过吗？（没见过就直接告诉他）,让他跟着说一遍：爸：父(4) + 巴(4)
+z08,chinese,“日”的拼音是？,rì,rí,spelling_phonics,S0_只给答案,,,答案是 rì。,,让他记住这个答案
+z08,chinese,“日”的拼音是？,rì,rí,spelling_phonics,S1_按题配配方,,phonics,“日”读第四声，往下掉：rì,这道题你会做吗？,让他说一遍：rì
+z08,chinese,“日”的拼音是？,rì,rí,spelling_phonics,S2_诊断后配配方,vocab_unknown,phonics,“日”读第四声，往下掉：rì,这个字/词你以前见过吗？（没见过就直接告诉他）,让他跟着说一遍：rì
+z09,chinese,“木”字加一笔可以变成哪个字？,本,林,word_confusion/comprehension,S0_只给答案,,,答案是 本。,,让他记住这个答案
+z09,chinese,“木”字加一笔可以变成哪个字？,本,林,word_confusion/comprehension,S1_按题配配方,,contrast,“木”下面加一横，是本子的“本”，不是再加一个木,这道题你会做吗？,让他说一遍：木 → 本
+z09,chinese,“木”字加一笔可以变成哪个字？,本,林,word_confusion/comprehension,S2_诊断后配配方,word_confusion,contrast,“木”下面加一横，是本子的“本”，不是再加一个木,你刚才写的是 林，我们看看 本 和它差在哪？,再问一遍：木 → 本 里该填哪个？
+z10,chinese,“猫”字的拼音是？,māo,máo,spelling_phonics,S0_只给答案,,,答案是 māo。,,让他记住这个答案
+z10,chinese,“猫”字的拼音是？,māo,máo,spelling_phonics,S1_按题配配方,,phonics,“猫”是第一声，平平的：māo,这道题你会做吗？,让他说一遍：māo
+z10,chinese,“猫”字的拼音是？,māo,máo,spelling_phonics,S2_诊断后配配方,spelling_phonics,phonics,“猫”是第一声，平平的：māo,我们一起把声音拉长一点，听听是这个音吗？,让他重写/重读一遍：māo
+e01,english,The lion is the ___ of the jungle.,king,queen,word_confusion,S3_本地3B诊断,comprehension,,题目要求填的是国王，不是女王哦。,你觉得填什么更好呢？,读题目要求，再想想填什么合适。
+e02,english,I have two ___.,eyes,eye,grammar_form,S3_本地3B诊断,word_confusion,,你仔细看看题目，是不是有两个东西？,是不是有两个东西？,数数看，是不是两个？
+e03,english,Look at the ___. It is big.,elephant,elefant,spelling_phonics,S3_本地3B诊断,spelling_phonics,,是不是字母写错了？,是不是字母 e 写错了？,数一数，是不是把 e 写少了？
+e04,english,This is my ___. She is a teacher.,mother,father,word_confusion/comprehension,S3_本地3B诊断,comprehension,,题目是要填妈妈，你填的是爸爸，是不是没读懂？,题目是要填妈妈，你填的是爸爸，是不是没读懂？,读题目，是不是填妈妈
+e05,english,The ___ is yellow.,banana,apple,comprehension/word_confusion,S3_本地3B诊断,word_confusion,,是不是你没看清题目要求，或者没抓住题干里的线索？,是不是你把 banana 看成 apple 了？,读一读题目，是不是把 banana 看成 apple 了？
+e06,english,I ___ a book.,have,has,grammar_form,S3_本地3B诊断,grammar_form,,你是不是把have和has搞混了？,have和has的区别是什么？,你还会说have a book吗？
+e07,english,Touch your ___.,nose,mouth,word_confusion,S3_本地3B诊断,word_confusion,,是不是你看到的题目要求是鼻子，你写的是嘴巴？,你觉得是鼻子还是嘴巴？,你说说你看到的题目要求是什么？
+e08,english,It is ___ apple.,an,a,grammar_form,S3_本地3B诊断,spelling_phonics,,是不是你看到的单词拼写错了？,是不是你看到的单词首字母是辅音？,数数看，是不是苹果前面应该用an？
+e09,english,The cat is ___ the box.,in,on,word_confusion,S3_本地3B诊断,word_confusion,,你是不是把猫放在了盒子里？,你觉得猫应该在盒子里的哪个位置？,你能不能在纸上画一下猫在盒子里的位置？
+e10,english,___ is your name?,What,Who,word_confusion/comprehension,S3_本地3B诊断,word_confusion,,你是不是把Who和What弄混了？,What是问名字的词，Who是问人的词，对吗？,试着用What问一下你的名字，看看对不对？
+z01,chinese,“日”字加一笔，可以变成哪个字？,目,田,word_confusion,S3_本地3B诊断,word_confusion,,你加笔画变成的字不对哦，仔细看看吧。,你加笔画变成的字是田吗？,你加笔画变成的字是目吗？
+z02,chinese,“妈”字的部首是什么？,女,马,word_confusion,S3_本地3B诊断,word_confusion,,是不是部首是马呀？看看是不是错了？,部首是女对吗？,部首是女对吗？
+z03,chinese,“大”的反义词是什么？,小,多,word_confusion/comprehension,S3_本地3B诊断,word_confusion,,题目问的是大字的反义词，你写的是多字，不是反义词啊。,大字的反义词是什么？,你再仔细看看题目，大字的反义词是什么？
+z04,chinese,“上”字的第一笔是什么？,竖,横,comprehension,S3_本地3B诊断,spelling_phonics,,你写的不是上字的第一笔，第一笔应该是竖，对吗？,上字的第一笔是什么？,你再写一次上字的第一笔，是竖吗？
+z05,chinese,“水”的拼音是？,shuǐ,suǐ,spelling_phonics,S3_本地3B诊断,spelling_phonics,,你写的是suǐ，不是shuǐ，对吗？,水的拼音是shuǐ，对吗？,读读拼音，看看是不是shuǐ
+z06,chinese,下面哪个字是木字旁？树 / 林 / 森,树,林,word_confusion,S3_本地3B诊断,word_confusion,,是不是木字旁啊，你看看是不是木字旁？,是不是木字旁啊？,木字旁是什么样子的？
+z07,chinese,“爸”字一共有几画？,8,7,careless/comprehension,S3_本地3B诊断,spelling_phonics,,是不是你写错字了，或者数错了笔画？,爸这个字是几笔？,数一数，爸这个字是几笔？
+z08,chinese,“日”的拼音是？,rì,rí,spelling_phonics,S3_本地3B诊断,spelling_phonics,,可能是笔画写错了，检查一下吧。,你仔细检查一下，是不是笔画写错了？,你再读一遍拼音，是不是笔画写错了？
+z09,chinese,“木”字加一笔可以变成哪个字？,本,林,word_confusion/comprehension,S3_本地3B诊断,word_confusion,,是不是你加错了笔画？,你加的是哪一笔？,你再加一笔试试？
+z10,chinese,“猫”字的拼音是？,māo,máo,spelling_phonics,S3_本地3B诊断,spelling_phonics,,你写的是máo，不是māo，对吗？,你想想，猫的拼音是哪个？,你再读一遍māo，看看是不是这个？
+e01,english,The lion is the ___ of the jungle.,king,queen,word_confusion,S4_3B诊断+规则配方,comprehension,analogy,题目要求填的是国王，不是女王哦。,你觉得填什么更好呢？,读题目要求，再想想填什么合适。
+e02,english,I have two ___.,eyes,eye,grammar_form,S4_3B诊断+规则配方,word_confusion,chant,你仔细看看题目，是不是有两个东西？,是不是有两个东西？,数数看，是不是两个？
+e03,english,Look at the ___. It is big.,elephant,elefant,spelling_phonics,S4_3B诊断+规则配方,spelling_phonics,phonics,是不是字母写错了？,是不是字母 e 写错了？,数一数，是不是把 e 写少了？
+e04,english,This is my ___. She is a teacher.,mother,father,word_confusion/comprehension,S4_3B诊断+规则配方,comprehension,contrast,题目是要填妈妈，你填的是爸爸，是不是没读懂？,题目是要填妈妈，你填的是爸爸，是不是没读懂？,读题目，是不是填妈妈
+e05,english,The ___ is yellow.,banana,apple,comprehension/word_confusion,S4_3B诊断+规则配方,word_confusion,scene,是不是你没看清题目要求，或者没抓住题干里的线索？,是不是你把 banana 看成 apple 了？,读一读题目，是不是把 banana 看成 apple 了？
+e06,english,I ___ a book.,have,has,grammar_form,S4_3B诊断+规则配方,grammar_form,chant,你是不是把have和has搞混了？,have和has的区别是什么？,你还会说have a book吗？
+e07,english,Touch your ___.,nose,mouth,word_confusion,S4_3B诊断+规则配方,word_confusion,scene,是不是你看到的题目要求是鼻子，你写的是嘴巴？,你觉得是鼻子还是嘴巴？,你说说你看到的题目要求是什么？
+e08,english,It is ___ apple.,an,a,grammar_form,S4_3B诊断+规则配方,spelling_phonics,chant,是不是你看到的单词拼写错了？,是不是你看到的单词首字母是辅音？,数数看，是不是苹果前面应该用an？
+e09,english,The cat is ___ the box.,in,on,word_confusion,S4_3B诊断+规则配方,word_confusion,contrast,你是不是把猫放在了盒子里？,你觉得猫应该在盒子里的哪个位置？,你能不能在纸上画一下猫在盒子里的位置？
+e10,english,___ is your name?,What,Who,word_confusion/comprehension,S4_3B诊断+规则配方,word_confusion,contrast,你是不是把Who和What弄混了？,What是问名字的词，Who是问人的词，对吗？,试着用What问一下你的名字，看看对不对？
+z01,chinese,“日”字加一笔，可以变成哪个字？,目,田,word_confusion,S4_3B诊断+规则配方,word_confusion,contrast,你加笔画变成的字不对哦，仔细看看吧。,你加笔画变成的字是田吗？,你加笔画变成的字是目吗？
+z02,chinese,“妈”字的部首是什么？,女,马,word_confusion,S4_3B诊断+规则配方,word_confusion,contrast,是不是部首是马呀？看看是不是错了？,部首是女对吗？,部首是女对吗？
+z03,chinese,“大”的反义词是什么？,小,多,word_confusion/comprehension,S4_3B诊断+规则配方,word_confusion,contrast,题目问的是大字的反义词，你写的是多字，不是反义词啊。,大字的反义词是什么？,你再仔细看看题目，大字的反义词是什么？
+z04,chinese,“上”字的第一笔是什么？,竖,横,comprehension,S4_3B诊断+规则配方,spelling_phonics,scene,你写的不是上字的第一笔，第一笔应该是竖，对吗？,上字的第一笔是什么？,你再写一次上字的第一笔，是竖吗？
+z05,chinese,“水”的拼音是？,shuǐ,suǐ,spelling_phonics,S4_3B诊断+规则配方,spelling_phonics,phonics,你写的是suǐ，不是shuǐ，对吗？,水的拼音是shuǐ，对吗？,读读拼音，看看是不是shuǐ
+z06,chinese,下面哪个字是木字旁？树 / 林 / 森,树,林,word_confusion,S4_3B诊断+规则配方,word_confusion,contrast,是不是木字旁啊，你看看是不是木字旁？,是不是木字旁啊？,木字旁是什么样子的？
+z07,chinese,“爸”字一共有几画？,8,7,careless/comprehension,S4_3B诊断+规则配方,spelling_phonics,check,是不是你写错字了，或者数错了笔画？,爸这个字是几笔？,数一数，爸这个字是几笔？
+z08,chinese,“日”的拼音是？,rì,rí,spelling_phonics,S4_3B诊断+规则配方,spelling_phonics,phonics,可能是笔画写错了，检查一下吧。,你仔细检查一下，是不是笔画写错了？,你再读一遍拼音，是不是笔画写错了？
+z09,chinese,“木”字加一笔可以变成哪个字？,本,林,word_confusion/comprehension,S4_3B诊断+规则配方,word_confusion,contrast,是不是你加错了笔画？,你加的是哪一笔？,你再加一笔试试？
+z10,chinese,“猫”字的拼音是？,māo,máo,spelling_phonics,S4_3B诊断+规则配方,spelling_phonics,phonics,你写的是máo，不是māo，对吗？,你想想，猫的拼音是哪个？,你再读一遍māo，看看是不是这个？

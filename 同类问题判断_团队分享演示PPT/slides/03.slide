@@ -1,0 +1,50 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>01</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>开场</Text>
+  </Box>
+  {/* 标题 + 贯通细线 */}
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>这两个问题，是同一个吗？</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  {/* 两张问题卡 */}
+  <Box style={{ position: 'absolute', left: 60, top: 196, flexDirection: 'row', alignItems: 'stretch', gap: 40, width: 1160, height: 300 }}>
+    <Animation animType="fadeIn" duration={600} startType="click">
+      <Box style={{ width: 500, height: 300, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 28, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', letterSpacing: 2, color: '#175EEC' }}>问题 A</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 27, fontWeight: 'bold', color: '#12377F', marginTop: 26, lineHeight: 1.45 }}>"用 prince 生成一段<br />英语教学视频"</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#5A6B86', marginTop: 'auto' }}>关键词：prince</Text>
+      </Box>
+    </Animation>
+
+    <Box style={{ width: 80, justifyContent: 'center', alignItems: 'center' }}>
+      <Box style={{ width: 60, height: 60, borderRadius: 30, background: '#0A1B3D', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>VS</Text>
+      </Box>
+    </Box>
+
+    <Animation animType="fadeIn" duration={600} startType="click">
+      <Box style={{ width: 500, height: 300, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 28, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', letterSpacing: 2, color: '#175EEC' }}>问题 B</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 27, fontWeight: 'bold', color: '#12377F', marginTop: 26, lineHeight: 1.45 }}>"用 king 和 queen 生成<br />一段英语教学视频"</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#5A6B86', marginTop: 'auto' }}>关键词：king / queen</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  {/* 结论条：点击后揭示 */}
+  <Box style={{ position: 'absolute', left: 60, top: 528, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ background: '#175EEC', borderRadius: 10, padding: 20, flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>结论</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>不同类——两份答案不能共用，因为视频内容完全不同</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  {/* 页脚 */}
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#8FA0BC' }}>同类问题判断 · 03</Text>
+</Slide>

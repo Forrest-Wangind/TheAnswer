@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>05 · 两条技术路线</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>bert-base 与 bge-reranker-base：底座 vs 打分器</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文：对比表格 */}
+  <Box style={{ position: 'absolute', top: 182, left: 60, right: 60, height: 386, background: '#FFFFFF', borderRadius: 8, border: '1px solid #C9DCF5', padding: 8, overflow: 'hidden' }}>
+    <Table
+      style={{ width: '100%', height: '100%' }}
+      defaultTextStyle={{ fontSize: 18, textAlign: 'left', color: '#12377F' }}
+      defaultCellStyle={{ border: { bottom: { width: 1, color: '#E4ECF7' } } }}
+      cells={[
+        [
+          { text: '对比维度', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B2359' } } },
+          { text: 'bert-base', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B2359' } } },
+          { text: 'bge-reranker-base', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#175EEC' } } },
+        ],
+        [
+          { text: '本质', textStyle: { bold: true, color: '#5B6B8F' } },
+          '通用语言理解底座',
+          '专门的相关性打分器',
+        ],
+        [
+          { text: '怎么来的', textStyle: { bold: true, color: '#5B6B8F' }, cellStyle: { background: { color: '#F5F8FD' } } },
+          { text: 'BERT 基础版，掩码语言模型预训练', cellStyle: { background: { color: '#F5F8FD' } } },
+          { text: '在检索排序数据上专门微调', cellStyle: { background: { color: '#F5F8FD' } } },
+        ],
+        [
+          { text: '输出什么', textStyle: { bold: true, color: '#5B6B8F' } },
+          '每个 token 的语义表示',
+          'query + 文档 → 一个相关性分数',
+        ],
+        [
+          { text: '怎么用', textStyle: { bold: true, color: '#5B6B8F' }, cellStyle: { background: { color: '#F5F8FD' } } },
+          { text: '要自己接任务头、微调才能判断', cellStyle: { background: { color: '#F5F8FD' } } },
+          { text: '开箱即用，直接给一对打相关性分', cellStyle: { background: { color: '#F5F8FD' } } },
+        ],
+      ]}
+    />
+  </Box>
+
+  {/* 结论条 */}
+  <Box style={{ position: 'absolute', top: 588, left: 60, right: 60, height: 66, background: '#E0ECFA', borderRadius: 8, padding: '0 26px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+    <FAIcon name='lightbulb' style={{ fill: '#175EEC', width: 24, height: 24 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 19, color: '#12377F' }}>
+      分工：<span style={{ fontWeight: 'bold', color: '#175EEC' }}>bert-base 提供通用表征能力，bge-reranker-base 专攻"这对有多相关"。</span>
+    </Text>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>11</Text>
+  </Box>
+</Slide>

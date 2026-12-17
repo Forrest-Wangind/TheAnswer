@@ -1,0 +1,123 @@
+[
+ {
+  "case": "weird vs 诡异",
+  "want": true,
+  "verdict": "倾向同类",
+  "ok": true,
+  "sec": 19.62,
+  "conflicts": []
+ },
+ {
+  "case": "happy vs 开心",
+  "want": true,
+  "verdict": "倾向同类",
+  "ok": true,
+  "sec": 0.3,
+  "conflicts": []
+ },
+ {
+  "case": "prince vs 王子",
+  "want": true,
+  "verdict": "倾向同类",
+  "ok": true,
+  "sec": 0.26,
+  "conflicts": []
+ },
+ {
+  "case": "prince vs king/queen",
+  "want": false,
+  "verdict": "不同类（槽位冲突）",
+  "ok": true,
+  "sec": 0.28,
+  "conflicts": [
+   [
+    "entities",
+    "hard"
+   ]
+  ]
+ },
+ {
+  "case": "princess vs 王子",
+  "want": false,
+  "verdict": "不同类（槽位冲突）",
+  "ok": true,
+  "sec": 0.21,
+  "conflicts": [
+   [
+    "entities",
+    "hard"
+   ]
+  ]
+ },
+ {
+  "case": "prince vs 国王",
+  "want": false,
+  "verdict": "不同类（槽位冲突）",
+  "ok": true,
+  "sec": 0.14,
+  "conflicts": [
+   [
+    "entities",
+    "hard"
+   ]
+  ]
+ },
+ {
+  "case": "he/she vs 第三人称代词",
+  "want": true,
+  "verdict": "倾向同类",
+  "ok": true,
+  "sec": 0.28,
+  "conflicts": []
+ },
+ {
+  "case": "考试怕 vs 考试焦虑",
+  "want": true,
+  "verdict": "倾向同类",
+  "ok": true,
+  "sec": 0.17,
+  "conflicts": []
+ },
+ {
+  "case": "虚拟语气 讲 vs 练习",
+  "want": false,
+  "verdict": "倾向同类",
+  "ok": false,
+  "sec": 0.15,
+  "conflicts": []
+ },
+ {
+  "case": "模态替换 视频 vs 文本",
+  "want": false,
+  "verdict": "不同类（槽位冲突）",
+  "ok": true,
+  "sec": 0.15,
+  "conflicts": [
+   [
+    "modality",
+    "hard"
+   ]
+  ]
+ },
+ {
+  "case": "番茄 vs 西红柿",
+  "want": true,
+  "verdict": "倾向同类",
+  "ok": true,
+  "sec": 0.14,
+  "conflicts": []
+ },
+ {
+  "case": "同词不同义 bank",
+  "want": false,
+  "verdict": "倾向不同类",
+  "ok": true,
+  "sec": 0.11,
+  "conflicts": [
+   [
+    "entities",
+    "soft"
+   ]
+  ]
+ }
+]

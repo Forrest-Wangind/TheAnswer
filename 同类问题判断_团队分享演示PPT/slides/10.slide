@@ -1,0 +1,63 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>04</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>方案 · 实体对齐</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>翻译必需，但远远不够</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  {/* 三步链 */}
+  <Box style={{ position: 'absolute', left: 60, top: 200, width: 1160, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+    {[
+      { n: '1', t: '统一语言', d: '词典反查优先\nMT 只兜底' },
+      { n: '2', t: '统一表述', d: '同义词词林\n只取严格同义簇' },
+      { n: '3', t: '精确比对', d: '簇键取交集\n不靠向量' },
+    ].map((s, i) => (
+      <Animation animType="fadeIn" duration={520} startType={i === 0 ? 'click' : 'afterPrevious'}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+          <Box style={{ width: 300, height: 150, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+            <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 14, fontWeight: 'bold', color: '#175EEC' }}>STEP {s.n}</Text>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 22, fontWeight: 'bold', color: '#12377F', marginTop: 8 }}>{s.t}</Text>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86', marginTop: 8, lineHeight: 1.45 }}>{s.d}</Text>
+          </Box>
+          {i < 2 && <Text style={{ fontFamily: '思源黑体', fontSize: 26, color: '#8FA0BC' }}>→</Text>}
+        </Box>
+      </Animation>
+    ))}
+  </Box>
+
+  {/* 案例链 */}
+  <Box style={{ position: 'absolute', left: 60, top: 388, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ background: '#E0ECFA', borderRadius: 12, padding: 24, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, fontWeight: 'bold', color: '#175EEC' }}>实测案例：weird 与"诡异"</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          {[
+            { a: 'weird', b: '词典反查 → 古怪' },
+            { a: '古怪', b: '词林簇 Ed43C01' },
+            { a: '同簇命中', b: '诡异' },
+          ].map((x, i) => (
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 3 }}>
+                <Text style={{ fontFamily: '思源黑体', fontSize: 19, fontWeight: 'bold', color: '#12377F' }}>{x.a}</Text>
+                <Text style={{ fontFamily: '思源黑体', fontSize: 13, color: '#5A6B86' }}>{x.b}</Text>
+              </Box>
+              {i < 2 && <Text style={{ fontFamily: '思源黑体', fontSize: 22, color: '#175EEC' }}>→</Text>}
+            </Box>
+          ))}
+        </Box>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#12377F' }}>判定：同类，可共用答案</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, top: 574, width: 1160 }}>
+    <Animation animType="fadeIn" duration={550} startType="afterPrevious">
+      <Text style={{ fontFamily: '思源黑体', fontSize: 17, color: '#A8362E' }}>反例：单词级机器翻译曾把 weird 翻成"发"，5 个 beam 候选全错——所以词典优先、MT 兜底且必质检。</Text>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 10 · 词林 4.5 万词 / 词典 7.5 万译名</Text>
+</Slide>

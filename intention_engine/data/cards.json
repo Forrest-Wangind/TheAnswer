@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "reset_at": "2026-12-17T16:15:34"
+  },
+  "cards": [
+    {
+      "word": "lever",
+      "word_zh": "杠杆",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "公园里的跷跷板",
+      "anchor_reason": "5岁孩子几乎都玩过或见过跷跷板，能直接观察到一头压下去另一头翘起来，是杠杆最直观的日常经验。",
+      "hook_one_liner": "跷跷板就是一根会翘起来的长板子，中间有个支点，这就是杠杆！",
+      "hook_explain": "用孩子玩过的跷跷板把『杠杆』这个抽象词变成看得见的动作，符合5岁具体形象思维。",
+      "sentence_pattern": "A seesaw is a lever.",
+      "prior_knowledge": [
+        "玩过或见过跷跷板",
+        "知道『压下去』和『翘起来』是相反的动作"
+      ],
+      "story_scene": "公园里一个红色跷跷板，中间有圆形支点，一头坐着小兔子压下去，另一头的小熊被翘到半空，孩子指着跷跷板说『lever』。",
+      "close_up_shot": "跷跷板中间那个红色圆形支点特写：圆圆的、亮亮的，长板子正压在它上面，支点两边板子一高一低。",
+      "teaching_beats": [
+        "先看跷跷板：一头压下去，另一头就翘起来。",
+        "找到中间那个圆圆的支点，板子绕着它转。",
+        "跟读：A seesaw is a lever. 跷跷板就是杠杆。"
+      ],
+      "age_band": [
+        "5-6"
+      ],
+      "confidence": 0.95,
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "3D卡通",
+        "duration_sec": 12,
+        "ratio": "16:9"
+      },
+      "card_id": "g3851ae9f",
+      "stage": "cold",
+      "source": "ai",
+      "confirmed": true,
+      "created_at": "2026-12-17T16:28:51",
+      "used_count": 1,
+      "last_used_at": "2026-12-17T16:28:51",
+      "linked_profile": {
+        "profile_id": "pbb74ae",
+        "audience": {
+          "role": "小点心",
+          "gender": "男",
+          "birth": "2021-06",
+          "grade": "幼儿园大班"
+        },
+        "speaker": {
+          "role": "爷爷",
+          "birth": "1961-09",
+          "education": "小学"
+        },
+        "domain": "英语"
+      },
+      "linked_question": "生成一段讲述杠杆原理的视频"
+    },
+    {
+      "word": "lever",
+      "word_zh": "杠杆",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "公园里的跷跷板",
+      "anchor_reason": "13-15 岁孩子几乎都玩过或见过跷跷板，能直接观察到『中间支点、两边距离不同、轻重不同』，是杠杆最直观的日常原型。",
+      "hook_one_liner": "跷跷板就是一根会转的硬棒，中间那个点叫支点，这就是杠杆。",
+      "hook_explain": "用孩子玩过的跷跷板把『杠杆』从课本词变成身体经验，先建立『硬棒+支点+两端用力』的画面，再迁移到剪刀和撬棍。",
+      "sentence_pattern": "A lever is a stiff bar that turns around a fixed point called the fulcrum.",
+      "prior_knowledge": [
+        "知道跷跷板中间有固定不动的轴",
+        "能区分『用力压下去』和『被压起来』"
+      ],
+      "story_scene": "公园里一个孩子坐在跷跷板一端，另一端放着一块大石头；跷跷板中间有醒目的红色圆形支点，孩子轻轻一压，石头被翘起来，画面用箭头标出支点和两端。",
+      "close_up_shot": "跷跷板中间那个红色圆形支点特写：圆盘中心有一颗银色螺栓，支点两侧的木板微微上下摆动。",
+      "teaching_beats": [
+        "先指认跷跷板中间不动的红色圆点：这就是支点。",
+        "再指整根木板：一根硬棒绕着支点转，这就是杠杆。",
+        "最后让孩子用手压一端，观察另一端翘起，说出『杠杆能帮我们搬动重东西』。"
+      ],
+      "age_band": [
+        "13-15"
+      ],
+      "confidence": 0.95,
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "3D卡通",
+        "duration_sec": 12,
+        "ratio": "16:9"
+      },
+      "card_id": "g1bc6536c",
+      "stage": "cold",
+      "source": "ai",
+      "confirmed": true,
+      "created_at": "2026-12-17T17:18:16",
+      "used_count": 1,
+      "last_used_at": "2026-12-17T17:18:16",
+      "linked_profile": {
+        "profile_id": "p7d1f5d",
+        "audience": {
+          "role": "雅雅",
+          "gender": "女",
+          "birth": "2012-08",
+          "grade": "初一"
+        },
+        "speaker": {
+          "role": "爷爷",
+          "birth": "1955-03",
+          "education": "本科"
+        },
+        "domain": "英语"
+      },
+      "linked_question": "生成一段讲述杠杆原理的视频"
+    },
+    {
+      "word": "lever",
+      "word_zh": "杠杆",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "公园里的跷跷板",
+      "anchor_reason": "5岁孩子几乎都玩过或见过跷跷板，知道一头坐重的人会往下沉，这是最直观的杠杆经验。",
+      "hook_one_liner": "跷跷板就是一根会翘起来的长板子，中间有个小支点，一头压下去，另一头就翘起来。",
+      "hook_explain": "用孩子玩过的跷跷板把『杠杆』变成看得见的长板和支点，不需要先懂力，先懂『一头下、一头上』。",
+      "sentence_pattern": "A seesaw is a lever.",
+      "prior_knowledge": [
+        "玩过或见过跷跷板",
+        "知道重的一头会往下沉"
+      ],
+      "story_scene": "公园里一块红色长板架在中间的黄色三角支点上，左边坐着一只胖胖的小熊，右边坐着一只小兔子，小熊往下沉，小兔子被翘到半空，板子中间亮起一个红色圆点标出支点。",
+      "close_up_shot": "跷跷板中间那个红色圆形支点特写：圆点正好卡在长板下面，板子一上一下时圆点稳稳不动。",
+      "teaching_beats": [
+        "先指认长板子：这就是跷跷板，也是一根杠杆。",
+        "再指认中间红色圆点：它叫支点，板子绕着它转。",
+        "最后看动作：左边压下去，右边就翘起来。"
+      ],
+      "age_band": [
+        "5-6"
+      ],
+      "confidence": 0.95,
+      "gen_params": {
+        "asset_type": "视频",
+        "style": "3D卡通",
+        "duration_sec": 12,
+        "ratio": "16:9"
+      },
+      "card_id": "gff497e79",
+      "stage": "cold",
+      "source": "ai",
+      "confirmed": true,
+      "created_at": "2026-12-17T17:20:14",
+      "used_count": 1,
+      "last_used_at": "2026-12-17T17:20:14",
+      "linked_profile": {
+        "profile_id": "pbb74ae",
+        "audience": {
+          "role": "小点心",
+          "gender": "男",
+          "birth": "2021-06",
+          "grade": "幼儿园大班"
+        },
+        "speaker": {
+          "role": "爷爷",
+          "birth": "1961-09",
+          "education": "小学"
+        },
+        "domain": "英语"
+      },
+      "linked_question": "生成一段讲述杠杆原理的视频"
+    }
+  ]
+}

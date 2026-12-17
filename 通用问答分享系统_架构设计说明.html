@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通用问答分享系统 · 架构设计说明</title>
+<style>
+  :root{
+    --ink:#1a2230; --ink-soft:#4b5566; --muted:#7b8595; --line:#e3e8ef;
+    --bg:#f6f8fb; --card:#ffffff; --accent:#137a6b; --accent-soft:#e6f4f1;
+    --red:#c8362f; --red-soft:#fdecea; --green:#1f8a52; --green-soft:#e8f6ee;
+    --amber:#a86a12; --amber-soft:#fdf3e2; --violet:#6b46c1; --violet-soft:#f1ecfb;
+    --code-bg:#1e2733; --code-ink:#e6edf3;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    font-size:14px;line-height:1.75;}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 40px 80px;}
+  .cover{background:linear-gradient(135deg,#137a6b,#0c4f47);color:#fff;border-radius:18px;
+    padding:44px 44px;margin-bottom:28px;}
+  .cover .kicker{font-size:12px;letter-spacing:2px;opacity:.8;text-transform:uppercase;}
+  .cover h1{font-size:30px;margin:12px 0 8px;line-height:1.35;font-weight:700;}
+  .cover p{opacity:.9;margin:4px 0;font-size:14px;}
+  .cover .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;}
+  .cover .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:5px 12px;border-radius:20px;font-size:12px;}
+  .note{background:var(--accent-soft);border:1px solid #bfe3dc;border-left:4px solid var(--accent);
+    border-radius:10px;padding:16px 22px;margin:24px 0;}
+  .note b{color:var(--accent);}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin-bottom:28px;}
+  .toc h3{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600;}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:36px;}
+  .toc li{margin:3px 0;break-inside:avoid;}
+  .toc a{color:var(--ink-soft);text-decoration:none;}
+  .toc a:hover{color:var(--accent);}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:26px 30px;margin-bottom:20px;}
+  h2{font-size:20px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--accent-soft);}
+  h2 .num{color:var(--accent);margin-right:10px;}
+  h3{font-size:15px;margin:22px 0 10px;color:var(--ink);}
+  p{margin:10px 0;}
+  ul,ol{margin:10px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  .lead{font-size:15px;color:var(--ink-soft);}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#f0f6f4;font-weight:600;color:var(--ink);}
+  tr:nth-child(even) td{background:#fafcfb;}
+  td b{color:var(--ink);}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;}
+  .t-red{background:var(--red-soft);color:var(--red);}
+  .t-green{background:var(--green-soft);color:var(--green);}
+  .t-amber{background:var(--amber-soft);color:var(--amber);}
+  .t-blue{background:var(--accent-soft);color:var(--accent);}
+  .t-violet{background:var(--violet-soft);color:var(--violet);}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .box{background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .box h4{margin:0 0 8px;font-size:14px;}
+  .box.red{border-left:4px solid var(--red);}
+  .box.green{border-left:4px solid var(--green);}
+  .box.amber{border-left:4px solid var(--amber);}
+  .box.blue{border-left:4px solid var(--accent);}
+  .callout{border-radius:8px;padding:14px 18px;margin:14px 0;font-size:13px;}
+  .callout.red{background:var(--red-soft);color:#7a231e;}
+  .callout.green{background:var(--green-soft);color:#155e38;}
+  .callout.blue{background:var(--accent-soft);color:#0c4f47;}
+  .callout.amber{background:var(--amber-soft);color:#7a4a0c;}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;
+    overflow-x:auto;font-size:12.5px;line-height:1.6;margin:12px 0;
+    font-family:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;}
+  code{font-family:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;}
+  p code,li code,td code{background:#eef2f5;color:var(--violet);padding:1px 5px;border-radius:4px;font-size:12px;}
+  .foot{font-size:11px;color:var(--muted);margin-top:6px;}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-size:12px;}
+  .flow .step{background:var(--accent-soft);color:#0c4f47;border-radius:8px;padding:6px 12px;font-weight:500;}
+  .flow .arw{color:var(--muted);}
+  @media(max-width:640px){.wrap{padding:16px;}section{padding:20px 18px;}.toc ol{columns:1;}.cover h1{font-size:24px;}}
+  @media print{body{background:#fff;}.wrap{max-width:100%;padding:0;}section,.cover{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="kicker">Architecture Design · Hobby Project</div>
+  <h1>通用问答分享系统<br>架构设计说明</h1>
+  <p>个人兴趣项目 · 不含商业目标 · 聚焦完整功能形态与可落地的工程结构</p>
+  <div class="meta">
+    <span>版本 v1.0</span>
+    <span>日期 2026-12-09</span>
+    <span>仅架构设计 · 暂不生成代码</span>
+    <span>五层架构 · BYOK 可插拔 · 采用排序</span>
+  </div>
+</div>
+
+<div class="note">
+  <b>定位说明：</b>本文按"个人兴趣项目"设计——把原始设想的六个功能（搜索推荐答案、采用收藏排序、AI 解答、发布答案、积分奖励、悬赏问答）完整落地，不引入商业场景收窄，也不考虑获客与变现。目标是<b>架构清晰、单机可跑、模块可替换</b>。文中不含可直接运行的代码，只给结构、模型、流程与公式。
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">设计目标与原则</a></li>
+    <li><a href="#s2">总体分层架构</a></li>
+    <li><a href="#s3">核心数据模型</a></li>
+    <li><a href="#s4">关键业务流程</a></li>
+    <li><a href="#s5">排序与推荐算法</a></li>
+    <li><a href="#s6">AI 服务与 BYOK 设计</a></li>
+    <li><a href="#s7">积分与悬赏机制</a></li>
+    <li><a href="#s8">接口约定</a></li>
+    <li><a href="#s9">技术选型</a></li>
+    <li><a href="#s10">非功能设计</a></li>
+    <li><a href="#s11">演进路线</a></li>
+  </ol>
+</div>
+
+<section id="s1">
+  <h2><span class="num">01</span>设计目标与原则</h2>
+  <h3>要实现的六项能力</h3>
+  <table>
+    <tr><th style="width:22%">能力</th><th>落到系统的要求</th></tr>
+    <tr><td>搜索推荐答案</td><td>全文检索 + 语义检索双通道；按推荐指数排序，支持按时间/热度切换</td></tr>
+    <tr><td>采用 / 收藏 / 排序</td><td>"采用"是一等公民动作，带采纳者权重；个人可多选、自定义排序收藏夹</td></tr>
+    <tr><td>AI 解答</td><td>无满意答案时触发；前期 BYOK、后期官方模型，上层无感知</td></tr>
+    <tr><td>发布答案</td><td>富文本 + 图片/视频；来源可标注；AI 生成内容强制标识</td></tr>
+    <tr><td>积分奖励</td><td>答案被采用/赞同 → 声望与积分；规则可配置、流水可追溯</td></tr>
+    <tr><td>悬赏问答</td><td>提问者预付积分悬赏，答者提交后由提问者采纳发放</td></tr>
+  </table>
+  <h3>五条设计原则</h3>
+  <div class="grid g2">
+    <div class="box blue"><h4>1. 采用优先于点赞</h4><p>采纳是强信号（"这个答案解决了我的问题"），权重远高于弱信号点赞。排序算法围绕采纳构建。</p></div>
+    <div class="box blue"><h4>2. 模型可插拔</h4><p>所有 AI 调用走统一网关，适配器模式隔离厂商差异。换模型 = 改配置，不改业务代码。</p></div>
+    <div class="box blue"><h4>3. 密钥不落地明文</h4><p>用户自带密钥加密存储、按 user_id 隔离、不回传前端、日志脱敏。</p></div>
+    <div class="box blue"><h4>4. 一切可追溯</h4><p>积分变动、AI 调用、采纳行为全部写流水，支持审计与回滚。</p></div>
+    <div class="box blue"><h4>5. 单机优先</h4><p>个人项目以 Docker Compose 单机部署为默认，不做微服务拆分，模块以代码边界隔离。</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>总体分层架构</h2>
+  <p class="lead">自上而下五层，依赖单向（上层调用下层，下层不感知上层）。</p>
+  <table>
+    <tr><th style="width:16%">层</th><th style="width:30%">模块</th><th>职责</th></tr>
+    <tr><td>接入层</td><td>Web / 小程序 / 移动端 / 开放 API</td><td>多端渲染、交互采集；只依赖网关，不直接访问服务</td></tr>
+    <tr><td>网关层</td><td>API 网关</td><td>统一鉴权、限流、路由、请求审计、响应封装</td></tr>
+    <tr><td>服务层</td><td>问答 / 采用 / AI / 激励 四服务</td><td>业务用例编排、事务边界、领域规则执行</td></tr>
+    <tr><td>引擎层</td><td>排序 / 推荐 / 规则 三引擎</td><td>纯计算、无状态；供服务层调用，便于独立测试与替换</td></tr>
+    <tr><td>数据层</td><td>PostgreSQL / 搜索引擎 / Redis / 对象存储</td><td>持久化、全文检索、缓存与队列、媒体文件</td></tr>
+  </table>
+  <h3>服务层四服务边界</h3>
+  <ul>
+    <li><b>问答服务</b>：问题的 CRUD、答案的 CRUD、悬赏生命周期、内容审核入口。</li>
+    <li><b>采用服务</b>：采纳/取消采纳、赞同/反对、收藏夹、个人排序、触发排序引擎重算。</li>
+    <li><b>AI 服务</b>：生成答案、流式输出、超时降级、缓存命中、调用计量。</li>
+    <li><b>激励服务</b>：积分发放/扣减、声望计算、悬赏结算、流水记账。</li>
+  </ul>
+  <div class="callout amber"><b>事务边界：</b>采纳答案会同时改"采用关系表 + 答案统计字段 + 作者积分流水"。用一个领域事件 <code>AnswerAdopted</code> 驱动，主流程只写采用关系，其余由异步消费者补偿，避免长事务。</div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>核心数据模型</h2>
+  <p class="lead">十二个核心实体。关系型为主，检索与向量索引从主数据同步。</p>
+  <h3>3.1 实体一览</h3>
+  <table>
+    <tr><th style="width:20%">表</th><th style="width:34%">关键字段</th><th>说明</th></tr>
+    <tr><td><b>users</b></td><td>id, nickname, email, password_hash, reputation, points, created_at</td><td>用户；声望与积分分离（声望不可消费，积分可消费）</td></tr>
+    <tr><td><b>questions</b></td><td>id, user_id, title, body, tags[], cluster_id, is_canonical, status, bounty_points, accepted_answer_id, created_at</td><td>问题（变体）；cluster_id 指向问题簇，is_canonical 标记规范问法；status 含 open / solved / closed</td></tr>
+    <tr><td><b>question_clusters</b></td><td>id, canonical_qid, canonical_text, intent_slots(jsonb), centroid_vector, merged_from[], status, created_at</td><td>问题簇；一个意图的载体，答案与采用统计挂在簇级</td></tr>
+    <tr><td><b>cluster_merges</b></td><td>id, src_cluster_id, dst_cluster_id, score, method(auto/review), operator, created_at</td><td>归并日志；记录谁并谁、分数与方式，支持回滚</td></tr>
+    <tr><td><b>answers</b></td><td>id, cluster_id, question_id, user_id, content, media_urls[], source_url, is_ai, ai_model, adopt_count, agree_count, created_at</td><td>答案；挂 cluster_id 实现簇级共享，is_ai 强制标识</td></tr>
+    <tr><td><b>adoptions</b></td><td>id, answer_id, user_id, weight, created_at</td><td>采用关系；user_id + answer_id 唯一，weight 记录采纳时权重</td></tr>
+    <tr><td><b>votes</b></td><td>id, answer_id, user_id, value(+1/-1), created_at</td><td>赞同/反对；与采纳分离</td></tr>
+    <tr><td><b>collections</b></td><td>id, user_id, answer_id, sort_order</td><td>个人收藏夹；sort_order 支持自定义排序</td></tr>
+    <tr><td><b>point_ledger</b></td><td>id, user_id, delta, type, ref_type, ref_id, balance_after, created_at</td><td>积分流水；只追加不修改，type 标明来源</td></tr>
+    <tr><td><b>ai_credentials</b></td><td>id, user_id, provider, enc_key, mask, is_default, created_at</td><td>BYOK 密钥；enc_key 为密文，mask 仅显示末尾四位</td></tr>
+    <tr><td><b>ai_invocations</b></td><td>id, user_id, question_id, model, in_tokens, out_tokens, latency_ms, cost, cached, created_at</td><td>AI 调用账本；用于成本统计与缓存命中分析</td></tr>
+  </table>
+  <h3>3.2 关键约束</h3>
+  <ul>
+    <li><code>adoptions(answer_id, user_id)</code> 唯一约束 —— 一人对一答案只能采纳一次，取消后可重新采纳。</li>
+    <li><code>questions.accepted_answer_id</code> 可为空 —— 一个问题允许多个"被采用"答案（多选），并额外标记"首选答案"。</li>
+    <li><code>answers.adopt_count / agree_count</code> 为冗余统计字段，由事件消费者维护，读多写少。</li>
+    <li><code>point_ledger</code> 采用复式记账思路，任何积分变动必有流水，余额可由流水重算校验。</li>
+    <li><code>questions.cluster_id</code> 非空 —— 每条问题必须归属一个簇；新建问题先自成一簇（is_canonical=true），后续被归并时该簇并入目标簇、原问题降级为变体。</li>
+    <li><b>禁止链式传递合并</b> —— A→B→C 不得由 A→B、B→C 推导，必须直接验证 A 与 C 的相似度，避免误差滚动放大。</li>
+  </ul>
+  <h3>3.3 索引设计</h3>
+  <table>
+    <tr><th style="width:26%">存储</th><th>索引 / 用途</th></tr>
+    <tr><td>PostgreSQL</td><td><code>answers(question_id, adopt_count DESC)</code> 排序主索引；<code>questions(tags)</code> GIN 数组索引；<code>point_ledger(user_id, created_at)</code> 流水查询</td></tr>
+    <tr><td>搜索引擎</td><td>question.title/body、answer.content 全文索引；中文分词（IK / jieba）；按 adopt_count 做 function score</td></tr>
+    <tr><td>向量库</td><td>question_clusters.centroid_vector 与 questions 变体 embedding 的 HNSW 索引，用于归类召回与语义检索（可先用 pgvector 省一个组件）</td></tr>
+    <tr><td>Redis</td><td>热问题答案列表缓存、AI 生成结果缓存（key = 问题指纹）、限流计数、队列</td></tr>
+  </table>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>关键业务流程</h2>
+  <h3>4.1 搜索答案（主链路）</h3>
+  <div class="flow">
+    <span class="step">输入查询</span><span class="arw">→</span>
+    <span class="step">全文检索</span><span class="arw">+</span>
+    <span class="step">语义检索</span><span class="arw">→</span>
+    <span class="step">命中问题簇</span><span class="arw">→</span>
+    <span class="step">排序引擎打分</span><span class="arw">→</span>
+    <span class="step">返回簇答案池</span>
+  </div>
+  <p>检索先定位到<b>问题簇</b>而非单条问题，再返回该簇的共享答案池（按推荐指数排序）；未归簇的新查询走 4.6 的归类流程。命中缓存则跳过检索直接返回；无结果或结果分数低于阈值时，前端展示"AI 解答"入口。</p>
+
+  <h3>4.2 采用答案</h3>
+  <ol>
+    <li>用户点"采用" → 采用服务写 <code>adoptions</code>，按采纳者声望算 weight。</li>
+    <li>发布领域事件 <code>AnswerAdopted(answerId, userId, weight)</code>。</li>
+    <li>异步消费者：更新答案 <code>adopt_count</code> → 重算排序分 → 给作者记积分流水 → 更新问题 solved 状态。</li>
+    <li>使该问题的答案列表缓存失效。</li>
+  </ol>
+
+  <h3>4.3 AI 解答</h3>
+  <div class="flow">
+    <span class="step">触发生成</span><span class="arw">→</span>
+    <span class="step">问题指纹查缓存</span><span class="arw">→</span>
+    <span class="step">未命中：网关选适配器</span><span class="arw">→</span>
+    <span class="step">流式生成</span><span class="arw">→</span>
+    <span class="step">写库(is_ai=true)</span><span class="arw">→</span>
+    <span class="step">记调用账本</span>
+  </div>
+  <p>适配器选择顺序：缓存 → 官方模型（若启用）→ 用户自带模型（若配置）→ 明确失败提示。任何一步超时都降级到下一级，不允许静默失败。</p>
+
+  <h3>4.4 悬赏问答</h3>
+  <ol>
+    <li>提问者设置悬赏积分 → 激励服务<b>先冻结扣分</b>（写负数流水）→ 问题进入悬赏池。</li>
+    <li>答者提交答案 → 与普通答案同流程进入候选。</li>
+    <li>提问者采纳某答案 → 冻结积分转入该答者账户（两条流水：支出 + 收入）。</li>
+    <li>超时未采纳 → 按规则退回或部分打赏，写回流流水。</li>
+  </ol>
+  <div class="callout red"><b>资金安全：</b>悬赏扣分与发放必须在同一激励服务内以事务完成，禁止跨服务直接改余额。所有积分变化可凭 <code>point_ledger</code> 逐笔回溯。</div>
+
+  <h3>4.5 发布答案</h3>
+  <p>支持富文本 + 图片/视频（对象存储）+ 来源链接。若内容来自 AI，必须带 <code>is_ai=true</code> 与模型名，前端强制展示"AI 生成"标识——这与商业版"真人背书"策略一致，避免误导。</p>
+
+  <h3>4.6 问题归类（同类问题归并为一个簇）</h3>
+  <p>同一意图常被问成十几种说法："孩子 he/she 总搞混怎么教""娃老把 his 说成 her""第三人称代词分不清"。字面重叠可能极低，但可共用一份答案。归类不是字符串去重，而是<b>意图归并</b>——因为纯关键词会漏掉改写，纯向量又会把"文本像、意图不同"的问题（"虚拟语气怎么讲" vs "虚拟语气练习题"）错并成簇。</p>
+
+  <table>
+    <tr><th style="width:16%">层</th><th style="width:30%">解决什么</th><th>做法</th></tr>
+    <tr><td><b>① 归一化</b></td><td>消除描述中的噪音</td><td>OpenCC 繁简、全半角、大小写、停用词（"请问/有没有/怎么办"）、领域同义词表（娃/孩子/小孩→统一）。<b>归一只作用于召回，展示仍用原文</b>。</td></tr>
+    <tr><td><b>② 混合召回</b></td><td>取候选集，宁滥勿缺</td><td>BM25 字面 + 向量（bge-m3 等中英混合模型）双路，RRF 融合排名，取 Top 50。纯向量对术语/数字不敏感，纯字面对改写失效，两路互补。</td></tr>
+    <tr><td><b>③ 意图槽位校验</b></td><td>踢掉"文本像、意图不同"的假候选</td><td>抽取槽位：实体（he/she、虚拟语气）+ 意图（求讲解/求练习/求方法）+ 对象（孩子/自己/学生）+ 约束（年龄/水平）。<b>槽位不一致直接淘汰</b>，这是防误合并的主闸门。</td></tr>
+    <tr><td><b>④ 交叉编码精排</b></td><td>对剩余候选精确打分</td><td>Cross-Encoder 把 (A,B) 拼接后算交互相似度，比双塔向量准，对 Top 5 逐对打分。</td></tr>
+    <tr><td><b>⑤ 阈值决策</b></td><td>收敛为唯一结论</td><td>双阈值（<b>0.88 / 0.72 仅为示例值，须按 4.6.1 流程实测校准</b>）：≥上界自动并簇；≤下界新建簇；之间灰区挂"待复核"，<b>先按新建走不阻断提问</b>，后台人工确认。</td></tr>
+  </table>
+
+  <div class="callout red"><b>铁律：误合并的代价远高于漏合并。</b>把两个不同问题并进一簇，等于把答案池搅浑、污染排序信号、让用户看到不相关答案，且用户难以纠正；漏合并只是多一个碎簇。因此阈值必须偏保守，灰区宁可走人工，也禁止低阈值自动并。</div>
+
+  <h3>4.6.1 阈值如何校准</h3>
+  <p>阈值不是拍脑袋定的经验值，它高度依赖<b>模型版本、分数归一化方式、领域与意图粒度</b>——换个 embedding 模型，同一个 0.88 对应的精度可能完全不同。因此阈值必须与模型绑定后写入配置，禁止硬编码。定阈值的标准流程：</p>
+  <table>
+    <tr><th style="width:6%">#</th><th style="width:26%">步骤</th><th>做法</th></tr>
+    <tr><td>1</td><td>建 pairwise 标注集</td><td>从历史问题抽 <b>1500–3000 对</b>候选（正负比约 1:3），人工标注"是否同意图"</td></tr>
+    <tr><td>2</td><td>用同一模型打分</td><td>模型版本、归一化方式必须与线上完全一致，否则标注集作废</td></tr>
+    <tr><td>3</td><td>扫阈值画 PR 曲线</td><td>0.50→0.99 步长 0.01，逐点算 precision / recall。<b>用 PR 不用 ROC</b>：负样本压倒性多，ROC 会被稀释而高估效果</td></tr>
+    <tr><td>4</td><td>定上界</td><td>取 <b>precision ≥ 98%</b> 的最低分，保证自动并几乎不出错</td></tr>
+    <tr><td>5</td><td>定下界</td><td>取<b>灰区占比 ≤ 人工日产能</b>的分。下界是运营约束不是统计量：每天能审多少对，决定灰区最多能有多宽</td></tr>
+    <tr><td>6</td><td>交叉验证</td><td>分层 5 折，确认阈值在每折上 precision 波动 &lt; 2%</td></tr>
+  </table>
+  <div class="callout blue"><b>跨模型迁移靠概率校准：</b>不同模型的 0.88 含义不同，换模型就要重标一遍，成本极高。用标注集拟合 Platt scaling 或 isotonic regression，把原始分数映射为"校准后同簇概率"；此后阈值统一用概率表述（如"自动并 = 概率 ≥ 0.98"），换模型只需重拟合校准层，不必重标阈值。</div>
+  <div class="callout amber"><b>与铁律的呼应：</b>由于误合并代价远高于漏合并，上界应比统计最优更保守（宁可 precision 99% 而 recall 只到 65%），多出来的漏合并交给灰区人工与周期重聚类兜底，而不是靠放宽阈值解决。</div>
+
+  <h3>4.6.2 与"意图分类"的区别及技术选型</h3>
+  <p>三个常被混用的词实际分属两种范式：<b>意图分类 / 意图检测</b>是 pointwise（单条 → 封闭标签集），<b>意图归并</b>是 pairwise（成对 → 等价类 + 规范问法）。"意图检测"一词自身有歧义，学术上多与分类同义（SLU 中 slot filling 与 intent detection 成对出现），工程上有时专指 OOS 检测。</p>
+  <table>
+    <tr><th style="width:16%">维度</th><th style="width:26%">意图分类</th><th>意图归并（本文方案）</th></tr>
+    <tr><td>判定单元</td><td>单条 pointwise</td><td>成对 pairwise</td></tr>
+    <tr><td>输出</td><td>封闭标签集中的一个 label</td><td>等价类（簇）+ 规范问法</td></tr>
+    <tr><td>标签空间</td><td>预定义、固定</td><td>开放，随数据增长</td></tr>
+    <tr><td>主要方法</td><td>有监督多分类（Rasa DIET / Dialogflow / LUIS）</td><td>无监督/自监督 + 少量标注（向量检索 + 聚类 + 记录连接）</td></tr>
+    <tr><td>评价</td><td>accuracy / F1 / OOS recall</td><td>pairwise P/R + 簇质量</td></tr>
+  </table>
+  <p><b>为何不能替代：</b>①标签空间不匹配——分类器遇新意图只能吐 unknown，而 unknown 里混着"真新意图"与"已知意图的怪说法"，区分二者正是归并要做的；②颗粒度不够——"查天气"标签下有 500 种问法，分类只说同桶，不说哪些重复；③输出结构不同——分类不产生等价关系、规范问法，也不做传递闭包。<b>二者是上下游关系</b>：槽位抽取/分类可作归并前的 blocking 分桶，把 O(N²) 比对压到可算范围。</p>
+  <table>
+    <tr><th style="width:20%">层</th><th>现成可用的东西</th></tr>
+    <tr><td>向量模型</td><td><b>bge-m3</b>（dense+sparse+ColBERT，100+ 语言）、bge-large-zh-v1.5、GTE、Conan-embedding、Qwen3-Embedding；推理用 sentence-transformers / FlagEmbedding / TEI</td></tr>
+    <tr><td>精排模型</td><td>bge-reranker-v2-m3、Cohere Rerank、jina-reranker；可用 LCQMC 微调出更贴合中文问句匹配的 cross-encoder</td></tr>
+    <tr><td>聚类与去重框架</td><td><b>BERTopic</b>（UMAP+HDBSCAN+c-TF-IDF 自动命名，适合冷启动批量重聚类与生成规范问法）、<b>Splink</b>（Fellegi-Sunter 概率记录连接 + 传递闭包聚类）、<b>Dedupe</b>（主动学习式记录连接，最贴合 M1 半自动路线）、HDBSCAN/fastcluster（噪声点即"独立成簇"）</td></tr>
+    <tr><td>数据集</td><td><b>LCQMC</b>（23.8 万中文问句对）、BQ Corpus（银行客服 12 万对）、QQP、C-MTEB 中文榜——用于校准阈值与微调</td></tr>
+    <tr><td>LLM 兜底</td><td>灰区裁决、槽位抽取（structured output / function calling）、规范问法归纳。灰区占比 &lt;10%，成本可控</td></tr>
+  </table>
+  <div class="callout amber"><b>没有现成的那部分：</b>端到端的"问题簇服务"基本不存在——云厂商提供的是 FAQ 相似问法推荐与知识库匹配（Dialogflow CX、Vertex AI Search、阿里云智能对话机器人），闭源、不可审计、不暴露簇结构与回滚接口，且假设"已有标准问题集"。<b>商品化的是零件，装配才是工作量</b>：代价不对称的阈值决策、规范问法生成质量、增量簇维护、可审计回滚，四件事没有库直接提供。</div>
+  <div class="callout red"><b>必测的坑：</b>中文短文本 embedding 普遍存在各向异性，无关短句的余弦基线常有 0.6–0.7（经验观察，具体模型须实测）。这正是不能硬编码 0.88、必须有精排层与概率校准的原因。</div>
+
+  <p><b>聚类结果落成"问题簇"</b>，而不是给问题打个标签：</p>
+  <ul>
+    <li><code>question_clusters</code> 承载一个意图：规范问法（canonical）、槽位模板、簇心向量。</li>
+    <li>原 <code>questions</code> 降级为变体，<code>cluster_id</code> 指向所属簇，<code>is_canonical</code> 标记代表问法。</li>
+    <li><b>答案挂 <code>answers.cluster_id</code> 而非单条问题</b> —— 答案池在簇级共享，搜任一变体都命中同一簇看到全部答案。</li>
+  </ul>
+
+  <p>这一改带来三个连锁收益：</p>
+  <ol>
+    <li><b>采用信号不再稀释。</b>三个问法的采用数（38+21+9）累加到簇上，排序才有足够样本量——这是 5.1 推荐公式能成立的前提。</li>
+    <li><b>检索命中率跃升。</b>用户任一新问法只要归到簇，就能看到该簇全部答案，而非搜到一条没人答的孤儿问题。</li>
+    <li><b>AI 兜底更精准。</b>生成 AI 答案时用 <code>canonical_q + intent_slots + 簇内高采用答案</code> 作上下文，明显优于拿单条口语化问法直接喂模型。</li>
+  </ol>
+
+  <p><b>三个必须防的坑：</b></p>
+  <table>
+    <tr><th style="width:22%">风险</th><th style="width:38%">成因</th><th>对策</th></tr>
+    <tr><td><b>簇心漂移</b></td><td>用簇内变体向量均值当簇心，会被口语化变体带偏，新问法越来越难归入</td><td>簇心只由 canonical 向量维护，变体不参与均值；每周用高采用答案反推意图、复核规范问法</td></tr>
+    <tr><td><b>误合并传染</b></td><td>A 错并入 B 后，与 A 相似的问题被连锁吸进 B，误差滚雪球</td><td>归并必留 <code>cluster_merges</code> 日志支持回滚；灰区强制人工；禁止链式传递合并</td></tr>
+    <tr><td><b>冷启动碎裂</b></td><td>前 1000 条全新建簇，碎成一片难以收敛</td><td>周期批量重聚类：先按槽位粗分桶，桶内 HDBSCAN 自动发现簇并生成规范问法，人工只审"簇数是否合理"</td></tr>
+  </table>
+
+  <div class="callout blue"><b>落地节奏：</b>M1 不上向量，先做"归一化 + 槽位抽取 + 双阈值人工复核"半自动版（问题量小时人工比模型准，还能攒标注数据）；M2 接入向量召回 + Cross-Encoder，人工从"逐条判"降为"审灰区"；M3 批量重聚类 + 簇心自动维护，进入自运转。</div>
+
+  <h3>4.6.3 学术对应与本地化部署</h3>
+  <p><b>学术上没有"intent merging"这个词</b>，该问题横跨四个子领域，检索时应按层找：</p>
+  <table>
+    <tr><th style="width:16%">层次</th><th style="width:36%">学术术语</th><th>代表数据集 / 工作</th></tr>
+    <tr><td>判定层</td><td>复述识别 Paraphrase Identification；语义文本相似度 STS；<b>重复问题检测 Duplicate Question Detection</b></td><td>QQP、MRPC、PAWS-X、<b>LCQMC</b>、BQ Corpus</td></tr>
+    <tr><td>应用领域</td><td><b>社区问答 Community Question Answering (cQA)</b> 中的 question retrieval / deduplication</td><td>CQADupStack；SIGIR / CIKM / WSDM 大量工作</td></tr>
+    <tr><td>聚类合成层</td><td><b>相关性聚类 Correlation Clustering</b>；约束聚类（must-link / cannot-link）；实体解析 Entity Resolution</td><td>Bansal-Blum-Chawla 2004（理论源头）</td></tr>
+    <tr><td>发现层</td><td>开放意图发现 Open Intent Discovery；新类发现 Novel Class Discovery、GCD</td><td>DeepAligned (AAAI'21)、GCD (ICLR'22)</td></tr>
+  </table>
+  <p>其中最该记住两个：<b>Duplicate Question Detection</b> 是判定问题的标准名称；<b>Correlation Clustering</b> 是"归并"的数学母题——它研究的就是"局部一致的两两判断如何划分全局一致的簇"，这从理论上解释了 4.6 中"禁止链式传递合并"的必要性。中文语境下，这条路常称"<b>问句语义匹配</b>"。</p>
+
+  <p><b>本地小模型部署：三阶级联，不要一个模型包打三件事。</b></p>
+  <table>
+    <tr><th style="width:14%">层</th><th style="width:30%">模型</th><th>说明</th></tr>
+    <tr><td>① 召回</td><td><b>bge-small-zh-v1.5</b>（24M）、bge-base-zh-v1.5（102M）、gte-small-zh</td><td>ONNX int8 约 25MB，CPU 毫秒级。跑全量候选，<b>要的是速度不是绝对精度</b>——排错还能被下一层救回，漏掉就救不回</td></tr>
+    <tr><td>② 精排</td><td><b>bge-reranker-base</b>（278M）、<b>bce-reranker-base_v1</b>（中文语义匹配表现好）</td><td>仅 Top 20，CPU 百毫秒级。<b>更优做法</b>：用 LCQMC 微调 bert-base cross-encoder（102M），原生任务、效果常超通用 reranker 且小一半</td></tr>
+    <tr><td>③ 裁决</td><td><b>Qwen3-0.6B / 1.7B</b>、Qwen2.5-1.5B-Instruct（GGUF Q4）</td><td>只处理 &lt;10% 灰区，秒级。输出 JSON <code>{"same_intent": bool, "reason": str}</code></td></tr>
+  </table>
+  <div class="callout red"><b>三个坑：</b>①<b>小模型各向异性更严重</b>，24M 模型在中文短文本上无关句对基线可达 0.7–0.8，绝对分数不可信；②但<b>排序能力保留得不错</b>，所以它的定位是召回器而非判决器，真正卡阈值的是 cross-encoder 输出；③<b>换模型必须重新校准</b>——复用 4.6.1 的概率校准层，重拟合 Platt/isotonic 即可，不必重标阈值（这也说明阈值必须存配置）。</div>
+  <div class="callout blue"><b>个人项目最小栈：</b>FastEmbed（ONNX, bge-small-zh int8）召回 + onnxruntime（bge-reranker-base）精排 + pgvector(HNSW) 索引 + Ollama(qwen3:1.7b-q4) 裁决。全 CPU 可跑、无需 GPU、无需 API key、数据不出本机。<b>演进顺序：</b>先只上 ①②两级 + 人工审灰区，攒够 500 对标注后再决定是否接第三层。<b>不要一上来用 LLM 做两两判定</b>——O(N) 候选逐个过 LLM 慢且贵，且对 prompt 措辞敏感，稳定性不如微调过的小 cross-encoder。</div>
+  <div class="callout amber"><b>硬件前提：</b>若为 Intel Mac（无 CUDA / MPS），本地推理只能走 CPU，必须用 ONNX Runtime + int8 量化而非裸 PyTorch；embedding + reranker 合计内存 &lt;2GB。若为 Apple Silicon 可开 MPS，bge-base 级别明显更快。</div>
+
+  <h3>4.6.4 对照实验结论（已实测）</h3>
+  <p>2026-12-09 在 Intel Mac（4 核 CPU / 8GB / 无 GPU）实测 <code>bge-reranker-base</code> 与 <code>WangA/bert-base-finetuned-lcqmc-chinese</code>，评测集 360 对（LCQMC 同分布 300 对 + 教育真实场景 60 对）。完整报告见 <code>experiments/reranker_bench/REPORT.md</code>。</p>
+  <table>
+    <tr><th style="width:30%">模型</th><th style="width:22%">LCQMC 同分布 AUC</th><th style="width:22%">教育真实场景 AUC</th><th>判定</th></tr>
+    <tr><td>bge-reranker-base</td><td>0.914</td><td><b>0.733</b></td><td>跨域可用</td></tr>
+    <tr><td>LCQMC 微调 bert-base</td><td><b>0.948</b></td><td>0.469</td><td><b>低于随机，跨域失效</b></td></tr>
+  </table>
+  <p>配对 bootstrap 5000 次：教育域内 <code>AUC(bge) − AUC(微调) = 0.264, 95%CI [0.130, 0.401], p ≈ 0.0002</code>，差异高度显著。</p>
+  <div class="callout red"><b>根因：LCQMC 微调模型学的是"字面重叠"而非"语义等价"。</b>量化证据——LCQMC 训练集正例的字面 Jaccard 均值 <b>0.734</b>，而教育真实场景正例仅 <b>0.296</b>。该数据集的正样本多为模板改写（"怎么办理护照" vs "护照怎么办理"），模型因此学成"词面重合即同义"；一旦遇到真正的同义换词（"孩子怕考试怎么办" vs "小孩考试焦虑怎么缓解"，Jaccard 0.14），分数从 0.98 崩到 0.002。这是<b>数据集偏差</b>，不是模型能力问题。</div>
+  <div class="callout amber"><b>两个附带发现：</b>①<b>bge 绝对分数未校准</b>——LCQMC 上 72% 样本分数 ≥0.99，负样本均值也有 0.896，最高 precision 仅 0.735，印证 4.6.1 必须做概率校准；②<b>跨域校准有害</b>——用 LCQMC 拟合 isotonic 再套到教育域，AUC 反从 0.733 掉到 0.660，说明<b>校准必须在目标域自己的标注集上做</b>，标注成本绕不过去。</div>
+  <div class="callout green"><b>选型结论（修正 4.6.3 的建议）：</b>② 精排层<b>选 bge-reranker-base，不选 LCQMC 微调模型</b>——同分布上微调模型仅领先 0.034（无实际意义），跨域落后 0.264（致命）。但 bge 单用也不够：教育域最佳 precision 仅 0.692，达不到自动并簇要求。正确路径仍是"bge 精排 → 目标域 300–500 对标注 → isotonic 校准 → 灰区人工"。<b>本实验局限：教育子集仅 60 对且为手工构造，定性结论可信，定量数字须用平台真实数据复现。</b></div>
+
+  <h3>4.6.5 槽位校验实证：第③层为何不可省</h3>
+  <p>用一组"变量替换"测试直接验证第③层意图槽位校验的价值。取 <code>Q1="使用 king、queen 组合生成一段视频"</code>，只替换一个槽位，观察 bge 分数：</p>
+  <table>
+    <tr><th style="width:38%">对照</th><th style="width:20%">被替换的槽位</th><th style="width:14%">bge 分数</th><th>说明</th></tr>
+    <tr><td>用 king 和 queen 制作一段影片</td><td>无（同义词）</td><td>0.9998</td><td>合理，同义改写</td></tr>
+    <tr><td><b>生成一段文本对话</b></td><td><b>输出模态</b></td><td><b>0.9660</b></td><td><b>应降未降——答案无法共用</b></td></tr>
+    <tr><td>用猫、狗组合生成一段视频</td><td>核心实体</td><td>0.9580</td><td>实体全换仍判高</td></tr>
+    <tr><td>king 和 queen 是谁</td><td>意图（生成→查询）</td><td>0.5195</td><td>语义断裂才降下来</td></tr>
+  </table>
+  <div class="callout red"><b>结论：纯 reranker 测的是"话题相似"，不是"意图等价"。</b>它对实体、输出模态这类决定"答案能否共用"的槽位差异几乎无感，只有语义完全断裂才降分。若直接用分数自动并簇，"生成视频"与"生成文本对话"会被错误合并，把两个答案池搅浑。<b>这从实证上确证了第③层槽位校验是防误合并的主闸门。</b></div>
+  <p>已落地一个可交互验证工具 <code>experiments/reranker_bench/web_app.py</code>（<code>slot_extract.py</code> 抽槽位）：输出模态与意图动作用<b>封闭受控词表最长匹配</b>（可靠），核心实体用 jieba 分词 + 英文词提取（开放集合）。槽位冲突分级——<b>模态/意图冲突为硬冲突</b>，直接否决模型高分；<b>实体不重叠为软信号</b>，仅提示人工（因"代词分不清"与"he/she 怎么教"实体不同但意图相同）。实测该案例判定从"倾向同类 79%"翻转为"不同类（槽位冲突）"，同义词对照不误伤。</p>
+  <div class="callout amber"><b>边界：</b>槽位层与 reranker 是互补而非替代——"虚拟语气怎么讲"vs"虚拟语气练习题"槽位层未抓到（"练习题"是名词非动作），仍靠 reranker + 灰区人工兜底。词表需随领域扩展，这是持续运营成本。</div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>排序与推荐算法</h2>
+  <h3>5.1 答案推荐指数公式</h3>
+  <p>核心公式（多因子加权 + 时间衰减 + 贝叶斯平滑）：</p>
+  <pre><code>score(a) = (
+    w1 * Σ_{u ∈ adopters(a)} weight(u)        // 采纳加权，强信号
+  + w2 * wilson(a.agree, a.agree + a.disagree) // 赞同率置信区间
+  + w3 * quality(a)                             // 内容质量分
+  + w4 * authority(a.author)                    // 作者声望
+  + w5 * sourceBonus(a)                         // 有可溯源链接加分
+) / (age_hours + 2)^decay                       // 时间衰减
+
+其中：
+  weight(u)   = 1 + log(1 + reputation(u))     // 高声望用户采纳更值钱
+  quality(a)  = f(字数, 配图, 结构化, 被引用)
+  wilson(p,n) = 威尔逊置信区间下界，抑制小样本刷赞</code></pre>
+  <table>
+    <tr><th style="width:22%">因子</th><th style="width:12%">建议权重</th><th>理由</th></tr>
+    <tr><td>采纳加权</td><td>w1 = 0.45</td><td>最强信号，直接对应"解决了问题"</td></tr>
+    <tr><td>赞同置信度</td><td>w2 = 0.20</td><td>辅助信号，Wilson 抑制刷赞</td></tr>
+    <tr><td>内容质量</td><td>w3 = 0.15</td><td>鼓励结构化、有配图的答案</td></tr>
+    <tr><td>作者声望</td><td>w4 = 0.10</td><td>冷启动时的信任代理</td></tr>
+    <tr><td>来源可溯</td><td>w5 = 0.10</td><td>有权威链接的答案更可信</td></tr>
+  </table>
+  <div class="callout blue"><b>时间衰减：</b><code>decay ≈ 0.3~0.5</code>，让新答案有机会冒头，同时保留优质老答案的长尾。权重建议做成配置项，个人项目可随时调参观察效果。</div>
+
+  <h3>5.2 推荐引擎（个性化）</h3>
+  <ul>
+    <li><b>协同过滤</b>：基于"采纳了相似问题的用户也采纳了哪些答案"做召回。</li>
+    <li><b>语义相似</b>：用答案 embedding 找与当前问题语义相近的高分答案。</li>
+    <li><b>冷启动</b>：无用户画像时退化为纯排序引擎结果，不做个性化。</li>
+    <li><b>探索</b>：预留 5% 流量给新答案，避免马太效应锁死。</li>
+  </ul>
+  <div class="callout green"><b>个人项目建议：</b>先只实现 5.1 的排序公式 + 关键词检索，推荐引擎第二阶段再上。可用离线脚本定期重算分数写入 <code>answers.score</code>，避免每次查询实时计算。</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>AI 服务与 BYOK 设计</h2>
+  <p class="lead">这是原始设想里最有工程价值的部分：把"前期用户自费、后期官方模型"做成配置驱动的可插拔结构。</p>
+  <h3>6.1 适配器接口</h3>
+  <p>所有模型适配器实现统一接口，向上提供一致能力：</p>
+  <pre><code>interface AIAdapter {
+  modelId(): string
+  generate(prompt, context, options) -> stream      // 流式生成
+  countTokens(text) -> number
+  healthCheck() -> bool
+}
+
+// 三种实现（由配置选择）：
+//   OfficialAdapter  - 平台官方模型，读环境变量密钥
+//   ByokAdapter      - 用户自带密钥，读 ai_credentials 解密
+//   CacheAdapter     - 命中问题指纹，直接返回缓存答案</code></pre>
+  <h3>6.2 网关职责</h3>
+  <table>
+    <tr><th style="width:24%">能力</th><th>实现要点</th></tr>
+    <tr><td>路由选择</td><td>按用户配置与系统开关决定用哪个适配器；优先级：缓存 → 官方 → BYOK</td></tr>
+    <tr><td>流式输出</td><td>SSE 转发，首字即输出；前端配合"正在思考"提示降低感知延迟</td></tr>
+    <tr><td>超时降级</td><td>设 TTFT 上限；主模型超时自动切备用模型，绝不静默失败</td></tr>
+    <tr><td>缓存</td><td>问题归一化指纹（去空格/同义词）→ 答案缓存，高频问答秒级命中</td></tr>
+    <tr><td>计量</td><td>每次调用写 <code>ai_invocations</code>，记录 token、延迟、成本、是否命中缓存</td></tr>
+  </table>
+  <h3>6.3 密钥安全</h3>
+  <ul>
+    <li>用户密钥用环境变量主密钥 + AES-GCM 加密后存 <code>enc_key</code>，主密钥不入库。</li>
+    <li>前端只能看到 <code>mask</code>（如 <code>sk-xxx…abcd</code>），无法读取原文。</li>
+    <li>日志、错误信息、异常堆栈中禁止出现密钥明文；调用前脱敏。</li>
+    <li>按 <code>user_id</code> 做行级隔离，任何跨用户读取都拒绝。</li>
+  </ul>
+  <h3>6.4 演进到官方模型</h3>
+  <div class="callout amber"><b>切换方式：</b>把系统开关 <code>AI_PROVIDER_MODE</code> 从 <code>byok</code> 改为 <code>official</code>，网关自动优先走 OfficialAdapter。上层服务、数据表、前端交互均不变——这正是适配器架构的价值。</div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>积分与悬赏机制</h2>
+  <h3>7.1 双轨设计</h3>
+  <table>
+    <tr><th style="width:18%">概念</th><th style="width:20%">性质</th><th>获取 / 用途</th></tr>
+    <tr><td>声望 reputation</td><td>不可消费、长期累积</td><td>被采纳、被赞同获得；用于排序权重与身份标识</td></tr>
+    <tr><td>积分 points</td><td>可消费、可流转</td><td>发布优质答案获得；用于悬赏、兑换权益</td></tr>
+  </table>
+  <h3>7.2 积分规则（可配置）</h3>
+  <table>
+    <tr><th style="width:32%">事件</th><th style="width:16%">积分变动</th><th>说明</th></tr>
+    <tr><td>答案被采纳</td><td>+10 × 采纳者权重系数</td><td>核心激励，高声望采纳者给更多</td></tr>
+    <tr><td>答案被赞同</td><td>+1</td><td>设每日上限防刷</td></tr>
+    <tr><td>首发悬赏</td><td>− 悬赏额</td><td>冻结扣减，进入待发放</td></tr>
+    <tr><td>悬赏被采纳</td><td>+ 悬赏额（答者）</td><td>从冻结池转入</td></tr>
+    <tr><td>内容被举报成立</td><td>− 惩罚分</td><td>写流水，可追溯</td></tr>
+  </table>
+  <div class="callout red"><b>防刷三原则：</b>① 同一用户每日对同一作者的积分贡献设上限；② 新账号冷却期内不计入权重；③ 所有积分变动写流水，支持定期审计与回滚。个人项目即便不做反作弊系统，也要保留流水以便人工核查。</div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>接口约定</h2>
+  <p class="lead">REST 风格，网关统一前缀 <code>/api/v1</code>。仅列核心端点。</p>
+  <table>
+    <tr><th style="width:34%">端点</th><th style="width:10%">方法</th><th>说明</th></tr>
+    <tr><td><code>/questions</code></td><td>GET</td><td>搜索问题/答案列表，参数 q / sort / page</td></tr>
+    <tr><td><code>/questions</code></td><td>POST</td><td>提问，可带 bounty_points</td></tr>
+    <tr><td><code>/questions/:id/answers</code></td><td>POST</td><td>发布答案，支持 is_ai 标识</td></tr>
+    <tr><td><code>/answers/:id/adopt</code></td><td>POST</td><td>采纳答案，触发领域事件</td></tr>
+    <tr><td><code>/answers/:id/vote</code></td><td>POST</td><td>赞同/反对，body: value(±1)</td></tr>
+    <tr><td><code>/collections</code></td><td>GET/PUT</td><td>收藏夹与自定义排序</td></tr>
+    <tr><td><code>/ai/answer</code></td><td>POST</td><td>触发 AI 解答，SSE 流式返回</td></tr>
+    <tr><td><code>/credentials</code></td><td>POST</td><td>保存 BYOK 密钥，仅返回 mask</td></tr>
+    <tr><td><code>/me/points</code></td><td>GET</td><td>积分余额与流水</td></tr>
+  </table>
+  <h3>统一响应结构</h3>
+  <pre><code>{
+  "code": 0,            // 0 成功，非 0 为业务错误码
+  "message": "ok",
+  "data": { ... },
+  "requestId": "uuid"   // 全链路追踪
+}</code></pre>
+  <div class="callout blue"><b>错误分类（延续"绝不静默失败"原则）：</b>AI 调用失败必须显式返回三类状态之一——<code>not_found</code>（无可用答案）、<code>unreachable</code>（模型不可达）、<code>unknown</code>（未分类异常），并在前端给出对应提示，不允许把失败伪装成空结果。</div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>技术选型（个人项目务实版）</h2>
+  <table>
+    <tr><th style="width:20%">层</th><th style="width:30%">选型</th><th>理由</th></tr>
+    <tr><td>前端</td><td>React / Vue + TypeScript</td><td>生态成熟，组件化便于多端复用；小程序可用 Taro 同构</td></tr>
+    <tr><td>后端</td><td>NestJS (Node) 或 FastAPI (Python)</td><td>前者模块边界清晰适合分层；后者接 AI 生态更顺手。二选一即可</td></tr>
+    <tr><td>主库</td><td>PostgreSQL 16 + pgvector</td><td>一个库同时搞定关系数据、JSON 字段与向量检索，省组件</td></tr>
+    <tr><td>检索</td><td>Meilisearch（轻量）或 Elasticsearch</td><td>个人项目优先 Meilisearch；数据量上来再迁 ES</td></tr>
+    <tr><td>缓存/队列</td><td>Redis 7</td><td>缓存 + 简单队列（Stream / BullMQ）一肩挑</td></tr>
+    <tr><td>对象存储</td><td>MinIO（自建）或云 OSS</td><td>S3 兼容接口，图片视频外挂，DB 只存 URL</td></tr>
+    <tr><td>AI SDK</td><td>官方 SDK + 统一适配层</td><td>不绑死某家；适配器屏蔽差异</td></tr>
+    <tr><td>部署</td><td>Docker Compose 单机 + Nginx</td><td>一条命令起全栈，适合个人兴趣项目</td></tr>
+  </table>
+  <div class="callout green"><b>最小可跑组合：</b>前端 + 单后端 + PostgreSQL(pgvector) + Redis + MinIO + 一个 AI 模型。搜索引擎第一版可用 PostgreSQL 全文检索替代，等检索质量成为瓶颈再引入 Meilisearch。</div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>非功能设计</h2>
+  <table>
+    <tr><th style="width:18%">维度</th><th>要点</th></tr>
+    <tr><td>安全</td><td>密钥加密隔离；HTTPS 全站；内容审核入口（文本 + 图片）；防刷与限流在网关层统一做</td></tr>
+    <tr><td>性能</td><td>答案列表缓存；排序分离线重算；AI 高频问答缓存；数据库读写分离暂不需要</td></tr>
+    <tr><td>一致性</td><td>采纳/积分走领域事件最终一致；余额以流水为准，可重算校验</td></tr>
+    <tr><td>可观测</td><td>requestId 全链路；AI 调用账本；关键事件日志；个人项目可先接简单日志面板</td></tr>
+    <tr><td>可扩展</td><td>服务以代码模块隔离，未来可拆微服务；适配器/规则均配置化</td></tr>
+    <tr><td>可恢复</td><td>定期备份 PostgreSQL；流水支持重放；缓存可随时重建</td></tr>
+  </table>
+  <h3>明确不做的（控制范围）</h3>
+  <ul>
+    <li>不做多租户、不做复杂权限 RBAC（个人项目单角色足够）。</li>
+    <li>不做分布式事务、不做消息队列集群（Redis Stream 够用）。</li>
+    <li>不做实时推荐训练（离线规则 + 简单协同即可）。</li>
+    <li>不做现金结算（积分体系保留，但只做虚拟流转）。</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>演进路线</h2>
+  <table>
+    <tr><th style="width:16%">阶段</th><th style="width:24%">目标</th><th>内容</th></tr>
+    <tr><td><b>M1 骨架</b></td><td>问答闭环跑通</td><td>用户、提问、回答、全文检索、基础排序；无 AI、无积分</td></tr>
+    <tr><td><b>M2 采用与排序</b></td><td>核心机制落地</td><td>采纳、赞同、收藏、排序公式、领域事件、积分流水</td></tr>
+    <tr><td><b>M3 AI 可插拔</b></td><td>解答兜底</td><td>统一网关、BYOK 适配器、缓存、流式输出、调用账本</td></tr>
+    <tr><td><b>M4 悬赏与激励</b></td><td>完整玩法</td><td>悬赏生命周期、声望体系、积分规则可配置、防刷</td></tr>
+    <tr><td><b>M5 体验优化</b></td><td>质量提升</td><td>语义检索、个性化推荐、关系图可视化、多端适配</td></tr>
+  </table>
+  <div class="callout amber"><b>建议节奏：</b>M1→M2 是必做核心（体现产品灵魂），M3 是原始设想的特色（BYOK 演进），M4/M5 按需。每阶段结束留一个可运行版本，避免一次性铺开导致半途而废。</div>
+  <h3>与商业版的关系</h3>
+  <p>本架构保留了通用形态的全部能力。若未来某天想收窄到某个垂直场景（如之前讨论的隔代育儿家庭共识），只需在提问模板、答案形态（短视频）、分享入口三处做定制，底层架构无需改动——这也是保留通用架构的价值。</p>
+</section>
+
+<div class="note" style="margin-top:24px;">
+  <b>下一步：</b>本文只做架构与说明，未生成任何代码。确认方案后，可按 M1 阶段开始搭建：先起 PostgreSQL + Redis + 后端骨架，实现"用户 → 提问 → 回答 → 检索"的最小闭环。需要进入编码时告诉我从哪个模块开始即可。
+</div>
+
+</div>
+</body>
+</html>

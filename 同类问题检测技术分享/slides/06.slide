@@ -1,0 +1,60 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>02 · 实验与洞察</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>两处纠正：把"说法"归一成"意图"</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文：上下两个方法块 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column', gap: 22 }}>
+    {/* 方法一 */}
+    <Box style={{ flex: 1, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: '24px 28px', flexDirection: 'row', gap: 28, alignItems: 'center' }}>
+      <Box style={{ width: 70, height: 70, borderRadius: 10, background: '#175EEC', alignItems: 'center', justifyContent: 'center' }}>
+        <FAIcon name='language' style={{ fill: '#FFFFFF', width: 34, height: 34 }} />
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 24, fontWeight: 'bold', color: '#12377F' }}>① 同语言同义归一</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#5B6B8F', lineHeight: 1.5 }}>
+          同义词词典 + 句式归一，把多种说法聚成同一个意图簇，再比相似度。
+        </Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F' }}>
+          "重置密码 / 找回密码 / 密码忘了怎么办" → <span style={{ fontWeight: 'bold', color: '#175EEC' }}>密码找回</span>
+        </Text>
+      </Box>
+    </Box>
+
+    {/* 方法二 */}
+    <Box style={{ flex: 1, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: '24px 28px', flexDirection: 'row', gap: 28, alignItems: 'center' }}>
+      <Box style={{ width: 70, height: 70, borderRadius: 10, background: '#0036D8', alignItems: 'center', justifyContent: 'center' }}>
+        <FAIcon name='globe' style={{ fill: '#FFFFFF', width: 34, height: 34 }} />
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 24, fontWeight: 'bold', color: '#12377F' }}>② 跨语言：意图 + 实体双层对齐</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#5B6B8F', lineHeight: 1.5 }}>
+          机器翻译会翻错、丢失产品名与型号，所以拆成两层对齐。
+        </Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F' }}>
+          意图层词典对齐"问的是同一件事" + 实体层词典映射"说的是同一个产品/型号"
+        </Text>
+      </Box>
+    </Box>
+
+    {/* 结论条 */}
+    <Box style={{ height: 74, background: '#175EEC', borderRadius: 8, padding: '0 28px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+      <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 26, height: 26 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>
+        归一 + 对齐之后，判断的准确度明显上来了。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>06</Text>
+  </Box>
+</Slide>

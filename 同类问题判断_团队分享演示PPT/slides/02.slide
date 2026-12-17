@@ -1,0 +1,29 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px' }}>
+  <Animation animType="fadeIn" duration={600} startType="click">
+    <Box style={{ flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 18, fontWeight: 'bold', letterSpacing: 3, color: '#175EEC' }}>CONTENTS</Text>
+      <Text style={{ fontFamily: '思源黑体', fontSize: 46, fontWeight: 'bold', color: '#12377F' }}>今天讲什么</Text>
+    </Box>
+  </Animation>
+
+  <Box style={{ marginTop: 40, flexDirection: 'column' }}>
+    {[
+      { n: '01', t: '两个"长得一样"的问题', d: '用一个反直觉案例开场', p: '03' },
+      { n: '02', t: '判据：答案能否共用', d: '把三件被混为一谈的事分开', p: '05' },
+      { n: '03', t: '方案：五层漏斗与实体对齐', d: '让标注可回溯、可定位', p: '09' },
+      { n: '04', t: '实测：LLM 行不行', d: '3B 量化模型对确定性链', p: '11' },
+      { n: '05', t: '分工与带走的一句话', d: '三种范式怎么配合', p: '13' },
+    ].map((row, i) => (
+      <Animation animType="fadeIn" duration={500} startType="afterPrevious">
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, paddingTop: 18, paddingBottom: 18, borderBottom: '1px solid #E6EAF2' }}>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 38, fontWeight: 'bold', color: '#175EEC', width: 72 }}>{row.n}</Text>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 25, fontWeight: 'bold', color: '#12377F' }}>{row.t}</Text>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#5A6B86' }}>{row.d}</Text>
+          </Box>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 20, color: '#5A6B86', width: 40, textAlign: 'right' }}>{row.p}</Text>
+        </Box>
+      </Animation>
+    ))}
+  </Box>
+</Slide>

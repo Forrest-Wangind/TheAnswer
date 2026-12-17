@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 左侧标题色块 */}
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 386, height: 720, background: '#0B2359', padding: 56, flexDirection: 'column' }}>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 96, fontWeight: 'bold', color: '#175EEC', lineHeight: 1 }}>01</Text>
+    <Box style={{ height: 28 }} />
+    <Box style={{ width: 48, height: 4, background: '#5B9BFF', marginBottom: 28 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.3 }}>起点</Text>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.3 }}>平台抛出的难题</Text>
+    <Box style={{ flex: 1 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#8FBDF5', lineHeight: 1.6 }}>
+      相似的问题，
+      <br />
+      真的能当成同一个吗？
+    </Text>
+  </Box>
+
+  {/* 右侧内容 */}
+  <Box style={{ position: 'absolute', top: 62, left: 434, right: 60, bottom: 70, flexDirection: 'column' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>平台跑起来后，麻烦出现了</Text>
+    <Box style={{ height: 5, width: '100%', background: '#C9DCF5', marginTop: 14, marginBottom: 32 }} />
+
+    {/* 三条相近提问示意：前两条同类、第三条不同类 */}
+    <Box style={{ flexDirection: 'column', gap: 12 }}>
+      {[
+        { t: '使用 king 生成一段英文视频帮助孩子理解这个单词', c: '#175EEC' },
+        { t: '使用国王生成一段英文视频帮助孩子理解这个单词', c: '#5B9BFF' },
+        { t: '使用 king、queen 生成一段英文视频帮助孩子理解这些单词', c: '#C0392B' },
+      ].map((q, i) => (
+        <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, background: i === 2 ? '#FBEEEA' : '#E0ECFA', borderRadius: 8, padding: '14px 22px', borderLeft: `5px solid ${q.c}` }}>
+          <FAIcon name='comment' style={{ fill: q.c, width: 20, height: 20 }} />
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F' }}>{q.t}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ height: 20 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 19, color: '#5B6B8F', lineHeight: 1.6 }}>
+      前两条：说法不同（king / 国王），答案能互换 → 同类。
+      <br />
+      第三条：只多一个 queen，学的变成两个单词 → <span style={{ fontWeight: 'bold', color: '#C0392B' }}>不是同一件事。</span>
+    </Text>
+
+    <Box style={{ flex: 1 }} />
+    <Box style={{ background: '#175EEC', borderRadius: 8, padding: '20px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='question-circle' style={{ fill: '#FFFFFF', width: 26, height: 26 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 23, color: '#FFFFFF', fontWeight: 'bold' }}>
+        怎么判断两个问题是不是"同类"？
+      </Text>
+    </Box>
+  </Box>
+</Slide>

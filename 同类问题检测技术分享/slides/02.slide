@@ -1,0 +1,27 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 左侧大字区 */}
+  <Box style={{ position: 'absolute', top: 150, left: 76, width: 300 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 66, fontWeight: 'bold', color: '#12377F', lineHeight: 1.1 }}>目录</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 26, letterSpacing: 5, color: '#175EEC', fontWeight: 'bold', marginTop: 6 }}>CONTENTS</Text>
+    <Box style={{ width: 64, height: 4, background: '#175EEC', marginTop: 28 }} />
+  </Box>
+
+  {/* 右侧章节清单 */}
+  <Box style={{ position: 'absolute', top: 108, left: 420, right: 76, bottom: 60, justifyContent: 'center' }}>
+    {[
+      { n: '01', t: '起点：平台抛出的难题', p: '03' },
+      { n: '02', t: '实验：从「像不像」到「能否互换」', p: '04–07' },
+      { n: '03', t: '小模型：3B 千问对比实验', p: '08' },
+      { n: '04', t: '原理：LLM 与 tokenizer', p: '09–10' },
+      { n: '05', t: '两条路线：Embedding 与 Reranker', p: '11–13' },
+      { n: '06', t: '灵魂提问：为何一个能缓存，一个不能', p: '14–15' },
+      { n: '07', t: '回到平台：更快 · 更准 · 不空白', p: '16–17' },
+    ].map((item, idx) => (
+      <Box key={idx} style={{ flexDirection: 'row', alignItems: 'center', gap: 24, paddingTop: 15, paddingBottom: 15, borderBottom: idx < 6 ? '1px solid #E4ECF7' : 'none' }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 30, fontWeight: 'bold', color: '#175EEC', width: 52 }}>{item.n}</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 23, color: '#12377F', flex: 1 }}>{item.t}</Text>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 19, color: '#5B6B8F', width: 62, textAlign: 'right' }}>{item.p}</Text>
+      </Box>
+    ))}
+  </Box>
+</Slide>

@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "generated_at": "2026-12-15T19:54:08",
+    "count": 23
+  },
+  "items": [
+    {
+      "id": "TR001",
+      "audience": {
+        "age_band": "3-4",
+        "age_years": 3.5,
+        "gender": "女",
+        "interest": "小动物"
+      },
+      "subject": "英语",
+      "knowledge_point": "cat",
+      "question": "教孩子认识小猫，用英语怎么说"
+    },
+    {
+      "id": "TR002",
+      "audience": {
+        "age_band": "3-4",
+        "age_years": 3.5,
+        "gender": "男",
+        "interest": "汽车"
+      },
+      "subject": "通用",
+      "knowledge_point": "大小",
+      "question": "用玩具车讲讲大和小"
+    },
+    {
+      "id": "TR003",
+      "audience": {
+        "age_band": "4-5",
+        "age_years": 4.5,
+        "gender": "女",
+        "interest": "公主"
+      },
+      "subject": "英语",
+      "knowledge_point": "princess",
+      "question": "孩子喜欢公主，教她这个英语词"
+    },
+    {
+      "id": "TR004",
+      "audience": {
+        "age_band": "4-5",
+        "age_years": 4.5,
+        "gender": "男",
+        "interest": "恐龙"
+      },
+      "subject": "通用",
+      "knowledge_point": "恐龙",
+      "question": "讲讲恐龙为什么那么大"
+    },
+    {
+      "id": "TR005",
+      "audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "女",
+        "interest": "小动物"
+      },
+      "subject": "英语",
+      "knowledge_point": "apple",
+      "question": "用苹果教孩子学这个英语单词"
+    },
+    {
+      "id": "TR006",
+      "audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "男",
+        "interest": "汽车"
+      },
+      "subject": "数学",
+      "knowledge_point": "数数",
+      "question": "用小汽车教孩子从1数到5"
+    },
+    {
+      "id": "TR007",
+      "audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "未指定",
+        "interest": "生活"
+      },
+      "subject": "语文",
+      "knowledge_point": "太阳",
+      "question": "用太阳讲讲‘圆圆的’"
+    },
+    {
+      "id": "TR008",
+      "audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "女",
+        "interest": "花朵"
+      },
+      "subject": "英语",
+      "knowledge_point": "flower",
+      "question": "孩子喜欢花，教她 flower 这个词"
+    },
+    {
+      "id": "TR009",
+      "audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "男",
+        "interest": "探险"
+      },
+      "subject": "数学",
+      "knowledge_point": "加法",
+      "question": "用探险分糖果讲讲加法"
+    },
+    {
+      "id": "TR010",
+      "audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "未指定",
+        "interest": "动物"
+      },
+      "subject": "生物",
+      "knowledge_point": "熊猫",
+      "question": "讲讲熊猫为什么是黑白颜色"
+    },
+    {
+      "id": "TR011",
+      "audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "女",
+        "interest": "穿衣"
+      },
+      "subject": "英语",
+      "knowledge_point": "weather",
+      "question": "怎么用地道英语问今天的天气"
+    },
+    {
+      "id": "TR012",
+      "audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "男",
+        "interest": "运动"
+      },
+      "subject": "数学",
+      "knowledge_point": "乘法",
+      "question": "用踢球讲讲乘法是什么意思"
+    },
+    {
+      "id": "TR013",
+      "audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "未指定",
+        "interest": "太空"
+      },
+      "subject": "科学",
+      "knowledge_point": "月亮",
+      "question": "讲讲月亮为什么有时圆有时弯"
+    },
+    {
+      "id": "TR014",
+      "audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "女",
+        "interest": "音乐"
+      },
+      "subject": "语文",
+      "knowledge_point": "比喻",
+      "question": "用唱歌讲讲什么是比喻"
+    },
+    {
+      "id": "TR015",
+      "audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "男",
+        "interest": "科学实验"
+      },
+      "subject": "物理",
+      "knowledge_point": "浮力",
+      "question": "讲讲小船为什么能浮在水面上"
+    },
+    {
+      "id": "TR016",
+      "audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "未指定",
+        "interest": "旅行"
+      },
+      "subject": "地理",
+      "knowledge_point": "四季",
+      "question": "讲讲为什么会有春夏秋冬"
+    },
+    {
+      "id": "TR017",
+      "audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "女",
+        "interest": "绘画"
+      },
+      "subject": "英语",
+      "knowledge_point": "present perfect",
+      "question": "讲讲英语里的现在完成时"
+    },
+    {
+      "id": "TR018",
+      "audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "男",
+        "interest": "游戏"
+      },
+      "subject": "数学",
+      "knowledge_point": "方程",
+      "question": "用闯关游戏讲讲方程"
+    },
+    {
+      "id": "TR019",
+      "audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "未指定",
+        "interest": "历史"
+      },
+      "subject": "历史",
+      "knowledge_point": "朝代",
+      "question": "讲讲为什么会有朝代更替"
+    },
+    {
+      "id": "TR020",
+      "audience": {
+        "age_band": "6-7",
+        "age_years": 6.5,
+        "gender": "女",
+        "interest": "家庭"
+      },
+      "subject": "英语",
+      "knowledge_point": "greeting",
+      "question": "教孩子用英语跟人打招呼 Hello"
+    },
+    {
+      "id": "TR021",
+      "audience": {
+        "age_band": "6-7",
+        "age_years": 6.5,
+        "gender": "男",
+        "interest": "恐龙"
+      },
+      "subject": "语文",
+      "knowledge_point": "成语",
+      "question": "用恐龙讲讲成语‘守株待兔’"
+    },
+    {
+      "id": "TR022",
+      "audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "女",
+        "interest": "公主"
+      },
+      "subject": "英语",
+      "knowledge_point": "king",
+      "question": "讲讲国王 king 是什么意思"
+    },
+    {
+      "id": "TR023",
+      "audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "男",
+        "interest": "机器人"
+      },
+      "subject": "科学",
+      "knowledge_point": "杠杆",
+      "question": "用撬石头讲讲杠杆原理"
+    }
+  ]
+}

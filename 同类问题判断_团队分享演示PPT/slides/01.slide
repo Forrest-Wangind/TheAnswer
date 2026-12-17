@@ -1,0 +1,35 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#0A1B3D', padding: '0px', position: 'relative', overflow: 'hidden' }}>
+  <Box style={{ position: 'absolute', top: 80, right: 60, width: 460, height: 460, borderRadius: 230, background: 'rgba(23,94,236,0.16)' }} />
+  <Box style={{ position: 'absolute', bottom: 60, left: 40, width: 380, height: 380, borderRadius: 190, background: 'rgba(140,189,245,0.07)' }} />
+  <Box style={{ position: 'absolute', left: 80, top: 92, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+    <Box style={{ width: 44, height: 6, background: '#175EEC', borderRadius: 3 }} />
+    <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 18, fontWeight: 'bold', letterSpacing: 3, color: '#8FBDF5' }}>TEAM SHARING · 2026</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 80, top: 176, width: 1120 }}>
+    <Animation animType="fadeIn" duration={700} startType="click">
+      <Text style={{ fontFamily: '思源黑体', fontSize: 92, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.16 }}>
+        把"同一个问题"<br />找出来
+      </Text>
+    </Animation>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 84, top: 428, width: 1080 }}>
+    <Animation animType="fadeIn" duration={650} startType="afterPrevious">
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 30, fontWeight: 'bold', color: '#FFFFFF' }}>意图分类、同类判断与 LLM 判法</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 19, color: '#B9C9E4', lineHeight: 1.5 }}>从概念区分到可运行实现，附 12 例对照实测与失效分析</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 84, top: 560, width: 1080 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#8FBDF5' }}>团队内部分享</Text>
+        <Box style={{ width: 1, height: 18, background: 'rgba(143,189,245,0.5)' }} />
+        <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 16, color: '#8FBDF5' }}>2026.12.10</Text>
+      </Box>
+    </Animation>
+  </Box>
+</Slide>

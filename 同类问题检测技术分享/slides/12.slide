@@ -1,0 +1,86 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>05 · 两条技术路线</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>Bi-Encoder 与 Cross-Encoder：分开算 vs 合起来算</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文：两栏对比 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column', gap: 16 }}>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 20 }}>
+      {/* Bi-Encoder */}
+      <Box style={{ flex: 1, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 26, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <FAIcon name='code-branch' style={{ fill: '#175EEC', width: 28, height: 28 }} />
+          <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 27, fontWeight: 'bold', color: '#12377F' }}>Bi-Encoder</Text>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F' }}>双编码器</Text>
+        </Box>
+        {/* 示意 */}
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, justifyContent: 'center', padding: '8px 0' }}>
+          <Box style={{ background: '#E0ECFA', borderRadius: 6, padding: '10px 14px' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 16, color: '#12377F' }}>问题</Text>
+          </Box>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#5B6B8F' }}>→ 向量 A</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, justifyContent: 'center' }}>
+          <Box style={{ background: '#E0ECFA', borderRadius: 6, padding: '10px 14px' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 16, color: '#12377F' }}>文档</Text>
+          </Box>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#5B6B8F' }}>→ 向量 B</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F', textAlign: 'center' }}>各自独立编码 → 再算 A·B 相似度</Text>
+        <Box style={{ flex: 1 }} />
+        <Box style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+          <Box style={{ background: '#D6ECF8', borderRadius: 20, padding: '6px 14px' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#0B5A8A' }}>快 · 可预计算</Text>
+          </Box>
+          <Box style={{ background: '#F0E4E2', borderRadius: 20, padding: '6px 14px' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#8A3A2E' }}>精度较粗</Text>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* Cross-Encoder */}
+      <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 8, padding: 26, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <FAIcon name='project-diagram' style={{ fill: '#0036D8', width: 28, height: 28 }} />
+          <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 27, fontWeight: 'bold', color: '#0B2359' }}>Cross-Encoder</Text>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F' }}>交叉编码器</Text>
+        </Box>
+        <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '14px 16px', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F' }}>[问题 + 文档]</Text>
+          <FAIcon name='arrow-right' style={{ fill: '#0036D8', width: 18, height: 18 }} />
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, fontWeight: 'bold', color: '#0036D8' }}>相关性分数</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 16, color: '#12377F', textAlign: 'center', lineHeight: 1.5 }}>拼在一起送进模型，自注意力让两者 token 充分交互</Text>
+        <Box style={{ flex: 1 }} />
+        <Box style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+          <Box style={{ background: '#FFFFFF', borderRadius: 20, padding: '6px 14px' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#0B2359' }}>准 · 交互充分</Text>
+          </Box>
+          <Box style={{ background: '#F0E4E2', borderRadius: 20, padding: '6px 14px' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#8A3A2E' }}>慢 · 无法预计算</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 结论条 */}
+    <Box style={{ height: 60, background: '#175EEC', borderRadius: 8, padding: '0 26px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <FAIcon name='balance-scale' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>
+        都基于 Transformer 编码器，区别只在：一个换速度，一个换精度。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>12</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>07 · 回到平台</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>把这些知识装回平台：最快找到最满意的答案</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column', gap: 16 }}>
+    {/* 用户提问两条路径 */}
+    <Box style={{ height: 66, background: '#0B2359', borderRadius: 8, padding: '0 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='user' style={{ fill: '#FFFFFF', width: 24, height: 24 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>用户提问进来</Text>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#8FBDF5' }}>先做意图归一 + 同类问题匹配</Text>
+    </Box>
+
+    {/* 分叉两路 */}
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 20 }}>
+      {/* 命中 */}
+      <Box style={{ flex: 1, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 26, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 44, height: 44, borderRadius: 22, background: '#1E8449', alignItems: 'center', justifyContent: 'center' }}>
+            <FAIcon name='bolt' style={{ fill: '#FFFFFF', width: 22, height: 20 }} />
+          </Box>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>命中已有答案</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F', lineHeight: 1.6 }}>
+          平台上有人问过、且已有高质量答案 → 直接推送沉淀的最佳答案，几乎秒出。
+        </Text>
+        <Box style={{ flex: 1 }} />
+        <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '10px 16px', borderLeft: '4px solid #1E8449' }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F', fontWeight: 'bold' }}>标准仍是那句话：答案能不能互换</Text>
+        </Box>
+      </Box>
+
+      {/* 新问题 */}
+      <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 8, padding: 26, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ width: 44, height: 44, borderRadius: 22, background: '#0036D8', alignItems: 'center', justifyContent: 'center' }}>
+            <FAIcon name='robot' style={{ fill: '#FFFFFF', width: 22, height: 20 }} />
+          </Box>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#0B2359' }}>新问题 · 走 RAG</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F', lineHeight: 1.6 }}>
+          Embedding 召回相关答案 → Reranker 精排 → 交给大模型生成，答案有平台沉淀做依据。
+        </Text>
+        <Box style={{ flex: 1 }} />
+        <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '10px 16px' }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#0B2359', fontWeight: 'bold' }}>不凭空编造，准确率与可信度更高</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 结论条 */}
+    <Box style={{ height: 60, background: '#175EEC', borderRadius: 8, padding: '0 26px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <FAIcon name='bolt' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>
+        用户感受到的：老问题秒出沉淀答案，新问题也有据可依。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>16</Text>
+  </Box>
+</Slide>

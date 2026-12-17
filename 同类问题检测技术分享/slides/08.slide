@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>03 · 小模型的局限</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>3B 千问对比实验：小模型也会犯简单错误</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 左侧：实验设置 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, width: 430, bottom: 76, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 30, flexDirection: 'column' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>实验设置</Text>
+    <Box style={{ height: 8, width: 40, background: '#175EEC', marginTop: 12, marginBottom: 26 }} />
+
+    <Box style={{ flexDirection: 'column', gap: 20 }}>
+      <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#175EEC' }}>A</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F', lineHeight: 1.5 }}>3B 千问 —— 体量更大的一方</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#0036D8' }}>B</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F', lineHeight: 1.5 }}>更小的模型 —— 做规模对照</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#5B6B8F' }}>?</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F', lineHeight: 1.5 }}>任务：判断两问题是否同类</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 16, color: '#5B6B8F', lineHeight: 1.5 }}>观察判定表现与错误类型，不纠结具体分数</Text>
+  </Box>
+
+  {/* 右侧：发现 */}
+  <Box style={{ position: 'absolute', top: 180, right: 60, width: 690, bottom: 76, flexDirection: 'column', gap: 16 }}>
+    <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, border: '1px solid #C9DCF5', borderLeft: '5px solid #C0392B', padding: '22px 26px', flexDirection: 'column', justifyContent: 'center', gap: 8 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <FAIcon name='exclamation-circle' style={{ fill: '#C0392B', width: 22, height: 22 }} />
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 21, fontWeight: 'bold', color: '#12377F' }}>即便是 3B，也会犯朴素的错误</Text>
+      </Box>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F', lineHeight: 1.6 }}>
+        该判同类的判成不同类；因字面相似，把"答案不能互换"的误判为同类。小模型错得更明显，但本质是同一类问题。
+      </Text>
+    </Box>
+
+    <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 8, padding: '22px 26px', flexDirection: 'column', justifyContent: 'center', gap: 10 }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 21, fontWeight: 'bold', color: '#0B2359' }}>启发</Text>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#12377F', lineHeight: 1.6 }}>
+        别指望堆一个"看起来懂中文"的模型，就自动得到正确的语义判断。
+        <br />
+        <span style={{ fontWeight: 'bold' }}>围绕本质设计的对齐方法，比单纯堆规模更重要。</span>
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>08</Text>
+  </Box>
+</Slide>

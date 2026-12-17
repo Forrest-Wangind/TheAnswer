@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>06 · 答案揭晓</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>能不能提前算，取决于和"提问"有没有关系</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文：左右对比 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column', gap: 16 }}>
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 20 }}>
+      {/* Embedding */}
+      <Box style={{ flex: 1, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 26, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 26, fontWeight: 'bold', color: '#175EEC' }}>Embedding · Bi-Encoder</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: '#FFFFFF', borderRadius: 6, padding: '12px 16px' }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F' }}>文档向量只由文档自己决定</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F', lineHeight: 1.6 }}>
+          编码时根本不看问题：同一篇文档，谁来问、问什么，向量都一样。
+        </Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 }}>
+          <FAIcon name='archive' style={{ fill: '#175EEC', width: 22, height: 22 }} />
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, fontWeight: 'bold', color: '#175EEC' }}>与问题无关 → 可提前算好、存起来反复用</Text>
+        </Box>
+        <Box style={{ flex: 1 }} />
+        <Box style={{ background: '#D6ECF8', borderRadius: 6, padding: '10px 16px' }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#0B5A8A', fontWeight: 'bold' }}>十万篇一次算完，之后只做向量比对</Text>
+        </Box>
+      </Box>
+
+      {/* Reranker */}
+      <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 8, padding: 26, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 26, fontWeight: 'bold', color: '#0036D8' }}>Reranker · Cross-Encoder</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: '#FFFFFF', borderRadius: 6, padding: '12px 16px' }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F' }}>分数由问题 + 文档共同决定</Text>
+        </Box>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#12377F', lineHeight: 1.6 }}>
+          必须把两者拼在一起：同一篇文档，对这个问题相关，对那个问题可能毫不相关。
+        </Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 }}>
+          <FAIcon name='sync' style={{ fill: '#0036D8', width: 22, height: 22 }} />
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, fontWeight: 'bold', color: '#0036D8' }}>与问题强相关 → 问题不来，分数无从谈起</Text>
+        </Box>
+        <Box style={{ flex: 1 }} />
+        <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '10px 16px' }}>
+          <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#0B2359', fontWeight: 'bold' }}>只能等提问后，对每篇候选现场计算</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 结论条 */}
+    <Box style={{ height: 64, background: '#175EEC', borderRadius: 8, padding: '0 28px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+      <FAIcon name='key' style={{ fill: '#FFFFFF', width: 24, height: 24 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 21, color: '#FFFFFF', fontWeight: 'bold' }}>
+        无关则可缓存，有关则必须实时算——这是架构与生俱来的差异，不是工程取舍。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>15</Text>
+  </Box>
+</Slide>

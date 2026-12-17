@@ -1,0 +1,40 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>05</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>实测 · 失效分析</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>比准确率更重要的：四种失效</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  <Box style={{ position: 'absolute', left: 60, top: 200, width: 1160, flexDirection: 'row', flexWrap: 'wrap', gap: 18 }}>
+    {[
+      { n: '①', t: '只抄标签，不学规则', d: 'few-shot 里原样给过的一对，重新喂回去仍判错，还编出事实错误的理由。' },
+      { n: '②', t: '语序敏感', d: '同一对问题，英文在前判"不同"，中文在前判"同类"——结论随 A/B 位翻转。' },
+      { n: '③', t: '知识在，组合崩', d: '单独问 weird 什么意思，答对了；放进长句抽出两个实体，仍判错。' },
+      { n: '④', t: '理由事后编造', d: '判错时也能给出流畅自信的解释——理由只能当提示，不能当审计依据。' },
+    ].map((c, i) => (
+      <Animation animType="fadeIn" duration={500} startType={i === 0 ? 'click' : 'afterPrevious'}>
+        <Box style={{ width: 559, height: 160, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 20, flexDirection: 'column' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 26, fontWeight: 'bold', color: '#175EEC' }}>{c.n}</Text>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 20, fontWeight: 'bold', color: '#12377F' }}>{c.t}</Text>
+          </Box>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#4B5566', marginTop: 12, lineHeight: 1.55 }}>{c.d}</Text>
+        </Box>
+      </Animation>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, top: 566, width: 1160 }}>
+    <Animation animType="fadeIn" duration={550} startType="afterPrevious">
+      <Box style={{ background: '#0A1B3D', borderRadius: 10, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, fontWeight: 'bold', color: '#8FBDF5' }}>要害</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 19, color: '#FFFFFF' }}>错误不可复现，就等于无法复现、无法修复——这比准确率低更致命。</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 12</Text>
+</Slide>

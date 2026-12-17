@@ -1,0 +1,34 @@
+<Slide style={{ width: 1280, height: 720, background: '#0B2359', padding: 0, position: 'relative', overflow: 'hidden' }}>
+  {/* 冷蓝紫渐变光晕 */}
+  <Box style={{ position: 'absolute', top: -180, right: -140, width: 760, height: 760, borderRadius: 380, background: 'radial-gradient(circle, #175EEC 0%, rgba(23,94,236,0) 70%)', opacity: 0.55 }} />
+  <Box style={{ position: 'absolute', bottom: -260, left: -160, width: 720, height: 720, borderRadius: 360, background: 'radial-gradient(circle, #0036D8 0%, rgba(0,54,216,0) 70%)', opacity: 0.45 }} />
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, background: 'linear-gradient(135deg, rgba(23,94,236,0.10) 0%, rgba(11,35,89,0) 55%)' }} />
+
+  {/* 顶部眉标 */}
+  <Box style={{ position: 'absolute', top: 62, left: 76, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+    <Box style={{ width: 34, height: 5, borderRadius: 3, background: '#5B9BFF' }} />
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 20, letterSpacing: 3, color: '#8FBDF5', fontWeight: 'bold' }}>TECH SHARING · 2026</Text>
+  </Box>
+
+  {/* 主标题区 */}
+  <Box style={{ position: 'absolute', top: 188, left: 76, right: 76 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 84, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.14 }}>
+      从问答平台到语义匹配
+    </Text>
+    <Box style={{ height: 20 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 50, fontWeight: 'bold', color: '#7FB0FF', lineHeight: 1.2 }}>
+      同类问题检测的技术探索
+    </Text>
+  </Box>
+
+  {/* 底部信息层 */}
+  <Box style={{ position: 'absolute', bottom: 84, left: 76, right: 76, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Box>
+      <Box style={{ width: 56, height: 3, background: '#175EEC', marginBottom: 20 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, color: '#B9D2F5' }}>
+        一段从产品问题出发、追到模型原理、再回到产品的完整闭环
+      </Text>
+    </Box>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 18, letterSpacing: 1, color: '#7E9AC7' }}>技术分享 / 宽技术团队</Text>
+  </Box>
+</Slide>

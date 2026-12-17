@@ -1,0 +1,2156 @@
+{
+  "meta": {
+    "reset_at": "2026-12-15T19:55:29",
+    "last_generate_at": "2026-12-16T09:53:06"
+  },
+  "cards": [
+    {
+      "word": "cat",
+      "word_zh": "小猫",
+      "domain": "英语",
+      "hook_type": "动作模仿",
+      "anchor": "家里的小猫",
+      "anchor_reason": "3-4岁孩子几乎都见过或摸过小猫，能直接观察它的叫声、走路和胡须，是最贴近日常的动物锚点。",
+      "hook_one_liner": "小猫怎么叫？喵——它有个英文名字，叫 cat。",
+      "hook_explain": "用孩子最熟悉的动物叫声和动作开场，先调动听觉和模仿欲，再把英文词挂上去，孩子跟着叫一声就记住了。",
+      "sentence_pattern": "Cat, cat, 喵喵喵。",
+      "teaching_beats": [
+        "先学小猫叫：喵——喵——",
+        "指着小猫说：这是 cat。",
+        "一起说：Cat, cat, 喵喵喵。"
+      ],
+      "prior_knowledge": [
+        "认识小猫这种动物",
+        "能模仿动物叫声"
+      ],
+      "story_scene": "一只毛茸茸的小猫蹲在窗台上，尾巴轻轻摇，旁边飘着大大的英文单词 cat。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "3-4",
+          "4-5"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "小猫是几乎所有3-4岁孩子都熟悉的动物，不依赖特定性别或兴趣。"
+      },
+      "confidence": 0.92,
+      "card_id": "lab5be518e4",
+      "generated_at": "2026-12-16T09:51:07",
+      "linked_training_id": "TR001",
+      "linked_audience": {
+        "age_band": "3-4",
+        "age_years": 3.5,
+        "gender": "女",
+        "interest": "小动物"
+      },
+      "linked_question": "教孩子认识小猫，用英语怎么说",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "cat",
+      "word_zh": "小猫",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "抱着小猫咪玩偶",
+      "anchor_reason": "3-4岁女孩常抱着毛绒小猫玩偶玩过家家，玩偶是她每天都会摸到、抱到的具体物件，比真猫更可控、更亲切。",
+      "hook_one_liner": "你怀里的小猫咪玩偶，英文就叫 cat，抱抱它说 cat。",
+      "hook_explain": "把英文词和女孩每天抱着的玩偶绑定，边抱边说，动作和声音一起记，符合3-4岁女孩喜欢照顾小动物的兴趣。",
+      "sentence_pattern": "抱抱 cat，摸摸 cat。",
+      "teaching_beats": [
+        "抱起小猫玩偶，说：这是我的 cat。",
+        "摸摸玩偶的头，说：Cat, cat。",
+        "把玩偶递给旁边的人，说：Cat, cat, 抱抱。"
+      ],
+      "prior_knowledge": [
+        "有抱玩偶的经验",
+        "能跟着说两个音节的词"
+      ],
+      "story_scene": "一个小女孩坐在地毯上，怀里抱着一只毛绒小猫玩偶，笑着对它说 cat。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "3-4"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "小动物"
+        ],
+        "reason": "贴合3-4岁女孩喜欢抱玩偶、照顾小动物的兴趣，用玩偶做锚点更亲切可控。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab84a303ae",
+      "generated_at": "2026-12-16T09:51:07",
+      "linked_training_id": "TR001",
+      "linked_audience": {
+        "age_band": "3-4",
+        "age_years": 3.5,
+        "gender": "女",
+        "interest": "小动物"
+      },
+      "linked_question": "教孩子认识小猫，用英语怎么说",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "大和小",
+      "word_zh": "大和小：东西有的很大，有的很小，比一比就能看出来",
+      "domain": "通用",
+      "hook_type": "对比反义",
+      "anchor": "小兔子和大象",
+      "anchor_reason": "3-4岁孩子几乎都认识小兔子和大象，一个很小一个很大，对比特别明显，不用解释就能看懂",
+      "hook_one_liner": "小兔子小小的，大象大大的，它们站在一起，谁大谁小一眼就看出来啦！",
+      "hook_explain": "用孩子熟悉的小动物做对比，大小差别特别夸张，3-4岁孩子一看就明白，还能跟着做动作",
+      "sentence_pattern": "小兔子小，大象大。",
+      "teaching_beats": [
+        "先指小兔子说：小小的，缩起来",
+        "再指大象说：大大的，张开手",
+        "最后一起比一比：谁大？谁小？"
+      ],
+      "prior_knowledge": [
+        "能认出小兔子和大象",
+        "能听懂“大”“小”两个词"
+      ],
+      "story_scene": "草地上，一只小兔子蹲在大象脚边，大象的脚比小兔子还大，小兔子抬头看大象",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "3-4",
+          "4-5"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "小兔子和大象是所有孩子都熟悉的动物，大小对比直观，适合全龄通用"
+      },
+      "confidence": 0.9,
+      "card_id": "lab96b6529b",
+      "generated_at": "2026-12-16T09:51:13",
+      "linked_training_id": "TR002",
+      "linked_audience": {
+        "age_band": "3-4",
+        "age_years": 3.5,
+        "gender": "男",
+        "interest": "汽车"
+      },
+      "linked_question": "用玩具车讲讲大和小",
+      "linked_subject": "通用",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "大和小",
+      "word_zh": "大和小：大车和小车比一比，谁大谁小就知道啦",
+      "domain": "通用",
+      "hook_type": "类比映射",
+      "anchor": "大卡车和小汽车",
+      "anchor_reason": "3-4岁男孩对汽车特别感兴趣，大卡车和小汽车都是他常见的玩具车，大小差别明显",
+      "hook_one_liner": "大卡车大大的，小汽车小小的，把它们放在一起，大卡车能装下小汽车哦！",
+      "hook_explain": "用男孩喜欢的玩具车做锚点，把“大和小”变成“大车和小车”的比较，孩子会主动去拿车比一比",
+      "sentence_pattern": "大卡车大，小汽车小。",
+      "teaching_beats": [
+        "拿出大卡车：大大的，手掌张开比一比",
+        "拿出小汽车：小小的，手指捏一捏",
+        "把两辆车并排放：大卡车比小汽车大好多"
+      ],
+      "prior_knowledge": [
+        "认识大卡车和小汽车",
+        "能用手比划大小"
+      ],
+      "story_scene": "地板上并排放着一辆大卡车和一辆小汽车，大卡车的轮子比小汽车还高，小汽车停在大卡车旁边像个小点点",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "3-4"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "汽车"
+        ],
+        "reason": "3-4岁男孩对汽车兴趣浓厚，用大卡车和小汽车做大小对比，贴合他的兴趣和认知水平"
+      },
+      "confidence": 0.95,
+      "card_id": "lab0898c9e8",
+      "generated_at": "2026-12-16T09:51:13",
+      "linked_training_id": "TR002",
+      "linked_audience": {
+        "age_band": "3-4",
+        "age_years": 3.5,
+        "gender": "男",
+        "interest": "汽车"
+      },
+      "linked_question": "用玩具车讲讲大和小",
+      "linked_subject": "通用",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "princess",
+      "word_zh": "公主",
+      "domain": "英语",
+      "hook_type": "类比映射",
+      "anchor": "幼儿园里戴纸皇冠的小女孩",
+      "anchor_reason": "4-5岁孩子几乎都见过或玩过戴纸皇冠的游戏，这是幼儿园常见的装扮活动，通用性强。",
+      "hook_one_liner": "看，那个戴纸皇冠的小女孩，她就是 princess！",
+      "hook_explain": "纸皇冠是孩子熟悉的装扮道具，能直接对应公主的形象，简单直观，容易跟读。",
+      "sentence_pattern": "I am a princess.",
+      "teaching_beats": [
+        "先指认：指着戴皇冠的小女孩说 princess，让孩子跟读。",
+        "再模仿：让孩子戴上纸皇冠，说 I am a princess。",
+        "最后游戏：玩“找公主”游戏，看到戴皇冠的图片就说 princess。"
+      ],
+      "prior_knowledge": [
+        "知道皇冠是戴在头上的装饰",
+        "能模仿简单英语短句"
+      ],
+      "story_scene": "一个4岁小女孩戴着闪亮的纸皇冠，站在镜子前开心地说“I am a princess!”，旁边有玩具小熊。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "3-4",
+          "4-5",
+          "5-6"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "纸皇冠装扮是幼儿园普遍活动，不限于特定性别或兴趣，适合广泛幼儿。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab8496efb2",
+      "generated_at": "2026-12-16T09:51:17",
+      "linked_training_id": "TR003",
+      "linked_audience": {
+        "age_band": "4-5",
+        "age_years": 4.5,
+        "gender": "女",
+        "interest": "公主"
+      },
+      "linked_question": "孩子喜欢公主，教她这个英语词",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "princess",
+      "word_zh": "公主",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "穿着蓬蓬裙、戴着亮晶晶皇冠的小公主玩偶",
+      "anchor_reason": "4-5岁喜欢公主的女孩通常拥有或见过公主玩偶，蓬蓬裙和皇冠是她们熟悉的公主标志。",
+      "hook_one_liner": "你的小公主玩偶穿着蓬蓬裙、戴着皇冠，她就是 princess！",
+      "hook_explain": "用孩子自己的公主玩偶作为锚点，贴近她的兴趣，能立刻建立单词与实物的联系。",
+      "sentence_pattern": "This is my princess.",
+      "teaching_beats": [
+        "拿出公主玩偶，指着说 princess，让孩子跟读。",
+        "让孩子给玩偶整理裙子，边说 princess 边做动作。",
+        "玩“公主茶话会”游戏，每次请出玩偶都说 princess。"
+      ],
+      "prior_knowledge": [
+        "认识公主玩偶的典型装扮（裙子、皇冠）",
+        "能跟读简单英语单词"
+      ],
+      "story_scene": "一个4岁小女孩抱着穿蓬蓬裙的公主玩偶，坐在地毯上，面前摆着玩具茶杯，她笑着对玩偶说“princess”。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "4-5"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "公主"
+        ],
+        "reason": "锚点直接使用公主玩偶，贴合4-5岁女孩对公主的兴趣，能激发学习动机。"
+      },
+      "confidence": 0.95,
+      "card_id": "labc8c333fc",
+      "generated_at": "2026-12-16T09:51:17",
+      "linked_training_id": "TR003",
+      "linked_audience": {
+        "age_band": "4-5",
+        "age_years": 4.5,
+        "gender": "女",
+        "interest": "公主"
+      },
+      "linked_question": "孩子喜欢公主，教她这个英语词",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "恐龙为什么那么大",
+      "word_zh": "恐龙长那么大，是因为它们吃得多、长得快，而且那时候的地球有很多食物和空间。",
+      "domain": "科学",
+      "hook_type": "类比映射",
+      "anchor": "小汽车",
+      "anchor_reason": "4-5岁孩子几乎都见过小汽车，知道小汽车比小兔子大很多，用大小对比来理解恐龙的大很直观。",
+      "hook_one_liner": "恐龙就像一辆超级大的小汽车，比小兔子大好多好多，所以它要一直吃一直吃才能长大。",
+      "hook_explain": "小汽车是孩子每天都能看到的熟悉事物，用“小汽车比小兔子大”来类比“恐龙比我们大”，孩子能立刻抓住“大”和“吃得多”的关系。",
+      "sentence_pattern": "恐龙吃得多，长得大。",
+      "teaching_beats": [
+        "先比大小：恐龙像一辆大汽车，我们像小兔子。",
+        "再讲原因：吃得多、长得快，身体就变大。",
+        "最后总结：大恐龙需要很多食物和很大的地方。"
+      ],
+      "prior_knowledge": [
+        "知道恐龙是很大的动物",
+        "知道吃东西能长身体"
+      ],
+      "story_scene": "一只大大的恐龙站在草地上，旁边停着一辆小汽车，恐龙比汽车高好多，它低头吃树叶。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "3-4",
+          "4-5",
+          "5-6"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "小汽车是几乎所有4-5岁孩子都熟悉的通用事物，大小对比简单直接，适合广泛受众。"
+      },
+      "confidence": 0.9,
+      "card_id": "labdfd4c684",
+      "generated_at": "2026-12-16T09:51:20",
+      "linked_training_id": "TR004",
+      "linked_audience": {
+        "age_band": "4-5",
+        "age_years": 4.5,
+        "gender": "男",
+        "interest": "恐龙"
+      },
+      "linked_question": "讲讲恐龙为什么那么大",
+      "linked_subject": "通用",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "恐龙为什么那么大",
+      "word_zh": "恐龙长那么大，是因为它们吃很多植物和肉，身体像吹气球一样慢慢变大。",
+      "domain": "科学",
+      "hook_type": "动作模仿",
+      "anchor": "恐龙",
+      "anchor_reason": "4-5岁男孩对恐龙有强烈兴趣，喜欢模仿恐龙走路和吼叫，用恐龙本身做锚点能立刻抓住注意力。",
+      "hook_one_liner": "我们来学大恐龙：张开大嘴吃吃吃，肚子鼓鼓的，身体就变得好大好大！",
+      "hook_explain": "孩子喜欢模仿恐龙的动作和声音，通过“吃吃吃、肚子鼓鼓”的动作模仿，把“吃得多所以长得大”变成身体能感受到的游戏。",
+      "sentence_pattern": "吃吃吃，恐龙变大啦！",
+      "teaching_beats": [
+        "模仿恐龙张大嘴吃东西。",
+        "用手比划肚子慢慢鼓起来、身体变大。",
+        "告诉孩子：恐龙吃很多，所以长得很大。"
+      ],
+      "prior_knowledge": [
+        "认识恐龙的样子",
+        "知道恐龙会吃东西"
+      ],
+      "story_scene": "一个男孩张开双臂模仿大恐龙，嘴巴张得大大的，肚子鼓鼓的，旁边画着树叶和肉。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "4-5"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "恐龙"
+        ],
+        "reason": "4-5岁男孩对恐龙兴趣浓厚，喜欢动作模仿，用恐龙本身和吃东西的动作做锚点最贴合。"
+      },
+      "confidence": 0.95,
+      "card_id": "lab178f3e5a",
+      "generated_at": "2026-12-16T09:51:20",
+      "linked_training_id": "TR004",
+      "linked_audience": {
+        "age_band": "4-5",
+        "age_years": 4.5,
+        "gender": "男",
+        "interest": "恐龙"
+      },
+      "linked_question": "讲讲恐龙为什么那么大",
+      "linked_subject": "通用",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "apple",
+      "word_zh": "苹果",
+      "domain": "英语",
+      "hook_type": "动作模仿",
+      "anchor": "咬一口苹果时“咔嚓”的声音",
+      "anchor_reason": "5-6岁孩子几乎都吃过苹果，咬苹果的“咔嚓”声是具体可听、可模仿的感官体验，不依赖性别或兴趣，所有孩子都熟悉。",
+      "hook_one_liner": "咬一口苹果，听——“咔嚓”！这个“咔嚓”的东西，英文叫 apple。",
+      "hook_explain": "用声音和动作把单词挂到孩子亲身体验过的感官上，孩子边做“咬一口”的动作边跟读，记忆更牢，也符合5-6岁爱模仿、爱动嘴的特点。",
+      "sentence_pattern": "Apple, apple, 咔嚓咔嚓！",
+      "teaching_beats": [
+        "先做咬苹果的动作，发出“咔嚓”声，让孩子跟着做",
+        "指着苹果说三遍 apple，让孩子跟读三遍",
+        "把苹果举高、放低，孩子跟着说 apple，声音也变高变低"
+      ],
+      "prior_knowledge": [
+        "知道苹果是什么、吃过苹果",
+        "能模仿简单声音和动作"
+      ],
+      "story_scene": "一个红红的大苹果放在木桌上，旁边有一排小牙印，孩子张嘴咬下去，画面弹出“咔嚓”和单词 apple。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "4-5",
+          "5-6",
+          "6-7"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "咬苹果的声音和动作是所有孩子都有的生活经验，不挑性别和兴趣，适合作为通用入门卡。"
+      },
+      "confidence": 0.92,
+      "card_id": "lab95ea5c93",
+      "generated_at": "2026-12-16T09:51:28",
+      "linked_training_id": "TR005",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "女",
+        "interest": "小动物"
+      },
+      "linked_question": "用苹果教孩子学这个英语单词",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "apple",
+      "word_zh": "苹果",
+      "domain": "英语",
+      "hook_type": "类比映射",
+      "anchor": "小兔子啃胡萝卜的样子",
+      "anchor_reason": "5-6岁女孩普遍喜欢小动物，小兔子啃胡萝卜是她们在绘本、动画和生活中反复见过的画面，红红的、圆圆的、啃起来“咔嚓咔嚓”，和苹果的形态与吃法高度相似。",
+      "hook_one_liner": "小兔子啃胡萝卜“咔嚓咔嚓”，我们啃苹果也是“咔嚓咔嚓”——苹果的英文就是 apple。",
+      "hook_explain": "把苹果映射到孩子喜欢的小兔子啃胡萝卜的场景，用“红红的、圆圆的、咔嚓咔嚓”三个共同点建立类比，孩子会主动把 apple 和可爱的小动物画面绑在一起，记得更久。",
+      "sentence_pattern": "小兔子啃胡萝卜，我啃 apple！",
+      "teaching_beats": [
+        "先学小兔子啃胡萝卜的动作，边啃边说“咔嚓咔嚓”",
+        "把苹果举到脸旁，说“我啃 apple”，让孩子跟读",
+        "玩“小兔子找苹果”游戏：说 apple 就跳一下去拿苹果"
+      ],
+      "prior_knowledge": [
+        "认识小兔子，知道兔子爱吃胡萝卜",
+        "能区分红色和圆形"
+      ],
+      "story_scene": "一只白色小兔子蹲在草地上啃胡萝卜，旁边放着一个红苹果，小女孩蹲下来学小兔子啃苹果，画面出现单词 apple。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "5-6"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "小动物"
+        ],
+        "reason": "锚点小兔子啃胡萝卜贴合5-6岁女孩对小动物的喜爱，类比画面可爱、动作可模仿，专为这一受众设计。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab45c87e7d",
+      "generated_at": "2026-12-16T09:51:28",
+      "linked_training_id": "TR005",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "女",
+        "interest": "小动物"
+      },
+      "linked_question": "用苹果教孩子学这个英语单词",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "数数",
+      "word_zh": "一个一个地数，从1数到5",
+      "domain": "数学",
+      "hook_type": "生活场景",
+      "anchor": "手指头",
+      "anchor_reason": "5-6岁孩子每天用小手做事情，五根手指就在眼前，随时能看见、能点数，是最熟悉的计数工具。",
+      "hook_one_liner": "伸出你的小手，一根手指头就是一辆小汽车，我们来数一数有几辆！",
+      "hook_explain": "手指就在孩子身上，不用找道具，孩子能立刻跟着伸手指、点着数，把抽象的“数”变成看得见摸得着的动作。",
+      "sentence_pattern": "一、二、三、四、五，五根手指头！",
+      "teaching_beats": [
+        "先伸出一根手指说“1”，再一根一根加，边伸边数",
+        "数到5时把五根手指全部张开，让孩子也张开手跟着数",
+        "最后问“五根手指头，一共几根？”让孩子自己再数一遍"
+      ],
+      "prior_knowledge": [
+        "能听懂“一、二、三”的顺序",
+        "能伸出手指做动作"
+      ],
+      "story_scene": "一只小手在阳光下慢慢张开，五根手指一根一根竖起来，每竖起一根就出现一个小数字。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "4-5",
+          "5-6",
+          "6-7"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "手指是每个孩子都有的计数工具，不依赖特定兴趣，适合广泛年龄段。"
+      },
+      "confidence": 0.9,
+      "card_id": "labb5991cc8",
+      "generated_at": "2026-12-16T09:51:32",
+      "linked_training_id": "TR006",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "男",
+        "interest": "汽车"
+      },
+      "linked_question": "用小汽车教孩子从1数到5",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "数数",
+      "word_zh": "一辆一辆地数小汽车，从1数到5",
+      "domain": "数学",
+      "hook_type": "动作模仿",
+      "anchor": "玩具小汽车",
+      "anchor_reason": "5-6岁男孩对汽车兴趣浓厚，家里通常有玩具小汽车，能拿在手里推、排、数，是孩子主动愿意反复玩的锚点。",
+      "hook_one_liner": "小汽车排队出发啦！第一辆、第二辆……我们一辆一辆数到五！",
+      "hook_explain": "把数数变成“给小汽车排队”的游戏，孩子边推车边数，动作和数字同步，符合这个年龄段男孩喜欢动手、喜欢车的特点。",
+      "sentence_pattern": "一辆、两辆、三辆、四辆、五辆，五辆小汽车！",
+      "teaching_beats": [
+        "把五辆玩具小汽车排成一排，让孩子用手指一辆一辆点着数",
+        "每数一辆就把车往前推一下，数到5时五辆车都开出去",
+        "再倒着数回来：五、四、三、二、一，小汽车回家啦"
+      ],
+      "prior_knowledge": [
+        "能区分“一辆”和“多辆”",
+        "能跟着大人重复数数"
+      ],
+      "story_scene": "五辆彩色玩具小汽车排成一排停在起跑线上，孩子的小手一辆一辆点过去，数到五时小汽车一起向前开。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "5-6"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "汽车"
+        ],
+        "reason": "锚点直接使用男孩喜欢的玩具小汽车，把数数变成推车游戏，贴合5-6岁男孩的动手兴趣。"
+      },
+      "confidence": 0.95,
+      "card_id": "lab31ca1ac5",
+      "generated_at": "2026-12-16T09:51:32",
+      "linked_training_id": "TR006",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "男",
+        "interest": "汽车"
+      },
+      "linked_question": "用小汽车教孩子从1数到5",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "圆圆的",
+      "word_zh": "圆圆的：像太阳一样，边边是弯弯的，没有尖尖的角",
+      "domain": "语文",
+      "hook_type": "类比映射",
+      "anchor": "天上的太阳",
+      "anchor_reason": "5-6岁孩子每天抬头都能看到太阳，是最熟悉、最容易观察的圆形事物",
+      "hook_one_liner": "太阳是什么形状？圆圆的！边边弯弯的，没有尖尖的角。",
+      "hook_explain": "太阳是孩子每天都能看到的自然物，用太阳讲“圆圆的”，孩子能立刻把词和眼前画面连起来，不需要额外想象。",
+      "sentence_pattern": "太阳圆圆的，像一个圆圆的大饼。",
+      "teaching_beats": [
+        "先抬头看太阳：圆圆的，边边弯弯的",
+        "用手在空中画一个大圆圈，跟着说“圆圆的”",
+        "找找身边还有什么圆圆的：盘子、皮球、车轮"
+      ],
+      "prior_knowledge": [
+        "知道太阳在天上",
+        "能分辨圆形和方形"
+      ],
+      "story_scene": "一个孩子站在草地上抬头看太阳，太阳圆圆的，孩子用手指在空中画圆圈。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "4-5",
+          "5-6",
+          "6-7"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "太阳是所有孩子都熟悉的自然物，不依赖特定性别或兴趣，适合广泛年龄段。"
+      },
+      "confidence": 0.95,
+      "card_id": "labacd83692",
+      "generated_at": "2026-12-16T09:51:37",
+      "linked_training_id": "TR007",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "未指定",
+        "interest": "生活"
+      },
+      "linked_question": "用太阳讲讲‘圆圆的’",
+      "linked_subject": "语文",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "圆圆的",
+      "word_zh": "圆圆的：像太阳一样，边边是弯弯的，没有尖尖的角",
+      "domain": "语文",
+      "hook_type": "生活场景",
+      "anchor": "早餐桌上的圆盘子",
+      "anchor_reason": "5-6岁孩子每天吃早餐都会看到盘子，生活兴趣的孩子对餐桌上的东西特别熟悉",
+      "hook_one_liner": "早上吃饭的盘子是圆圆的，天上的太阳也是圆圆的，它们都是边边弯弯的。",
+      "hook_explain": "把“圆圆的”挂到孩子每天用的盘子上，再和太阳对比，孩子能用手摸盘子、用眼看太阳，两个感官一起记住这个词。",
+      "sentence_pattern": "盘子圆圆的，太阳也圆圆的。",
+      "teaching_beats": [
+        "摸一摸早餐的圆盘子，说“圆圆的”",
+        "抬头看太阳，说“太阳也圆圆的”",
+        "把盘子举起来对着太阳比一比：都是圆圆的"
+      ],
+      "prior_knowledge": [
+        "认识早餐用的盘子",
+        "知道太阳在天上"
+      ],
+      "story_scene": "早餐桌上放着一个圆盘子，孩子把盘子举起来，透过盘子看天上的太阳，两个圆圆的叠在一起。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "5-6"
+        ],
+        "genders": [],
+        "interests": [
+          "生活"
+        ],
+        "reason": "用早餐盘子这个生活场景做锚点，贴合5-6岁对日常生活感兴趣的孩子，年龄收窄到该段。"
+      },
+      "confidence": 0.9,
+      "card_id": "laba0a4fdd7",
+      "generated_at": "2026-12-16T09:51:37",
+      "linked_training_id": "TR007",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "未指定",
+        "interest": "生活"
+      },
+      "linked_question": "用太阳讲讲‘圆圆的’",
+      "linked_subject": "语文",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "flower",
+      "word_zh": "花",
+      "domain": "英语",
+      "hook_type": "类比映射",
+      "anchor": "路边的小花",
+      "anchor_reason": "7-8岁孩子几乎都在路边、公园见过小花，是最普遍、最易观察的自然物，不依赖特定兴趣。",
+      "hook_one_liner": "看，路边那朵小花，英语里就叫 flower。",
+      "hook_explain": "用孩子每天都能看到的小花做锚点，把陌生英文词直接挂到熟悉的具体事物上，降低记忆门槛。",
+      "sentence_pattern": "This is a flower.",
+      "teaching_beats": [
+        "指着真实的小花说 flower，让孩子跟读三遍。",
+        "把 flower 拆成 flo-wer 两个音节，拍手打节奏读。",
+        "让孩子找身边另一朵花，自己说出 flower。"
+      ],
+      "prior_knowledge": [
+        "能分辨花和叶子的外形",
+        "能跟读两音节英文单词"
+      ],
+      "story_scene": "一个女孩蹲在路边，手指轻轻碰着一朵黄色小花，嘴里念着 flower。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "5-6",
+          "6-7",
+          "7-8"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "路边小花是各年龄段孩子都熟悉的具体事物，不依赖性别或特定兴趣，适合作为通用入门卡。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab58224192",
+      "generated_at": "2026-12-16T09:51:43",
+      "linked_training_id": "TR008",
+      "linked_audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "女",
+        "interest": "花朵"
+      },
+      "linked_question": "孩子喜欢花，教她 flower 这个词",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "flower",
+      "word_zh": "花",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "花盆里自己种的小花",
+      "anchor_reason": "7-8岁女孩对花朵有兴趣，常会观察或照料花盆里的花，这个锚点贴合她的兴趣且可亲手观察。",
+      "hook_one_liner": "你花盆里那朵刚开的小花，就是 flower。",
+      "hook_explain": "把单词挂到孩子自己照料的花上，有情感连接和动作参与，记忆更牢，也贴合她对花朵的兴趣。",
+      "sentence_pattern": "My flower is blooming.",
+      "teaching_beats": [
+        "让孩子指着自己花盆里的花说 flower，再摸一摸花瓣。",
+        "用 flower 造句：This flower is pink. 让孩子换成自己花的颜色。",
+        "玩“找花”游戏：在房间里找有花图案的东西，说出 flower。"
+      ],
+      "prior_knowledge": [
+        "知道花有花瓣和花茎",
+        "能说出一种花的颜色"
+      ],
+      "story_scene": "窗台上一个花盆里开着一朵粉色小花，女孩拿着小喷壶给它浇水，笑着说 flower。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "7-8"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "花朵"
+        ],
+        "reason": "锚点是自己种的花盆小花，贴合7-8岁女孩对花朵的兴趣，且有照料动作参与，专属感强。"
+      },
+      "confidence": 0.85,
+      "card_id": "labe50e24e1",
+      "generated_at": "2026-12-16T09:51:43",
+      "linked_training_id": "TR008",
+      "linked_audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "女",
+        "interest": "花朵"
+      },
+      "linked_question": "孩子喜欢花，教她 flower 这个词",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "加法",
+      "word_zh": "把两堆东西合在一起，数一数一共有多少",
+      "domain": "数学",
+      "hook_type": "类比映射",
+      "anchor": "两只手各抓一把糖果",
+      "anchor_reason": "7-8岁孩子每天都会用手抓东西、分东西，两只手各抓一把糖果是最直接可观察的“两堆合起来”的模型，不需要任何额外道具。",
+      "hook_one_liner": "左手一把糖，右手一把糖，两只手一合，糖就变多了——这就是加法。",
+      "hook_explain": "用孩子自己身上就有的两只手做锚点，把“加”变成“合掌”这个动作，抽象符号变成身体动作，7-8岁孩子一看就懂，还能立刻跟着做。",
+      "sentence_pattern": "左手3颗，右手2颗，合起来是5颗。",
+      "teaching_beats": [
+        "先伸出左手，数出3颗糖果，说“这是第一堆”。",
+        "再伸出右手，数出2颗糖果，说“这是第二堆”。",
+        "两只手合到一起，从1开始重新数一遍，说“合起来一共5颗，3加2等于5”。"
+      ],
+      "prior_knowledge": [
+        "能熟练数出10以内的数",
+        "知道“合起来”就是变多"
+      ],
+      "story_scene": "一个男孩站在草地上，左手摊开3颗彩色糖果，右手摊开2颗彩色糖果，两只手慢慢合拢，糖果堆成一小堆，旁边出现“3+2=5”的算式。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "5-6",
+          "6-7",
+          "7-8"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "两只手抓糖果是几乎所有孩子都有的生活经验，不依赖特定性别或兴趣，适合作为加法入门的通用讲法。"
+      },
+      "confidence": 0.95,
+      "card_id": "labb38f9ac8",
+      "generated_at": "2026-12-16T09:51:50",
+      "linked_training_id": "TR009",
+      "linked_audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "男",
+        "interest": "探险"
+      },
+      "linked_question": "用探险分糖果讲讲加法",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "加法",
+      "word_zh": "把两堆东西合在一起，数一数一共有多少",
+      "domain": "数学",
+      "hook_type": "故事悬念",
+      "anchor": "探险背包里分装的两袋糖果",
+      "anchor_reason": "7-8岁男孩对“探险”有强烈兴趣，背包、补给袋、分装糖果是探险场景中自然出现的物品，孩子容易把自己代入成探险队员。",
+      "hook_one_liner": "探险队出发前，背包里有两袋糖果，一袋5颗、一袋4颗，合在一起够不够全队吃？",
+      "hook_explain": "用“探险补给”制造一个小悬念——够不够吃，孩子会主动去算。把加法变成探险任务的一部分，符合7-8岁男孩喜欢挑战和任务的心理。",
+      "sentence_pattern": "第一袋5颗，第二袋4颗，合起来是9颗，够全队吃啦！",
+      "teaching_beats": [
+        "先打开探险背包，拿出第一袋糖果，数出5颗，说“这是第一袋补给”。",
+        "再拿出第二袋糖果，数出4颗，说“这是第二袋补给”。",
+        "把两袋倒进同一个大袋子，从1数到9，说“5加4等于9，补给够啦”。"
+      ],
+      "prior_knowledge": [
+        "能数出10以内的数",
+        "理解“袋子里装的东西”可以倒出来合在一起"
+      ],
+      "story_scene": "一个背着探险背包的男孩蹲在营地帐篷前，面前摆着两个小布袋，他把两袋糖果倒进一个大布袋里，一边数一边笑，旁边有地图和指南针。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "7-8"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "旅行"
+        ],
+        "reason": "探险背包和补给分装贴合7-8岁男孩对探险、旅行的兴趣，用任务悬念驱动计算，专属感强。"
+      },
+      "confidence": 0.88,
+      "card_id": "labaaa647bb",
+      "generated_at": "2026-12-16T09:51:50",
+      "linked_training_id": "TR009",
+      "linked_audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "男",
+        "interest": "探险"
+      },
+      "linked_question": "用探险分糖果讲讲加法",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "熊猫的黑白毛色",
+      "word_zh": "熊猫身上黑白两种颜色，是帮它藏起来、吓跑敌人和认朋友的本领",
+      "domain": "生物",
+      "hook_type": "类比映射",
+      "anchor": "斑马身上的黑白条纹",
+      "anchor_reason": "7-8岁孩子几乎都在动物园、绘本或电视里见过斑马，黑白条纹是孩子最容易一眼记住的动物花纹，和熊猫的黑白毛色形成直接对应",
+      "hook_one_liner": "斑马的黑白条纹是藏身的花衣服，熊猫的黑白毛色也是它的隐身衣。",
+      "hook_explain": "用孩子熟悉的斑马条纹做桥梁，把“颜色”从好看变成“有用”，孩子能立刻抓住毛色是本领而不是装饰",
+      "sentence_pattern": "熊猫的黑白毛色，是它的隐身衣。",
+      "teaching_beats": [
+        "先看熊猫：黑耳朵、黑眼圈、黑胳膊黑腿，白脸白肚子",
+        "再想斑马：黑白条纹在草丛里会让敌人看不清",
+        "回到熊猫：黑的地方藏在树影里，白的地方藏在雪地里，合起来就难被发现",
+        "最后补一句：黑眼圈还能让别的熊猫认出它，黑耳朵黑腿也能吓唬敌人"
+      ],
+      "prior_knowledge": [
+        "知道熊猫长什么样，有黑有白",
+        "知道动物身上的花纹可能有用处"
+      ],
+      "story_scene": "一只熊猫蹲在竹林边的树影里，黑耳朵黑腿融进阴影，白脸白肚子像一小块雪，远处的敌人眯着眼找它却看不清。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "6-7",
+          "7-8"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "斑马是各年龄段孩子都熟悉的动物，黑白条纹与熊猫毛色直接对应，不依赖特定性别或兴趣"
+      },
+      "confidence": 0.88,
+      "card_id": "lab0fe60732",
+      "generated_at": "2026-12-16T09:51:55",
+      "linked_training_id": "TR010",
+      "linked_audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "未指定",
+        "interest": "动物"
+      },
+      "linked_question": "讲讲熊猫为什么是黑白颜色",
+      "linked_subject": "生物",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "熊猫的黑白毛色",
+      "word_zh": "熊猫的黑白颜色是它藏身、吓敌和认朋友的本领",
+      "domain": "生物",
+      "hook_type": "生活场景",
+      "anchor": "动物园里熊猫馆的竹林和雪地",
+      "anchor_reason": "喜欢动物的7-8岁孩子大多去过动物园或看过熊猫馆视频，竹林、树影、雪地是他们对熊猫生活环境最具体的画面记忆",
+      "hook_one_liner": "熊猫在竹林里一蹲，黑胳膊黑腿藏进树影，白脸白肚子像雪，敌人找它就像在雪地里找白兔子。",
+      "hook_explain": "把毛色放回孩子见过的熊猫馆场景，用“找白兔子”这种孩子玩过的游戏来类比，理解藏身更直观",
+      "sentence_pattern": "黑藏树影，白藏雪，熊猫就藏起来了。",
+      "teaching_beats": [
+        "先回忆熊猫馆：竹林、树影、白白的雪",
+        "指一指熊猫：黑耳朵黑眼圈黑四肢，白脸白肚子",
+        "玩找一找：黑的部分躲进树影，白的部分躲进雪地，敌人就难发现",
+        "再说黑眼圈：像戴了一副黑眼镜，让别的熊猫一眼认出它"
+      ],
+      "prior_knowledge": [
+        "见过或听过熊猫住在竹林里",
+        "知道雪是白色的、树影是深色的"
+      ],
+      "story_scene": "雪后的竹林边，一只熊猫慢慢走过，黑胳膊黑腿和树影混在一起，白脸白肚子和雪地连成一片，一只狐狸远远张望却找不到它。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "7-8"
+        ],
+        "genders": [],
+        "interests": [
+          "小动物"
+        ],
+        "reason": "锚点取自喜欢动物的7-8岁孩子熟悉的熊猫馆场景，用竹林、树影、雪地做具体画面，贴合该年龄段对动物的兴趣"
+      },
+      "confidence": 0.82,
+      "card_id": "lab9fe4ec1f",
+      "generated_at": "2026-12-16T09:51:55",
+      "linked_training_id": "TR010",
+      "linked_audience": {
+        "age_band": "7-8",
+        "age_years": 7.5,
+        "gender": "未指定",
+        "interest": "动物"
+      },
+      "linked_question": "讲讲熊猫为什么是黑白颜色",
+      "linked_subject": "生物",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "What's the weather like today?",
+      "word_zh": "今天天气怎么样？（地道的英语问法）",
+      "domain": "英语",
+      "hook_type": "类比映射",
+      "anchor": "出门前照镜子看自己穿得对不对",
+      "anchor_reason": "9-10岁孩子每天出门前都会照镜子或看窗外，这个动作几乎人人熟悉，不需要额外知识。",
+      "hook_one_liner": "问天气就像出门前照镜子——先看看外面是什么样，再决定穿什么。",
+      "hook_explain": "把抽象的英语句型挂到“照镜子看自己”这个日常动作上，孩子能立刻明白问天气是为了决定穿什么，句子就有了用处。",
+      "sentence_pattern": "What's the weather like today?",
+      "teaching_beats": [
+        "先指窗外：What's the weather like today?",
+        "再听回答：It's sunny / rainy / windy.",
+        "最后接一句：So I'll wear...（决定穿什么）"
+      ],
+      "prior_knowledge": [
+        "知道 sunny、rainy、windy 等基本天气词",
+        "知道 wear 表示穿"
+      ],
+      "story_scene": "一个女孩站在窗边，手指着窗外的云，嘴里念着 What's the weather like today?，旁边挂着几件不同厚薄的衣服。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "7-8",
+          "9-10",
+          "11-12"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "照镜子、看窗外是各年龄段孩子都熟悉的日常动作，不依赖特定兴趣。"
+      },
+      "confidence": 0.9,
+      "card_id": "laba547a39b",
+      "generated_at": "2026-12-16T09:51:59",
+      "linked_training_id": "TR011",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "女",
+        "interest": "穿衣"
+      },
+      "linked_question": "怎么用地道英语问今天的天气",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "What's the weather like today?",
+      "word_zh": "今天天气怎么样？（地道的英语问法）",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "衣柜里按天气分好的三排衣服：短袖、外套、雨衣",
+      "anchor_reason": "9-10岁女孩对穿衣有兴趣，衣柜和衣服分类是她每天都会接触、能具体想象的东西。",
+      "hook_one_liner": "衣柜里三排衣服在等你问一句：What's the weather like today?——问完才知道今天该穿哪一排。",
+      "hook_explain": "用“衣柜分排”把天气和穿衣直接连起来，问句不再是背句型，而是选衣服前必须说的一句话，孩子会主动用。",
+      "sentence_pattern": "What's the weather like today? It's cold, so I'll wear my coat.",
+      "teaching_beats": [
+        "指着衣柜第一排短袖：What's the weather like today?",
+        "听回答后选一排：It's hot, so I'll wear shorts.",
+        "换天气再问一遍：It's rainy, so I'll wear my raincoat."
+      ],
+      "prior_knowledge": [
+        "知道 hot、cold、rainy 等天气词",
+        "知道 coat、shorts、raincoat 等衣物词"
+      ],
+      "story_scene": "一个女孩打开衣柜，三排衣服整齐挂着——短袖、外套、雨衣，她一边指着窗外一边问 What's the weather like today?，然后伸手取下对应那一排。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "9-10"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "穿衣"
+        ],
+        "reason": "锚点直接取自穿衣兴趣，衣柜分排是9-10岁女孩熟悉且能具体想象的生活场景。"
+      },
+      "confidence": 0.88,
+      "card_id": "labc73e865d",
+      "generated_at": "2026-12-16T09:51:59",
+      "linked_training_id": "TR011",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "女",
+        "interest": "穿衣"
+      },
+      "linked_question": "怎么用地道英语问今天的天气",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "乘法",
+      "word_zh": "乘法就是“几个相同的数加在一起”的简便写法，比如3×4就是4个3相加。",
+      "domain": "数学",
+      "hook_type": "类比映射",
+      "anchor": "超市里成排摆放的鸡蛋盒（每盒固定装6个鸡蛋）",
+      "anchor_reason": "9-10岁孩子几乎都见过超市或家里的鸡蛋盒，每盒数量固定，能直观看到“一盒一盒”的重复结构，不依赖特定兴趣。",
+      "hook_one_liner": "一盒鸡蛋有6个，买4盒就是4个6，不用一个一个数，直接6×4=24个。",
+      "hook_explain": "鸡蛋盒是孩子日常可见的固定分组物品，把“乘法”映射成“几盒一样的鸡蛋”，能让孩子立刻理解乘法是重复加法的快捷方式，且不挑性别和兴趣。",
+      "sentence_pattern": "几盒一样的，就是几个几，用乘法算最快。",
+      "teaching_beats": [
+        "先数一盒有几个鸡蛋，确认每盒数量相同。",
+        "再数一共有几盒，说出“几个几”。",
+        "最后用乘法算式写出总数，并和逐个相加的结果对照。"
+      ],
+      "prior_knowledge": [
+        "能熟练进行20以内的加法",
+        "理解“相同”和“分组”的意思"
+      ],
+      "story_scene": "超市货架上整齐摆着4盒鸡蛋，每盒6个，一个男孩指着鸡蛋盒在心里算总数。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "7-8",
+          "9-10"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "鸡蛋盒是生活中常见的固定分组物品，不依赖性别或特定兴趣，适合7-10岁孩子理解乘法的重复加法本质。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab81d4855d",
+      "generated_at": "2026-12-16T09:52:03",
+      "linked_training_id": "TR012",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "男",
+        "interest": "运动"
+      },
+      "linked_question": "用踢球讲讲乘法是什么意思",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "乘法",
+      "word_zh": "乘法就是把同样多的几组快速合起来，比如每队5人，3队就是5×3=15人。",
+      "domain": "数学",
+      "hook_type": "生活场景",
+      "anchor": "足球训练时按人数分好的小队（每队固定5人）",
+      "anchor_reason": "9-10岁男孩大多参加过或看过足球训练和比赛，熟悉“分队”“每队人数相同”的场景，运动兴趣能直接带动理解。",
+      "hook_one_liner": "足球训练分3队，每队5人，不用一队一队加，5×3=15人，一眼就知道总人数。",
+      "hook_explain": "用踢球分队的具体场景，把乘法变成“几支同样多的小队合起来”，既贴合男孩的运动兴趣，又能让“几个几”变得可数、可见。",
+      "sentence_pattern": "每队一样多，几队就是几个几，乘法一算就清楚。",
+      "teaching_beats": [
+        "先确认每队人数相同，比如每队5人。",
+        "再数一共有几队，说出“3个5”。",
+        "用乘法算式5×3=15算出总人数，并和5+5+5对照。"
+      ],
+      "prior_knowledge": [
+        "能进行20以内加法",
+        "理解“每队人数相同”的分组概念"
+      ],
+      "story_scene": "绿茵场上，教练把15个男孩分成3支小队，每队5人，孩子们站成整齐的三排。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "9-10"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "运动"
+        ],
+        "reason": "9-10岁男孩对足球分队场景熟悉，运动兴趣能直接帮助理解“每队相同人数”的乘法结构。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab318df4fc",
+      "generated_at": "2026-12-16T09:52:03",
+      "linked_training_id": "TR012",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "男",
+        "interest": "运动"
+      },
+      "linked_question": "用踢球讲讲乘法是什么意思",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "月相",
+      "word_zh": "月亮被太阳照亮的部分，从地球上看过去的形状",
+      "domain": "科学",
+      "hook_type": "类比映射",
+      "anchor": "手电筒照着一个球",
+      "anchor_reason": "9-10岁孩子几乎都玩过手电筒和球，能直接观察光照到球的一半，是理解“照亮一半”最省力的实物模型",
+      "hook_one_liner": "月亮就像你手里的球，手电筒是太阳，你站在旁边看，球被照亮的那一半有时正对着你，有时只露出一点点。",
+      "hook_explain": "用手电筒和球做类比，把“月亮自己不会发光、只反射太阳光”和“看到多少亮面取决于位置”两个抽象点变成孩子能动手复现的画面，符合9-10岁开始喜欢动手验证的认知特点。",
+      "sentence_pattern": "月亮不发光，它只是把太阳的光反射给我们看。",
+      "teaching_beats": [
+        "先让孩子用手电筒照球，观察球永远只有一半亮。",
+        "再让孩子绕着球走一圈，看亮面从“全看见”变成“只看见一条边”。",
+        "最后把球换成月亮、手电筒换成太阳，说出月相变化的原因。"
+      ],
+      "prior_knowledge": [
+        "月亮本身不发光",
+        "地球和月亮都在绕太阳运动"
+      ],
+      "story_scene": "黑暗的房间里，一个孩子举着手电筒照向桌上的白色小球，小球一半亮一半暗，孩子绕着小球慢慢走，亮面在眼前一点点变窄。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "7-8",
+          "9-10",
+          "11-12"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "手电筒和球是几乎所有孩子都接触过的日常物品，不依赖特定兴趣，适合广泛年龄段。"
+      },
+      "confidence": 0.92,
+      "card_id": "lab40899cd1",
+      "generated_at": "2026-12-16T09:52:07",
+      "linked_training_id": "TR013",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "未指定",
+        "interest": "太空"
+      },
+      "linked_question": "讲讲月亮为什么有时圆有时弯",
+      "linked_subject": "科学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "月相",
+      "word_zh": "从地球上看月亮被照亮部分的形状变化",
+      "domain": "科学",
+      "hook_type": "生活场景",
+      "anchor": "从太空看地球和月亮的绕行轨道",
+      "anchor_reason": "对太空感兴趣的孩子已经熟悉“地球绕太阳、月亮绕地球”的轨道图，用轨道视角解释月相，正好接上他们已有的太空知识",
+      "hook_one_liner": "想象你坐在一艘小飞船里，从太空往下看：太阳光从一边照过来，月亮绕着地球转，你在地球上看到的亮面就一会儿圆一会儿弯。",
+      "hook_explain": "太空兴趣的孩子对“轨道”“视角”这类词有天然好感，用飞船视角把月相变成一次太空观察任务，既满足兴趣又建立空间想象。",
+      "sentence_pattern": "月亮绕地球转，我们看到的亮面就跟着变。",
+      "teaching_beats": [
+        "先画出太阳、地球、月亮三者的位置关系。",
+        "再标出太阳光的方向，说明月亮永远一半亮一半暗。",
+        "最后让孩子站在地球的位置，指出不同轨道位置上看到的亮面形状。"
+      ],
+      "prior_knowledge": [
+        "月亮绕地球转",
+        "太阳光从固定方向照过来"
+      ],
+      "story_scene": "深蓝色太空背景中，一颗发光的太阳在左侧，地球在中间，月亮沿着一条虚线轨道绕地球转，轨道上标出四个位置，每个位置旁边画出从地球看过去的月牙、半圆和满月。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "9-10"
+        ],
+        "genders": [],
+        "interests": [
+          "太空"
+        ],
+        "reason": "锚点直接使用太空轨道视角，贴合对太空感兴趣、已具备基础天文图景的9-10岁孩子。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab1b28b52e",
+      "generated_at": "2026-12-16T09:52:07",
+      "linked_training_id": "TR013",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "未指定",
+        "interest": "太空"
+      },
+      "linked_question": "讲讲月亮为什么有时圆有时弯",
+      "linked_subject": "科学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "比喻",
+      "word_zh": "把一样东西说成另一样东西，让听的人马上在脑子里看见画面",
+      "domain": "语文",
+      "hook_type": "类比映射",
+      "anchor": "照镜子",
+      "anchor_reason": "11-12岁孩子几乎每天都会照镜子，知道镜子里的人不是自己，却一眼就认出是自己，这个经验人人都有",
+      "hook_one_liner": "比喻就像照镜子——镜子里的人不是你，可你一看就知道那是你。",
+      "hook_explain": "用照镜子把“不是它却像它”这个核心讲清楚，孩子不需要记定义，只要想起镜子就懂比喻在干什么",
+      "sentence_pattern": "比喻就是：说A是B，可A不是B，却让人一眼看见A。",
+      "teaching_beats": [
+        "先问：镜子里的人是你吗？不是，可你认得出——比喻也是这样，说“月亮是玉盘”，月亮不是玉盘，可你马上看见了圆圆的月亮",
+        "再拆开看：比喻里有两个东西，一个是被说的（月亮），一个是拿来比的（玉盘），中间用“是”“像”“好像”连起来",
+        "最后自己造一句：把一样东西说成另一样，让别人一听就看见画面，比如“云朵是棉花糖”"
+      ],
+      "prior_knowledge": [
+        "知道“像”“好像”“是”这类词可以表示比较",
+        "能区分“真的”和“像真的”"
+      ],
+      "story_scene": "一个女孩站在镜子前，镜中映出她举着一轮圆月形状的纸盘，镜框边浮出“月亮是玉盘”几个字",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "9-10",
+          "11-12",
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "照镜子是各年龄段孩子都熟悉的日常经验，不依赖特定兴趣或性别，适合作为通用入口"
+      },
+      "confidence": 0.9,
+      "card_id": "labc28c3601",
+      "generated_at": "2026-12-16T09:52:15",
+      "linked_training_id": "TR014",
+      "linked_audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "女",
+        "interest": "音乐"
+      },
+      "linked_question": "用唱歌讲讲什么是比喻",
+      "linked_subject": "语文",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "比喻",
+      "word_zh": "把一样东西说成另一样东西，让听的人马上在脑子里看见画面",
+      "domain": "语文",
+      "hook_type": "生活场景",
+      "anchor": "唱歌时的和声",
+      "anchor_reason": "11-12岁喜欢音乐的女孩常听歌、跟唱，知道主唱和和声是两个声音，却合起来更好听，这个体验她非常熟悉",
+      "hook_one_liner": "比喻就像歌里的和声——主唱唱“月亮”，和声接一句“玉盘”，两个声音一合，画面就出来了。",
+      "hook_explain": "把比喻的两个部分对应成主唱与和声，孩子用自己熟悉的听歌经验就能理解“本体+喻体”的配合关系，还能顺带记住比喻让表达更好听",
+      "sentence_pattern": "主唱说“月亮”，和声说“玉盘”，一合就是比喻。",
+      "teaching_beats": [
+        "先听：主唱唱“月亮”，和声唱“玉盘”，两个声音叠在一起，你脑子里是不是出现了圆圆的亮亮的东西",
+        "再对：主唱是被说的东西（本体），和声是拿来比的东西（喻体），中间的“像”“是”就是让两个声音合上的节拍",
+        "最后唱一句自己的：把“她的声音”当主唱，找一个和声来比，比如“她的声音像清泉”，唱出来听听画面有没有出现"
+      ],
+      "prior_knowledge": [
+        "听过歌曲里主唱与和声的配合",
+        "知道比喻要有“被说的”和“拿来比的”两部分"
+      ],
+      "story_scene": "录音棚里，一个女孩戴着耳机对着麦克风唱“月亮”，耳机里同时响起另一个声音唱“玉盘”，两条声波在屏幕上合成一条亮线",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "11-12"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "音乐"
+        ],
+        "reason": "用主唱与和声的配合做锚点，贴合11-12岁喜欢音乐的女孩的听歌经验，把比喻的两部分结构变成可听可唱的关系"
+      },
+      "confidence": 0.88,
+      "card_id": "lab255bebc8",
+      "generated_at": "2026-12-16T09:52:16",
+      "linked_training_id": "TR014",
+      "linked_audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "女",
+        "interest": "音乐"
+      },
+      "linked_question": "用唱歌讲讲什么是比喻",
+      "linked_subject": "语文",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "浮力",
+      "word_zh": "水往上托住东西的力，叫浮力",
+      "domain": "物理",
+      "hook_type": "类比映射",
+      "anchor": "装满水的浴缸里，用手往下按一个空塑料瓶",
+      "anchor_reason": "11-12岁孩子几乎都玩过水，按空瓶子时手会感到水往上顶，这个触感是普遍经验，不需要额外知识就能回忆起来",
+      "hook_one_liner": "你把手按进浴缸里的空瓶子，是不是感觉水在往上顶你的手？那个往上顶的劲儿，就是浮力。",
+      "hook_explain": "用身体感受过的“往上顶”来对应看不见的力，把抽象概念变成手上的触感，孩子能立刻对上号",
+      "sentence_pattern": "水会往上托东西，这个托的力叫浮力。",
+      "teaching_beats": [
+        "先让孩子回忆按空瓶子的手感：水在往上顶",
+        "说明船底被水往上托，托的力等于船排开的水的重量",
+        "船越宽、排开的水越多，往上托的力就越大，所以大船也能浮"
+      ],
+      "prior_knowledge": [
+        "知道力可以让物体动起来或停住",
+        "知道水有重量，能装进容器里"
+      ],
+      "story_scene": "一个孩子把手按进浴缸里的空塑料瓶，水面被压下去，手背上有水往上顶的感觉",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "9-10",
+          "11-12",
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "浴缸按瓶子是几乎所有孩子都有的生活经验，不依赖特定兴趣或性别"
+      },
+      "confidence": 0.9,
+      "card_id": "labaaa4294c",
+      "generated_at": "2026-12-16T09:52:20",
+      "linked_training_id": "TR015",
+      "linked_audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "男",
+        "interest": "科学实验"
+      },
+      "linked_question": "讲讲小船为什么能浮在水面上",
+      "linked_subject": "物理",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "浮力",
+      "word_zh": "水往上托住东西的力，叫浮力",
+      "domain": "物理",
+      "hook_type": "生活场景",
+      "anchor": "科学实验课上把橡皮泥捏成小船放进水盆，再捏成实心球放进去",
+      "anchor_reason": "11-12岁喜欢科学实验的男生常做“橡皮泥沉浮”小实验，亲手捏过、亲眼看过同一块橡皮泥一沉一浮，锚点具体且可复现",
+      "hook_one_liner": "同一块橡皮泥，捏成实心球会沉，捏成小船却能浮——差别不在材料，在它排开了多少水。",
+      "hook_explain": "用实验里亲手做过的对比现象制造悬念，正好击中喜欢动手验证的孩子，把浮力变成可操作的变量问题",
+      "sentence_pattern": "排开的水越多，水往上托的力就越大。",
+      "teaching_beats": [
+        "先做对比：实心橡皮泥球沉底，捏成小船浮起来",
+        "解释船的形状让船底排开更多水，水往上托的力变大",
+        "引导孩子预测：把船捏窄一点会怎样？再动手试一次验证"
+      ],
+      "prior_knowledge": [
+        "知道物体沉浮和形状有关",
+        "能做简单的对比实验并记录结果"
+      ],
+      "story_scene": "实验桌上一个水盆，旁边放着捏成小船的橡皮泥和捏成实心球的橡皮泥，小船浮着，球沉在盆底",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "11-12"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "科学实验"
+        ],
+        "reason": "锚点来自科学实验课上的橡皮泥沉浮实验，贴合11-12岁喜欢动手实验的男生，能直接引发“再试一次”的探究欲"
+      },
+      "confidence": 0.92,
+      "card_id": "lab962b4dbe",
+      "generated_at": "2026-12-16T09:52:20",
+      "linked_training_id": "TR015",
+      "linked_audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "男",
+        "interest": "科学实验"
+      },
+      "linked_question": "讲讲小船为什么能浮在水面上",
+      "linked_subject": "物理",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "四季",
+      "word_zh": "一年中春夏秋冬四个季节的循环变化",
+      "domain": "地理",
+      "hook_type": "类比映射",
+      "anchor": "地球像一个大陀螺，一边自转一边绕着太阳转圈",
+      "anchor_reason": "11-12岁孩子已经见过陀螺旋转，也学过地球自转公转的初步概念，这个锚点具体可观察且能直接对应四季成因",
+      "hook_one_liner": "地球就像一个大陀螺，歪着身子绕太阳转圈，转到哪边哪边就暖，暖的地方就是夏天。",
+      "hook_explain": "用陀螺的倾斜和旋转把抽象的地轴倾斜、公转轨道变成孩子能看见的动作，11-12岁孩子能理解“歪着转”和“转到不同位置”的因果关系",
+      "sentence_pattern": "地球歪着身子绕太阳转，转到哪边哪边就是夏天。",
+      "teaching_beats": [
+        "地球不是直着转，而是歪着身子转，这个歪叫地轴倾斜",
+        "地球绕太阳转一圈要一年，转到不同位置时，阳光照到地面的角度不一样",
+        "阳光直直照下来时地面更热，就是夏天；斜斜照过来时地面更冷，就是冬天"
+      ],
+      "prior_knowledge": [
+        "地球在自转，一天转一圈",
+        "地球绕太阳公转，一年转一圈"
+      ],
+      "story_scene": "一个歪着身子的大陀螺地球，沿着一条大圆圈轨道绕着发光的太阳慢慢转，轨道四个位置分别标着春夏秋冬",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "9-10",
+          "11-12",
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "陀螺和绕圈是大多数11-12岁孩子都见过的日常现象，不依赖特定兴趣或性别"
+      },
+      "confidence": 0.92,
+      "card_id": "labebe3d384",
+      "generated_at": "2026-12-16T09:52:24",
+      "linked_training_id": "TR016",
+      "linked_audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "未指定",
+        "interest": "旅行"
+      },
+      "linked_question": "讲讲为什么会有春夏秋冬",
+      "linked_subject": "地理",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "四季",
+      "word_zh": "一年中春夏秋冬四个季节的循环变化",
+      "domain": "地理",
+      "hook_type": "生活场景",
+      "anchor": "坐火车从北方一路向南旅行，窗外从雪地变成绿树再变成海边",
+      "anchor_reason": "喜欢旅行的11-12岁孩子对坐车看窗外风景变化有真实体验，能直接对应不同纬度阳光照射不同",
+      "hook_one_liner": "如果你坐火车从最北边一路开到最南边，窗外会从雪地变成绿树再变成海边，这就是地球歪着转出来的四季。",
+      "hook_explain": "用旅行中亲眼看到的风景变化做钩子，把“不同地方阳光角度不同”变成孩子能回忆的画面，贴合旅行兴趣",
+      "sentence_pattern": "坐火车往南走，窗外从雪地变成绿树，因为阳光照得不一样。",
+      "teaching_beats": [
+        "地球歪着绕太阳转，不同季节阳光照到同一个地方的角度不同",
+        "夏天阳光直直照下来，地面热；冬天阳光斜斜照过来，地面冷",
+        "越往北越冷、越往南越暖，所以旅行时窗外风景会跟着变"
+      ],
+      "prior_knowledge": [
+        "知道地球绕太阳转一圈是一年",
+        "见过或听过不同地方天气不一样"
+      ],
+      "story_scene": "一列火车沿着地图从北向南开，窗外依次出现雪地、绿树、海边，天空中的太阳角度慢慢变化",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "11-12"
+        ],
+        "genders": [],
+        "interests": [
+          "旅行"
+        ],
+        "reason": "用坐火车旅行的真实体验做锚点，直接贴合喜欢旅行的11-12岁孩子，把四季成因和窗外风景变化连起来"
+      },
+      "confidence": 0.88,
+      "card_id": "lab2debe403",
+      "generated_at": "2026-12-16T09:52:24",
+      "linked_training_id": "TR016",
+      "linked_audience": {
+        "age_band": "11-12",
+        "age_years": 11.5,
+        "gender": "未指定",
+        "interest": "旅行"
+      },
+      "linked_question": "讲讲为什么会有春夏秋冬",
+      "linked_subject": "地理",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "present perfect",
+      "word_zh": "现在完成时：表示过去发生的事对现在还有影响，或从过去一直持续到现在",
+      "domain": "英语",
+      "hook_type": "类比映射",
+      "anchor": "手机里的相册",
+      "anchor_reason": "13-15岁孩子几乎人人用手机拍照，相册里“已经拍好的照片”既发生在过去，又一直留在现在，是理解“过去+现在”的天然锚点",
+      "hook_one_liner": "现在完成时就像你手机相册里已经拍好的照片——照片是过去拍的，但它现在就摆在你眼前，还在影响你。",
+      "hook_explain": "相册是青少年每天都会碰的东西，“拍过”和“还在”同时成立，正好对应现在完成时的核心：过去发生，现在仍相关。",
+      "sentence_pattern": "I have taken a photo. 我已经拍了一张照片。",
+      "teaching_beats": [
+        "先看结构：have/has + 动词过去分词，像“have + taken”",
+        "再抓关键：动作在过去，但结果现在还在（照片还在相册里）",
+        "最后对比：I took a photo（只说过去）vs I have taken a photo（现在还能看到结果）"
+      ],
+      "prior_knowledge": [
+        "知道动词有过去式和过去分词两种形式",
+        "能区分“过去发生”和“现在还在”这两个时间概念"
+      ],
+      "story_scene": "一个女孩举起手机对着窗外的晚霞按下快门，相册里刚拍好的照片亮在屏幕上，照片里的晚霞和窗外的晚霞同时出现。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "11-12",
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "手机相册是各性别、各兴趣的青少年都熟悉的日常事物，不依赖特定爱好。"
+      },
+      "confidence": 0.9,
+      "card_id": "labada50d37",
+      "generated_at": "2026-12-16T09:52:32",
+      "linked_training_id": "TR017",
+      "linked_audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "女",
+        "interest": "绘画"
+      },
+      "linked_question": "讲讲英语里的现在完成时",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "present perfect",
+      "word_zh": "现在完成时：过去做的事，留下的痕迹现在还在",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "画纸上还没干透的颜料",
+      "anchor_reason": "喜欢绘画的孩子天天面对画纸和颜料，“刚画上去、还没干、现在还能看见”是她们最熟悉的“过去动作+现在结果”场景",
+      "hook_one_liner": "你刚在画纸上刷了一笔蓝色，颜料还没干——这一笔是刚才画的，但它现在就留在纸上，这就是现在完成时。",
+      "hook_explain": "绘画者对手上“刚做完、结果还在”的体验极其敏感，用未干的颜料把抽象的时态变成看得见摸得着的状态。",
+      "sentence_pattern": "I have painted the sky blue. 我已经把天空画成蓝色了。",
+      "teaching_beats": [
+        "先摸一摸：颜料还没干，说明“刚画完”和“现在还在”是同一件事",
+        "再套结构：have/has + 过去分词，paint 变成 painted",
+        "最后换场景：I have finished my drawing（画完了，现在能给你看）vs I finished my drawing（只说画完过）"
+      ],
+      "prior_knowledge": [
+        "知道动词过去分词的基本形式",
+        "理解“动作完成”和“结果保留”可以同时成立"
+      ],
+      "story_scene": "画室里，女孩的画笔停在画纸上方，纸上刚刷的蓝色颜料泛着湿亮的光，旁边调色盘上还留着没洗掉的蓝色。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "13-15"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "绘画"
+        ],
+        "reason": "锚点直接取自绘画过程，贴合13-15岁喜欢绘画的女孩的日常经验，能立刻唤起“刚画完、结果还在”的身体记忆。"
+      },
+      "confidence": 0.85,
+      "card_id": "labd89eec1d",
+      "generated_at": "2026-12-16T09:52:32",
+      "linked_training_id": "TR017",
+      "linked_audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "女",
+        "interest": "绘画"
+      },
+      "linked_question": "讲讲英语里的现在完成时",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "方程",
+      "word_zh": "含有未知数、并且等号两边相等的式子，像一道要找出隐藏数字的谜题",
+      "domain": "数学",
+      "hook_type": "类比映射",
+      "anchor": "天平",
+      "anchor_reason": "13-15岁孩子在科学课和日常生活中都见过天平，知道两边一样重才平衡，这个具体可观察的物体能直接对应等号两边的相等关系",
+      "hook_one_liner": "方程就像一架天平：左边和右边一样重，中间那个不知道多重的小砝码，就是你要找的未知数。",
+      "hook_explain": "天平是几乎所有中学生都熟悉的实物，平衡与倾斜的直观感受能让孩子立刻理解“等号不是算完的符号，而是两边相等”的核心含义，避免把方程当成纯符号游戏。",
+      "sentence_pattern": "等号两边一样重，未知数就藏在天平里。",
+      "teaching_beats": [
+        "先看天平：两边一样重时，中间是等号。",
+        "把不知道多重的小砝码标成 x，天平就变成了方程。",
+        "两边同时拿走同样重的东西，天平仍然平衡——这就是解方程。"
+      ],
+      "prior_knowledge": [
+        "知道等号表示两边相等",
+        "能理解“未知数”是一个还不知道的数"
+      ],
+      "story_scene": "一架木质天平放在桌上，左边放着三个小方块，右边放着一个标着问号的小砝码，天平刚好水平。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "11-12",
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "天平是中学科学课和生活中都常见的实物，不依赖特定性别或兴趣，能覆盖多数13-15岁孩子。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab1efe54f8",
+      "generated_at": "2026-12-16T09:52:40",
+      "linked_training_id": "TR018",
+      "linked_audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "男",
+        "interest": "游戏"
+      },
+      "linked_question": "用闯关游戏讲讲方程",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "方程",
+      "word_zh": "含有未知数、并且等号两边相等的式子，像游戏里要解锁的隐藏关卡条件",
+      "domain": "数学",
+      "hook_type": "生活场景",
+      "anchor": "闯关游戏里的关卡条件",
+      "anchor_reason": "14岁男生普遍熟悉闯关游戏，知道要满足特定条件才能过关，方程就是“满足条件才能解锁答案”的数学关卡",
+      "hook_one_liner": "方程就像闯关游戏里的隐藏关卡：x 是你要找的钥匙，等号两边相等就是通关条件，找到 x 才能开门。",
+      "hook_explain": "把方程包装成游戏关卡条件，能贴合这个年龄段男生对游戏机制的兴趣，让“解方程”变成“找钥匙通关”，降低抽象符号带来的距离感。",
+      "sentence_pattern": "找到 x 这把钥匙，等号两边相等就通关。",
+      "teaching_beats": [
+        "关卡条件：等号两边必须相等，否则门不开。",
+        "x 是隐藏钥匙，解方程就是一步步找钥匙。",
+        "两边同时做同样的操作，就像游戏里同时按两个按钮，条件仍然成立。"
+      ],
+      "prior_knowledge": [
+        "知道等号表示两边相等",
+        "理解“未知数”是一个待求的数",
+        "能接受用字母代表未知数"
+      ],
+      "story_scene": "游戏屏幕上出现一道发光的门，门上写着“左边=右边”，门锁上刻着一个大大的 x，旁边有天平图案提示。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "13-15"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "游戏"
+        ],
+        "reason": "14岁男生对闯关游戏机制熟悉，用关卡条件类比方程能直接命中其兴趣点，年龄和性别都收窄到该受众。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab94a34a43",
+      "generated_at": "2026-12-16T09:52:40",
+      "linked_training_id": "TR018",
+      "linked_audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "男",
+        "interest": "游戏"
+      },
+      "linked_question": "用闯关游戏讲讲方程",
+      "linked_subject": "数学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "朝代更替",
+      "word_zh": "一个王朝被另一个王朝取代，旧的统治结束、新的统治开始",
+      "domain": "历史",
+      "hook_type": "类比映射",
+      "anchor": "学校里的班级值日生轮换",
+      "anchor_reason": "13-15岁学生每天经历班级值日轮换，对“谁负责、负责多久、做不好就换人”有直接体验",
+      "hook_one_liner": "朝代更替就像班级值日生轮换：一开始干得挺认真，时间久了偷懒、大家有意见，就换下一组来干。",
+      "hook_explain": "用学生熟悉的班级管理规则映射王朝兴衰，把抽象的“政权更替”变成“责任轮换”，降低理解门槛",
+      "sentence_pattern": "旧的干不好，新的就上场。",
+      "teaching_beats": [
+        "先讲值日生为什么会被换：偷懒、不公平、大家不服",
+        "再对应到王朝：赋税太重、官员腐败、百姓不满",
+        "最后点出规律：换人不等于问题消失，新王朝也会面对同样的考验"
+      ],
+      "prior_knowledge": [
+        "知道“王朝”是一个家族长期统治的国家",
+        "理解“统治”意味着管理百姓和收税"
+      ],
+      "story_scene": "教室里值日表贴在墙上，一组学生擦黑板擦得认真，另一组在旁边偷懒，老师走过来准备换人。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "11-12",
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "班级值日轮换是中学生普遍经历的场景，不依赖特定性别或兴趣"
+      },
+      "confidence": 0.85,
+      "card_id": "lab3ff7dfec",
+      "generated_at": "2026-12-16T09:52:45",
+      "linked_training_id": "TR019",
+      "linked_audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "未指定",
+        "interest": "历史"
+      },
+      "linked_question": "讲讲为什么会有朝代更替",
+      "linked_subject": "历史",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "朝代更替",
+      "word_zh": "旧王朝因内部问题积累而崩溃，新力量趁机建立新王朝",
+      "domain": "历史",
+      "hook_type": "故事悬念",
+      "anchor": "古代城墙的砖缝里长出的草",
+      "anchor_reason": "对历史感兴趣的中学生常接触古建筑、城墙、遗址图片，砖缝长草是直观可见的“从内部松动”的意象",
+      "hook_one_liner": "一座城墙不是被外面一拳打塌的，而是砖缝里先长了草，根一点点把缝撑大，最后整段墙自己松了。",
+      "hook_explain": "历史兴趣的孩子喜欢因果链条和细节画面，用“砖缝长草”制造悬念，引导他们追问“草是什么时候长出来的”",
+      "sentence_pattern": "墙不是被打倒的，是从里面松掉的。",
+      "teaching_beats": [
+        "先展示砖缝长草的细节，问“草是怎么进去的”",
+        "对应王朝内部问题：土地兼并、财政亏空、官员内斗，像草根一点点撑大缝隙",
+        "再讲外部力量只是最后一推，真正让墙倒的是里面早就松了"
+      ],
+      "prior_knowledge": [
+        "知道王朝会经历兴盛和衰落两个阶段",
+        "能理解“内部问题积累”和“外部冲击”是两回事"
+      ],
+      "story_scene": "黄昏下的古城墙特写，砖缝里一丛草随风摇动，墙根有细小的裂缝延伸开去。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "13-15"
+        ],
+        "genders": [],
+        "interests": [
+          "历史"
+        ],
+        "reason": "历史兴趣的13-15岁孩子对古建筑意象和因果分析有耐心，能接受“内部松动”的隐喻"
+      },
+      "confidence": 0.8,
+      "card_id": "labf6736c9b",
+      "generated_at": "2026-12-16T09:52:45",
+      "linked_training_id": "TR019",
+      "linked_audience": {
+        "age_band": "13-15",
+        "age_years": 14.0,
+        "gender": "未指定",
+        "interest": "历史"
+      },
+      "linked_question": "讲讲为什么会有朝代更替",
+      "linked_subject": "历史",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "Hello",
+      "word_zh": "你好（打招呼用的词）",
+      "domain": "英语",
+      "hook_type": "动作模仿",
+      "anchor": "见面时挥挥手",
+      "anchor_reason": "6-7岁孩子每天都会和同学、邻居见面，挥手是人人都会做的动作，不需要额外认知准备。",
+      "hook_one_liner": "见到人时，把手举起来挥一挥，嘴巴同时说一声 Hello！",
+      "hook_explain": "把抽象的英语单词挂到孩子每天都会做的“挥手”动作上，边做边说，身体帮助记忆，孩子一听就能跟着做。",
+      "sentence_pattern": "Hello! 挥挥手，说你好。",
+      "teaching_beats": [
+        "先做动作：举起小手挥一挥，不急着说词。",
+        "再配声音：挥手的同时说 Hello，做三次。",
+        "最后换人：对着不同的人（同学、邻居、老师）各说一次 Hello。"
+      ],
+      "prior_knowledge": [
+        "知道“打招呼”是见面时做的事",
+        "能模仿挥手动作"
+      ],
+      "story_scene": "一个扎着小辫子的女孩站在门口，笑着举起右手挥一挥，嘴巴张开说 Hello，阳光照在她脸上。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "5-6",
+          "6-7",
+          "7-8"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "挥手打招呼是所有这个年龄段孩子都熟悉的日常动作，不依赖特定兴趣或性别。"
+      },
+      "confidence": 0.92,
+      "card_id": "lab2cff819b",
+      "generated_at": "2026-12-16T09:52:49",
+      "linked_training_id": "TR020",
+      "linked_audience": {
+        "age_band": "6-7",
+        "age_years": 6.5,
+        "gender": "女",
+        "interest": "家庭"
+      },
+      "linked_question": "教孩子用英语跟人打招呼 Hello",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "Hello",
+      "word_zh": "你好（打招呼用的词）",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "早上出门前和家人说再见",
+      "anchor_reason": "6-7岁女孩对家庭日常最熟悉，每天出门、回家都会和家人打招呼，这个场景她亲身经历过很多次。",
+      "hook_one_liner": "早上出门前，你挥挥手对家里人说 Hello，就像说“我走啦，你好呀”！",
+      "hook_explain": "用孩子每天真实发生的“出门打招呼”场景做锚点，把 Hello 变成家里已经在用的动作，学起来像在重复一件熟悉的事，而不是背新词。",
+      "sentence_pattern": "出门挥挥手：Hello, Hello!",
+      "teaching_beats": [
+        "回忆场景：早上出门前，你会对家里人做什么动作？",
+        "挂上单词：那个挥手的动作，配上 Hello 这个词。",
+        "演一演：假装要出门，对着“家人”挥手说 Hello，说两遍。"
+      ],
+      "prior_knowledge": [
+        "有每天出门和回家打招呼的生活经验",
+        "知道“家人”指谁"
+      ],
+      "story_scene": "玄关处，一个小女孩背着小书包，转身朝屋里挥手，嘴里说着 Hello，门外的晨光照进来。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "6-7"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "家庭"
+        ],
+        "reason": "锚点取自家庭日常出门场景，贴合6-7岁女孩对家庭生活的熟悉度和兴趣。"
+      },
+      "confidence": 0.88,
+      "card_id": "labfa019f7c",
+      "generated_at": "2026-12-16T09:52:49",
+      "linked_training_id": "TR020",
+      "linked_audience": {
+        "age_band": "6-7",
+        "age_years": 6.5,
+        "gender": "女",
+        "interest": "家庭"
+      },
+      "linked_question": "教孩子用英语跟人打招呼 Hello",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "守株待兔",
+      "word_zh": "守着树桩等兔子自己撞上来，比喻不主动努力，只想靠运气等好事发生",
+      "domain": "语文",
+      "hook_type": "类比映射",
+      "anchor": "公园里的大树桩",
+      "anchor_reason": "6-7岁孩子几乎都去过公园或小区绿地，见过被砍掉的大树留下的圆树桩，是具体可观察的日常事物",
+      "hook_one_liner": "有个人天天坐在大树桩旁边，等着兔子自己撞上来——这就是守株待兔。",
+      "hook_explain": "树桩是孩子亲眼见过的具体物体，把“守株”直接变成“坐在树桩旁等”，孩子一听就能在脑子里画出画面，不需要先理解抽象成语。",
+      "sentence_pattern": "我不守株待兔，我要自己去找。",
+      "teaching_beats": [
+        "先讲画面：一个人坐在树桩旁，眼睛盯着草丛等兔子撞上来。",
+        "再讲结果：等了一天又一天，兔子没来，他什么也没做成。",
+        "最后点出道理：好事不会自己撞上来，要自己动手去找。"
+      ],
+      "prior_knowledge": [
+        "知道兔子会跑、会撞到东西",
+        "理解“等”和“做”是两件不同的事"
+      ],
+      "story_scene": "一个孩子蹲在公园的大树桩旁边，双手托腮盯着草丛，旁边空空的篮子里什么也没有，远处一只兔子蹦蹦跳跳跑向别处。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "5-6",
+          "6-7",
+          "7-8"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "树桩和兔子是各年龄段孩子都熟悉的日常事物，不依赖特定兴趣，适合作为通用入门卡。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab4476f3a9",
+      "generated_at": "2026-12-16T09:52:53",
+      "linked_training_id": "TR021",
+      "linked_audience": {
+        "age_band": "6-7",
+        "age_years": 6.5,
+        "gender": "男",
+        "interest": "恐龙"
+      },
+      "linked_question": "用恐龙讲讲成语‘守株待兔’",
+      "linked_subject": "语文",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "守株待兔",
+      "word_zh": "守着树桩等兔子自己撞上来，比喻不主动努力，只想靠运气等好事发生",
+      "domain": "语文",
+      "hook_type": "故事悬念",
+      "anchor": "恐龙化石挖掘现场",
+      "anchor_reason": "6-7岁男孩对恐龙有强烈兴趣，熟悉“挖化石”的场景：要拿小刷子一点点刷、一点点找，而不是坐着等化石自己跳出来",
+      "hook_one_liner": "如果一个小小考古学家坐在土坑边不动，等着恐龙化石自己跳出来，他能挖到吗？——这就是守株待兔。",
+      "hook_explain": "用恐龙化石挖掘这个男孩着迷的场景做悬念，把“等”和“找”的对比放进他向往的角色里，成语道理自然落到“要自己动手挖”上。",
+      "sentence_pattern": "我不坐着等化石，我要拿刷子自己挖。",
+      "teaching_beats": [
+        "先设悬念：土坑里埋着恐龙化石，坐着等它自己出来行不行？",
+        "再讲成语画面：古时候有人坐在树桩旁等兔子撞上来，和坐着等化石一样。",
+        "最后点出道理：化石要自己刷出来，好事要自己动手做，不能守株待兔。"
+      ],
+      "prior_knowledge": [
+        "知道恐龙化石是埋在土里、需要挖出来的",
+        "理解“等”不会让东西自己出现"
+      ],
+      "story_scene": "一个男孩戴着护目镜蹲在土坑边，手里拿着小刷子认真刷土，旁边放着一块刚露出来的恐龙骨头化石，土坑另一角有个空凳子没人坐。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "6-7"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "恐龙"
+        ],
+        "reason": "锚点选用恐龙化石挖掘，贴合6-7岁男孩对恐龙的强烈兴趣，把成语道理放进他向往的考古角色中，代入感更强。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab245c4d93",
+      "generated_at": "2026-12-16T09:52:53",
+      "linked_training_id": "TR021",
+      "linked_audience": {
+        "age_band": "6-7",
+        "age_years": 6.5,
+        "gender": "男",
+        "interest": "恐龙"
+      },
+      "linked_question": "用恐龙讲讲成语‘守株待兔’",
+      "linked_subject": "语文",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "king",
+      "word_zh": "国王——一个国家里最大的头儿，戴着王冠，坐在王座上",
+      "domain": "英语",
+      "hook_type": "类比映射",
+      "anchor": "幼儿园里排队时站在最前面的小队长",
+      "anchor_reason": "5-6岁孩子每天在幼儿园排队、做游戏，都见过或当过小队长，知道“站在最前面、大家听他的”是什么感觉，这个角色他们非常熟悉。",
+      "hook_one_liner": "king 就是英语里那个“站在最前面、大家听他的”大人物——只不过他戴的是亮闪闪的王冠。",
+      "hook_explain": "用孩子每天排队时的小队长做锚点，把抽象的“国王”变成“最前面的那个人”，孩子立刻能懂“最大、最厉害的头儿”这层意思，而且小队长是通用经验，不分性别和兴趣。",
+      "sentence_pattern": "King, king, 戴王冠的国王。",
+      "teaching_beats": [
+        "先问：排队时谁站在最前面？大家听谁的？——引出“头儿”。",
+        "再指图：这个戴王冠、坐大椅子的人，英语叫他 king。",
+        "最后跟读三遍：king, king, king，边读边做戴王冠的动作。"
+      ],
+      "prior_knowledge": [
+        "知道“头儿/队长”是带大家的人",
+        "能听懂并模仿简单的英语单词发音"
+      ],
+      "story_scene": "一个戴金色王冠的小女孩站在队伍最前面，身后一排小朋友跟着她走，画面下方写着大大的单词 king。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "4-5",
+          "5-6",
+          "6-7"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "用小队长这个幼儿园通用经验做锚点，不分性别和兴趣，5-6岁孩子都能立刻理解“最前面的头儿”。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab4ac24fea",
+      "generated_at": "2026-12-16T09:53:02",
+      "linked_training_id": "TR022",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "女",
+        "interest": "公主"
+      },
+      "linked_question": "讲讲国王 king 是什么意思",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "king",
+      "word_zh": "国王——戴王冠、穿长袍、坐在王座上的大人物，英语叫 king",
+      "domain": "英语",
+      "hook_type": "生活场景",
+      "anchor": "公主头上的小皇冠和她的公主裙",
+      "anchor_reason": "5-6岁喜欢公主的女孩几乎都有或见过皇冠发饰、公主裙，对“戴皇冠的人”有强烈而具体的画面记忆，这是她最熟悉的视觉锚点。",
+      "hook_one_liner": "你戴小皇冠的时候像小公主，那戴最大那顶皇冠、坐在大椅子上的，就是 king——国王！",
+      "hook_explain": "从她熟悉的公主皇冠出发，用“小皇冠→大皇冠”的升级关系自然引出 king，既贴合公主兴趣，又让孩子通过自己戴过的发饰建立画面感，记忆更牢。",
+      "sentence_pattern": "小皇冠是公主，大皇冠是 king。",
+      "teaching_beats": [
+        "先看她熟悉的小皇冠：这是公主戴的。",
+        "再比一比：更大、更亮、坐在大椅子上的那顶，戴它的人叫 king。",
+        "一起做动作：双手举到头顶比出大皇冠，大声说 king！"
+      ],
+      "prior_knowledge": [
+        "认识皇冠、公主裙等公主相关物品",
+        "能区分“小”和“大”的对比"
+      ],
+      "story_scene": "一个小女孩戴着闪亮的小皇冠照镜子，镜子里映出一顶更大更亮的金色王冠，旁边写着单词 king。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "5-6"
+        ],
+        "genders": [
+          "女"
+        ],
+        "interests": [
+          "公主"
+        ],
+        "reason": "锚点取自公主皇冠与公主裙，正对5-6岁喜欢公主的女孩的日常装扮经验，画面感强、代入感高。"
+      },
+      "confidence": 0.88,
+      "card_id": "lab711b0ad5",
+      "generated_at": "2026-12-16T09:53:02",
+      "linked_training_id": "TR022",
+      "linked_audience": {
+        "age_band": "5-6",
+        "age_years": 5.5,
+        "gender": "女",
+        "interest": "公主"
+      },
+      "linked_question": "讲讲国王 king 是什么意思",
+      "linked_subject": "英语",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "杠杆",
+      "word_zh": "一根能绕着固定点转动的硬棒，用来省力或改变力的方向。",
+      "domain": "科学",
+      "hook_type": "生活场景",
+      "anchor": "跷跷板",
+      "anchor_reason": "跷跷板是公园里常见的游乐设施，9-10岁孩子几乎都玩过或见过，能直观感受支点和两端用力的关系。",
+      "hook_one_liner": "玩跷跷板时，你坐得离中间越远，就越容易把对面的人翘起来——撬石头用的杠杆也是这个道理。",
+      "hook_explain": "跷跷板是孩子熟悉的日常玩具，能直接对应杠杆的支点、用力点和阻力点，把抽象原理变成身体感受。",
+      "sentence_pattern": "离支点越远，用力越小。",
+      "teaching_beats": [
+        "先找支点：跷跷板中间不动的那个点，就是杠杆的支点。",
+        "再比距离：你坐得离支点越远，用的力就越小；撬石头时，手离石头越远越省力。",
+        "最后看效果：杠杆不会凭空变出能量，但能让你用小的力移动大的重物。"
+      ],
+      "prior_knowledge": [
+        "知道什么是“固定不动的点”",
+        "能比较距离的远近"
+      ],
+      "story_scene": "公园里，一个男孩坐在跷跷板一端，另一端放着一块大石头，他轻轻一压就把石头翘了起来。",
+      "audience_fit": {
+        "is_universal": true,
+        "age_bands": [
+          "7-8",
+          "9-10",
+          "11-12"
+        ],
+        "genders": [],
+        "interests": [],
+        "reason": "跷跷板是多数孩子都熟悉的游乐设施，不依赖特定性别或兴趣，适合作为杠杆的通用入门锚点。"
+      },
+      "confidence": 0.95,
+      "card_id": "labf2ee65cc",
+      "generated_at": "2026-12-16T09:53:06",
+      "linked_training_id": "TR023",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "男",
+        "interest": "机器人"
+      },
+      "linked_question": "用撬石头讲讲杠杆原理",
+      "linked_subject": "科学",
+      "status": "staged",
+      "ai_review": null
+    },
+    {
+      "word": "杠杆",
+      "word_zh": "一根能绕着固定点转动的硬棒，用来省力或改变力的方向。",
+      "domain": "科学",
+      "hook_type": "类比映射",
+      "anchor": "机器人的机械臂",
+      "anchor_reason": "9-10岁男孩对机器人感兴趣，机械臂是机器人最显眼的部件之一，孩子容易联想到关节转动和用力。",
+      "hook_one_liner": "机器人的机械臂能抬起很重的东西，靠的就是杠杆——关节是支点，手臂是硬棒，离关节越远越省力。",
+      "hook_explain": "用机器人机械臂做类比，把杠杆的支点、硬棒、用力点映射到孩子感兴趣的机械结构上，既贴合兴趣又便于理解。",
+      "sentence_pattern": "关节是支点，手臂是杠杆。",
+      "teaching_beats": [
+        "指着机械臂的关节：这个转动的点就是支点。",
+        "比较机械臂长短：手臂越长，末端抬东西越省力，就像撬石头时手离石头越远越省力。",
+        "动手试试：用一根长尺和一块橡皮模拟机械臂撬石头，感受距离和力的关系。"
+      ],
+      "prior_knowledge": [
+        "知道机器人有会转动的关节",
+        "能理解“省力”就是用的力气变小"
+      ],
+      "story_scene": "一个男孩在桌前组装机器人，机械臂的关节处画着红色圆圈，旁边放着一根长尺和一块小石头，演示杠杆撬动。",
+      "audience_fit": {
+        "is_universal": false,
+        "age_bands": [
+          "9-10"
+        ],
+        "genders": [
+          "男"
+        ],
+        "interests": [
+          "机器人"
+        ],
+        "reason": "机械臂是机器人兴趣男孩熟悉且好奇的部件，能直接映射杠杆的支点和力臂，适合9-10岁男孩的认知和兴趣。"
+      },
+      "confidence": 0.9,
+      "card_id": "lab47aa8458",
+      "generated_at": "2026-12-16T09:53:06",
+      "linked_training_id": "TR023",
+      "linked_audience": {
+        "age_band": "9-10",
+        "age_years": 9.5,
+        "gender": "男",
+        "interest": "机器人"
+      },
+      "linked_question": "用撬石头讲讲杠杆原理",
+      "linked_subject": "科学",
+      "status": "staged",
+      "ai_review": null
+    }
+  ]
+}

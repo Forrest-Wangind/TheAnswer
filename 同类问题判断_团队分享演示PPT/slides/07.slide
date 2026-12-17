@@ -1,0 +1,53 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>03</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>实验证据</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>整句相似度，几乎分不出同义与异义</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  {/* 主数字区 */}
+  <Box style={{ position: 'absolute', left: 60, top: 210, width: 700, flexDirection: 'column' }}>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 19, color: '#5A6B86' }}>同一模板、只换关键词：同义对与异义对的分数差</Text>
+    <Box style={{ marginTop: 6, height: 224 }}>
+      <Animation animType="zoom" duration={700} startType="click">
+        <Box>
+          <Animation animType="pulse" duration={900} startType="afterPrevious">
+            <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 168, fontWeight: 'bold', color: '#175EEC', lineHeight: 1.05 }}>0.06</Text>
+          </Animation>
+        </Box>
+      </Animation>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 20, fontWeight: 'bold', color: '#12377F' }}>整句区分度（同义 − 异义）</Text>
+  </Box>
+
+  {/* 右侧对照数据 */}
+  <Box style={{ position: 'absolute', left: 800, top: 214, width: 420, flexDirection: 'column', gap: 14 }}>
+    <Animation animType="fadeIn" duration={550} startType="afterPrevious">
+      <Box style={{ background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 10, padding: 18, flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 14, color: '#5A6B86' }}>异义词却拿到高分</Text>
+        <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 30, fontWeight: 'bold', color: '#C0392B' }}>prince / 国王 = 0.9986</Text>
+      </Box>
+    </Animation>
+    <Animation animType="fadeIn" duration={550} startType="afterPrevious">
+      <Box style={{ background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 10, padding: 18, flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 14, color: '#5A6B86' }}>只喂两个词（去掉模板）</Text>
+        <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 30, fontWeight: 'bold', color: '#1E8449' }}>区分度 0.62</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  {/* 洞察结论条 */}
+  <Box style={{ position: 'absolute', left: 60, top: 500, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ background: '#0A1B3D', borderRadius: 10, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, fontWeight: 'bold', color: '#8FBDF5' }}>洞察</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 20, color: '#FFFFFF' }}>模型在看模板，不在看词义——模板噪声是主因</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 07 · 数据来自本地实测</Text>
+</Slide>

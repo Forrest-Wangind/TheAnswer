@@ -1,0 +1,64 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>05 · 两条技术路线</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>在 RAG 里，两者是一套分工明确的组合拳</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column', gap: 16 }}>
+    {/* 离线准备 */}
+    <Box style={{ height: 92, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: '0 26px', flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+      <Box style={{ width: 56, height: 56, borderRadius: 8, background: '#5B6B8F', alignItems: 'center', justifyContent: 'center' }}>
+        <FAIcon name='database' style={{ fill: '#FFFFFF', width: 26, height: 26 }} />
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, fontWeight: 'bold', color: '#12377F' }}>离线准备 · 只做一次</Text>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F', marginTop: 6 }}>用 Bi-Encoder 把十万篇文档提前编码成向量，存进向量库</Text>
+      </Box>
+      <Box style={{ background: '#E4ECF7', borderRadius: 20, padding: '8px 16px' }}>
+        <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F' }}>Embedding</Text>
+      </Box>
+    </Box>
+
+    {/* 在线流程：召回→精排→生成 */}
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 12 }}>
+      {[
+        { step: '① 召回', t: 'Bi-Encoder', d: '把问题编码成向量，快速捞几十篇候选', tag: '要的是「快」', c: '#175EEC' },
+        { step: '② 精排', t: 'Cross-Encoder', d: '逐篇与问题配对打分，挑出最相关的几篇', tag: '要的是「准」', c: '#0036D8' },
+        { step: '③ 生成', t: '大模型', d: '带着精排文档生成有据可依的答案', tag: '有据可依', c: '#5B6B8F' },
+      ].map((s, idx) => (
+        <Box key={idx} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, border: '1px solid #C9DCF5', borderTop: `5px solid ${s.c}`, padding: 22, height: 200, flexDirection: 'column' }}>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, fontWeight: 'bold', color: s.c }}>{s.step}</Text>
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>{s.t}</Text>
+            <Box style={{ height: 12 }} />
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F', lineHeight: 1.6 }}>{s.d}</Text>
+            <Box style={{ flex: 1 }} />
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 16, fontWeight: 'bold', color: s.c }}>{s.tag}</Text>
+          </Box>
+          {idx < 2 ? <FAIcon name='arrow-right' style={{ fill: '#8FBDF5', width: 20, height: 20 }} /> : null}
+        </Box>
+      ))}
+    </Box>
+
+    {/* 结论条 */}
+    <Box style={{ height: 60, background: '#175EEC', borderRadius: 8, padding: '0 26px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 22, height: 22 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>
+        Bi-Encoder 从海量里"捞候选"，Cross-Encoder 从候选里"挑最好的"——速度与精度分给两个阶段。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>13</Text>
+  </Box>
+</Slide>

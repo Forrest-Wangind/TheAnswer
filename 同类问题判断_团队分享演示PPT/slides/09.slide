@@ -1,0 +1,47 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>04</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>方案</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>五层漏斗：越靠前越便宜、越确定</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  <Box style={{ position: 'absolute', left: 60, top: 206, width: 1160, flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
+    {[
+      { n: '①', t: '字面归一', d: '去标点·全半角\n同义簇键', c: '#175EEC' },
+      { n: '②', t: '混合召回', d: 'BM25 + 向量\ntop-k 候选', c: '#175EEC' },
+      { n: '③', t: '精排打分', d: 'cross-encoder\n→ 校准概率', c: '#175EEC' },
+      { n: '④', t: '槽位校验', d: '模态/意图硬否决\n实体按意图分级', c: '#0036D8' },
+      { n: '⑤', t: '阈值 + 人工', d: '≥0.75 同类\n≤0.35 不同类', c: '#175EEC' },
+    ].map((s, i) => (
+      <Animation animType="fadeIn" duration={520} startType={i === 0 ? 'click' : 'afterPrevious'}>
+        <Box style={{ width: 216, flexDirection: 'column', alignItems: 'center' }}>
+          <Box style={{ width: 216, height: 250, background: i === 3 ? '#E0ECFA' : '#F5F8FE', border: i === 3 ? '2px solid #0036D8' : '1px solid #C9DCF5', borderRadius: 12, padding: 18, flexDirection: 'column' }}>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 30, fontWeight: 'bold', color: s.c }}>{s.n}</Text>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 20, fontWeight: 'bold', color: '#12377F', marginTop: 12 }}>{s.t}</Text>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86', marginTop: 14, lineHeight: 1.5 }}>{s.d}</Text>
+            {i === 3 && <Text style={{ fontFamily: '思源黑体', fontSize: 13, fontWeight: 'bold', color: '#0036D8', marginTop: 'auto' }}>分水岭</Text>}
+          </Box>
+        </Box>
+      </Animation>
+    ))}
+  </Box>
+
+  {/* 箭头连接提示 */}
+  <Box style={{ position: 'absolute', left: 60, top: 470, width: 1160, flexDirection: 'row', justifyContent: 'space-around' }}>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#8FA0BC' }}>① 便宜确定 → ② 高召回 → ③ 打分 → ④ 可解释否决 → ⑤ 灰区兜底</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, top: 520, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ background: '#175EEC', borderRadius: 10, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>关键</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 20, color: '#FFFFFF' }}>槽位冲突能否决模型高分——句子像，不等于答案能共用</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 09</Text>
+</Slide>

@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>04 · 原理：LLM 如何读懂文本</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>一句话进模型，经历了什么</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 正文 */}
+  <Box style={{ position: 'absolute', top: 180, left: 60, right: 60, bottom: 76, flexDirection: 'column' }}>
+    {/* 五步流程 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 6 }}>
+      {[
+        { n: '1', t: '分词', d: '切成 token', i: 'cut' },
+        { n: '2', i: 'hashtag', t: '查表', d: 'token → ID' },
+        { t: '查向量', d: 'ID → embedding', i: 'th-large' },
+        { t: '上下文编码', d: 'Transformer 自注意力', i: 'layer-group' },
+        { t: '输出', d: '预测 / 判断', i: 'magic' },
+      ].map((s, idx) => (
+        <Box key={idx} style={{ flexDirection: 'row', alignItems: 'center', flex: 1, gap: 6 }}>
+          <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 8, padding: '20px 8px', alignItems: 'center', borderTop: '4px solid #175EEC', minHeight: 150 }}>
+            <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 26, fontWeight: 'bold', color: '#175EEC' }}>{idx + 1}</Text>
+            <Box style={{ height: 8 }} />
+            <FAIcon name={s.i} style={{ fill: '#175EEC', width: 26, height: 26 }} />
+            <Box style={{ height: 8 }} />
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, fontWeight: 'bold', color: '#12377F', textAlign: 'center' }}>{s.t}</Text>
+            <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F', textAlign: 'center', marginTop: 4 }}>{s.d}</Text>
+          </Box>
+          {idx < 4 ? <FAIcon name='arrow-right' style={{ fill: '#8FBDF5', width: 16, height: 16 }} /> : null}
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ height: 30 }} />
+    <Box style={{ background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: '24px 30px', flexDirection: 'column', gap: 12 }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, fontWeight: 'bold', color: '#12377F' }}>"模型理解了意图"，落到工程上是什么？</Text>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#5B6B8F', lineHeight: 1.65 }}>
+        静态的文字，经过这一步步变换，在向量空间里形成一个能反映语义的表示。所谓"理解"，不是神秘的开关，而是海量文本的统计规律 + 上下文计算共同作用的结果。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>09</Text>
+  </Box>
+</Slide>

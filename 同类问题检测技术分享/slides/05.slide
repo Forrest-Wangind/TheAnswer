@@ -1,0 +1,73 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0, position: 'relative' }}>
+  {/* 页眉 */}
+  <Box style={{ position: 'absolute', top: 62, left: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 15, color: '#5B6B8F', letterSpacing: 1 }}>02 · 实验与洞察</Text>
+  </Box>
+  {/* 标题 + 细线 */}
+  <Box style={{ position: 'absolute', top: 96, left: 60, right: 60 }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 34, fontWeight: 'bold', color: '#12377F' }}>归类不准，典型是这两类错误</Text>
+    <Box style={{ height: 1, width: '100%', background: '#C9DCF5', marginTop: 16 }} />
+  </Box>
+
+  {/* 左卡：字像，答案不同 */}
+  <Box style={{ position: 'absolute', top: 178, left: 60, width: 560, height: 352, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 28, flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 17, background: '#C0392B', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>1</Text>
+      </Box>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>看着像，其实不是一回事</Text>
+    </Box>
+    <Box style={{ height: 18 }} />
+    <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '12px 18px', borderLeft: '4px solid #3B78EE' }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#12377F' }}>苹果手机怎么截图？</Text>
+    </Box>
+    <Box style={{ height: 10 }} />
+    <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '12px 18px', borderLeft: '4px solid #3B78EE' }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#12377F' }}>苹果电脑怎么截图？</Text>
+    </Box>
+    <Box style={{ flex: 1 }} />
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <FAIcon name='times-circle' style={{ fill: '#C0392B', width: 22, height: 22 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#C0392B', fontWeight: 'bold' }}>判为同类 ✕</Text>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F' }}>一个组合键、一个快捷键，答案无法互换</Text>
+    </Box>
+  </Box>
+
+  {/* 右卡：字不像，答案相同 */}
+  <Box style={{ position: 'absolute', top: 178, right: 60, width: 560, height: 352, background: '#F5F8FD', borderRadius: 8, border: '1px solid #C9DCF5', padding: 28, flexDirection: 'column' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 34, height: 34, borderRadius: 17, background: '#C0392B', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>2</Text>
+      </Box>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>看着不像，其实是同一个问题</Text>
+    </Box>
+    <Box style={{ height: 18 }} />
+    <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '12px 18px', borderLeft: '4px solid #3B78EE' }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#12377F' }}>退款多久到账？</Text>
+    </Box>
+    <Box style={{ height: 10 }} />
+    <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '12px 18px', borderLeft: '4px solid #3B78EE' }}>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 20, color: '#12377F' }}>钱什么时候退回来？</Text>
+    </Box>
+    <Box style={{ flex: 1 }} />
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <FAIcon name='times-circle' style={{ fill: '#C0392B', width: 22, height: 22 }} />
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 18, color: '#C0392B', fontWeight: 'bold' }}>判为不同类 ✕</Text>
+      <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 17, color: '#5B6B8F' }}>问的是同一件事，答案完全可以互换</Text>
+    </Box>
+  </Box>
+
+  {/* 结论条 */}
+  <Box style={{ position: 'absolute', top: 552, left: 60, right: 60, height: 84, background: '#175EEC', borderRadius: 8, padding: '0 28px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+    <FAIcon name='exclamation-circle' style={{ fill: '#FFFFFF', width: 26, height: 26 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 23, color: '#FFFFFF', fontWeight: 'bold' }}>
+      字面相似度既会高估、也会低估——它和"答案能否互换"不是一回事。
+    </Text>
+  </Box>
+
+  {/* 页脚 */}
+  <Box style={{ position: 'absolute', top: 672, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 14, color: '#5B6B8F' }}>同类问题检测 · 技术分享</Text>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 14, color: '#5B6B8F' }}>05</Text>
+  </Box>
+</Slide>

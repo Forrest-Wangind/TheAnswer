@@ -1,0 +1,98 @@
+[
+ {
+  "case": "weird vs 诡异",
+  "want": true,
+  "got": false,
+  "ok": false,
+  "sec": 21.7,
+  "raw": "{\"same_cluster\": false, \"reason\": \"相近但不等价的不同词，视频目的不同\"}"
+ },
+ {
+  "case": "happy vs 开心",
+  "want": true,
+  "got": false,
+  "ok": false,
+  "sec": 6.3,
+  "raw": "{\"same_cluster\": false, \"reason\": \"相近但不等价的不同词\"}"
+ },
+ {
+  "case": "prince vs 王子",
+  "want": true,
+  "got": true,
+  "ok": true,
+  "sec": 6.1,
+  "raw": "{\"same_cluster\": true, \"reason\": \"同义改写，答案可共用\"}"
+ },
+ {
+  "case": "prince vs king/queen",
+  "want": false,
+  "got": true,
+  "ok": false,
+  "sec": 6.0,
+  "raw": "{\"same_cluster\": true, \"reason\": \"同义改写，答案可共用\"}"
+ },
+ {
+  "case": "princess vs 王子",
+  "want": false,
+  "got": false,
+  "ok": true,
+  "sec": 5.8,
+  "raw": "{\"same_cluster\": false, \"reason\": \"并列的不同词，视频内容不同\"}"
+ },
+ {
+  "case": "prince vs 国王",
+  "want": false,
+  "got": false,
+  "ok": true,
+  "sec": 4.8,
+  "raw": "{\"same_cluster\": false, \"reason\": \"并列的不同词，视频内容不同\"}"
+ },
+ {
+  "case": "he/she vs 第三人称代词",
+  "want": true,
+  "got": true,
+  "ok": true,
+  "sec": 6.2,
+  "raw": "{\"same_cluster\": true, \"reason\": \"同义改写，答案可共用\"}"
+ },
+ {
+  "case": "考试怕 vs 考试焦虑",
+  "want": true,
+  "got": true,
+  "ok": true,
+  "sec": 5.2,
+  "raw": "{\"same_cluster\": true, \"reason\": \"同义改写，问题核心一致\"}"
+ },
+ {
+  "case": "虚拟语气 讲 vs 练习",
+  "want": false,
+  "got": false,
+  "ok": true,
+  "sec": 4.9,
+  "raw": "{\"same_cluster\": false, \"reason\": \"相近但不等价，内容不同\"}"
+ },
+ {
+  "case": "模态替换 视频 vs 文本",
+  "want": false,
+  "got": false,
+  "ok": true,
+  "sec": 4.9,
+  "raw": "{\"same_cluster\": false, \"reason\": \"相近但不等价，内容不同\"}"
+ },
+ {
+  "case": "番茄 vs 西红柿",
+  "want": true,
+  "got": true,
+  "ok": true,
+  "sec": 5.1,
+  "raw": "{\"same_cluster\": true, \"reason\": \"同义改写，答案可共用\"}"
+ },
+ {
+  "case": "同词不同义 bank",
+  "want": false,
+  "got": false,
+  "ok": true,
+  "sec": 4.7,
+  "raw": "{\"same_cluster\": false, \"reason\": \"相近但不等价的不同概念\"}"
+ }
+]

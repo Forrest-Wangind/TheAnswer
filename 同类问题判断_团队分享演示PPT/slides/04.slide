@@ -1,0 +1,42 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>02</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>判据</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>判据，其实只有一句话</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  {/* 先现：被否定的旧判据 */}
+  <Animation animType="fadeIn" duration={550} startType="click">
+    <Box style={{ position: 'absolute', left: 60, top: 214, width: 1160 }}>
+      <Text style={{ fontFamily: '思源黑体', fontSize: 28, color: '#8FA0BC' }}>不要问："这两句话像不像？"</Text>
+    </Box>
+  </Animation>
+
+  {/* 后揭示：新判据 */}
+  <Box style={{ position: 'absolute', left: 60, top: 300, width: 1160 }}>
+    <Animation animType="fadeIn" duration={650} startType="afterPrevious">
+      <Box style={{ flexDirection: 'column', gap: 8 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 18, color: '#5A6B86' }}>要问的是：</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 44, fontWeight: 'bold', color: '#12377F', lineHeight: 1.4 }}>
+          "回答 A 的答案，<br />能不能直接给 B 用？"
+        </Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  {/* 关键词脉冲强调 */}
+  <Box style={{ position: 'absolute', left: 60, top: 500, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box>
+        <Animation animType="pulse" duration={900} startType="afterPrevious">
+          <Text style={{ fontFamily: '思源黑体', fontSize: 22, fontWeight: 'bold', color: '#175EEC' }}>这一句判据，决定了后面所有设计。</Text>
+        </Animation>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 04</Text>
+</Slide>

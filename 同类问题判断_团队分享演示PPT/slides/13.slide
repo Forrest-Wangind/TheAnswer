@@ -1,0 +1,59 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>06</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>落地 · 三种范式分工</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>三种范式，各管一段</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  <Box style={{ position: 'absolute', left: 60, top: 202, width: 1160, flexDirection: 'row', gap: 20 }}>
+    <Animation animType="fadeIn" duration={550} startType="click">
+      <Box style={{ width: 372, height: 340, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 24, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>确定性规则</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 14, color: '#5A6B86', marginTop: 4 }}>词典 / 词林 / 槽位</Text>
+        <Box style={{ marginTop: 20, flexDirection: 'column', gap: 12 }}>
+          {['跨语言：需显式词典', '概念层级：人工维护', '可解释：完全确定', '成本：微秒级'].map((x) => (
+            <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#4B5566' }}>{x}</Text>
+          ))}
+        </Box>
+        <Box style={{ marginTop: 'auto', background: '#E0ECFA', borderRadius: 6, padding: 8, flexDirection: 'row', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>处理约九成流量</Text>
+        </Box>
+      </Box>
+    </Animation>
+
+    <Animation animType="fadeIn" duration={550} startType="click">
+      <Box style={{ width: 372, height: 340, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 24, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 22, fontWeight: 'bold', color: '#12377F' }}>向量与精排</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 14, color: '#5A6B86', marginTop: 4 }}>embedding / cross-encoder</Text>
+        <Box style={{ marginTop: 20, flexDirection: 'column', gap: 12 }}>
+          {['跨语言：需对齐距离', '概念层级：弱', '可解释：低', '成本：毫秒级'].map((x) => (
+            <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#4B5566' }}>{x}</Text>
+          ))}
+        </Box>
+        <Box style={{ marginTop: 'auto', background: '#E0ECFA', borderRadius: 6, padding: 8, flexDirection: 'row', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>负责召回与打分</Text>
+        </Box>
+      </Box>
+    </Animation>
+
+    <Animation animType="fadeIn" duration={550} startType="click">
+      <Box style={{ width: 372, height: 340, background: '#0A1B3D', borderRadius: 12, padding: 24, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>LLM</Text>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 14, color: '#8FBDF5', marginTop: 4 }}>本地小模型 / 大模型</Text>
+        <Box style={{ marginTop: 20, flexDirection: 'column', gap: 12 }}>
+          {['跨语言：天然支持', '概念层级：是强项', '可解释：理由不可信', '成本：秒级'].map((x) => (
+            <Text style={{ fontFamily: '思源黑体', fontSize: 16, color: '#B9C9E4' }}>{x}</Text>
+          ))}
+        </Box>
+        <Box style={{ marginTop: 'auto', background: '#175EEC', borderRadius: 6, padding: 8, flexDirection: 'row', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>只补灰区，出参考意见</Text>
+        </Box>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 13</Text>
+</Slide>

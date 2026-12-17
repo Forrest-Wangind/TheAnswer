@@ -1,0 +1,26 @@
+<Slide style={{ width: 1280, height: 720, background: '#0B2359', padding: 0, position: 'relative', overflow: 'hidden' }}>
+  {/* 渐变光晕 */}
+  <Box style={{ position: 'absolute', top: -220, right: -140, width: 780, height: 780, borderRadius: 390, background: 'radial-gradient(circle, #175EEC 0%, rgba(23,94,236,0) 70%)', opacity: 0.5 }} />
+  <Box style={{ position: 'absolute', bottom: -280, left: -180, width: 720, height: 720, borderRadius: 360, background: 'radial-gradient(circle, #0036D8 0%, rgba(0,54,216,0) 70%)', opacity: 0.4 }} />
+
+  {/* 顶部收束金句 */}
+  <Box style={{ position: 'absolute', top: 120, left: 80, right: 80, flexDirection: 'column', alignItems: 'center' }}>
+    <Box style={{ width: 48, height: 4, background: '#5B9BFF', marginBottom: 30 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 40, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center', lineHeight: 1.5 }}>
+      从实践出发，追到原理，再回到实践。
+    </Text>
+    <Box style={{ height: 18 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, color: '#8FBDF5', textAlign: 'center', lineHeight: 1.6 }}>
+      判断同类的标准、模型的理解方式、向量与重排的分工——最终都服务于一个目标：
+      <br />
+      帮用户更快、更准地找到满意的答案。
+    </Text>
+  </Box>
+
+  {/* Q&A 主体 */}
+  <Box style={{ position: 'absolute', top: 430, left: 0, right: 0, alignItems: 'center' }}>
+    <Text style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 96, fontWeight: 'bold', color: '#FFFFFF', letterSpacing: 4 }}>Q & A</Text>
+    <Box style={{ height: 20 }} />
+    <Text style={{ fontFamily: "'Source Han Sans SC', sans-serif", fontSize: 22, color: '#7FB0FF', letterSpacing: 2 }}>欢迎交流 · 谢谢</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问题同类判定 · Reranker 实验台</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#191c22; --card2:#21252d; --line:#2e333d;
+    --fg:#e8eaed; --muted:#9aa0aa; --accent:#5b9cf6;
+    --pos:#e05252; --pos-bg:#3a1d1d; --neg:#3fa66b; --neg-bg:#16332a;
+    --warn:#d9a441; --warn-bg:#3a2f18;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;padding:32px 20px 60px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px;margin-bottom:18px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+  textarea{width:100%;background:var(--card2);border:1px solid var(--line);
+    border-radius:8px;color:var(--fg);padding:12px 14px;font-size:15px;
+    resize:vertical;min-height:64px;font-family:inherit}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  button{background:var(--accent);color:#fff;border:none;border-radius:8px;
+    padding:11px 26px;font-size:15px;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.5;cursor:wait}
+  select{background:var(--card2);border:1px solid var(--line);border-radius:8px;
+    color:var(--fg);padding:9px 12px;font-size:14px;font-family:inherit}
+  .hint{color:var(--muted);font-size:12px}
+  .result{display:none}
+  .verdict{font-size:20px;font-weight:700;padding:14px 18px;border-radius:10px;margin-bottom:18px;text-align:center}
+  .v-pos{background:var(--pos-bg);color:#ff8b8b;border:1px solid #6b2f2f}
+  .v-neg{background:var(--neg-bg);color:#7fd7a6;border:1px solid #2c6b48}
+  .v-warn{background:var(--warn-bg);color:#f0c46a;border:1px solid #6b5827}
+  .model{background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:16px;margin-bottom:12px}
+  .model-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .model-name{font-weight:600;font-size:15px}
+  .model-tag{font-size:11px;color:var(--muted);background:var(--card);
+    padding:2px 8px;border-radius:10px;border:1px solid var(--line)}
+  .score{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .score b{color:var(--fg);font-size:17px;font-variant-numeric:tabular-nums}
+  .bar-wrap{position:relative;height:26px;border-radius:6px;overflow:hidden;
+    background:linear-gradient(90deg,var(--neg-bg),var(--warn-bg),var(--pos-bg));
+    border:1px solid var(--line)}
+  .bar-ticks{position:absolute;inset:0;display:flex;justify-content:space-between;
+    align-items:center;padding:0 8px;font-size:10px;color:var(--muted)}
+  .marker{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;
+    box-shadow:0 0 6px rgba(255,255,255,.8);transform:translateX(-1px)}
+  .legend{display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+  .pct{display:flex;gap:20px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+  .pct b{color:var(--fg)}
+  .prob{font-size:13px;margin:10px 0 4px}
+  .prob .num{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:6px}
+  .slots{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:18px}
+  .slot-row{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:start;
+    padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .slot-row:last-child{border-bottom:none}
+  .slot-key{color:var(--muted);font-size:12px;padding-top:2px}
+  .slot-val{color:var(--fg);font-variant-numeric:tabular-nums}
+  .slot-val.conflict{color:#ff8b8b}
+  .slot-head{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;font-size:12px;
+    color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .override{background:var(--pos-bg);color:#ff8b8b;border:1px solid #6b2f2f;
+    padding:8px 12px;border-radius:6px;font-size:12px;margin-top:10px;display:none}
+  .softwarn{background:var(--warn-bg);color:#f0c46a;border:1px solid #6b5827;
+    padding:8px 12px;border-radius:6px;font-size:12px;margin-top:10px;display:none}
+  .note{font-size:12px;color:var(--muted);background:var(--card2);
+    border-left:3px solid var(--warn);padding:10px 14px;border-radius:4px;margin-top:16px}
+  .fail{background:var(--pos-bg);color:#ff8b8b;padding:12px 16px;border-radius:8px;display:none}
+  .examples{margin-top:10px;font-size:12px}
+  .examples button{background:transparent;color:var(--accent);border:1px solid var(--line);
+    padding:5px 10px;font-size:12px;font-weight:400;margin-right:6px;margin-bottom:6px}
+  .examples button:hover{border-color:var(--accent)}
+  .chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--fg);
+    font-weight:400;margin:0;cursor:pointer;user-select:none}
+  .chk input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+  .sect{font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:600}
+  .trace{background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:16px;margin-bottom:18px}
+  .trace-head,.trace-row{display:grid;grid-template-columns:30px minmax(0,1fr) 66px minmax(0,1.4fr);
+    gap:10px;align-items:start}
+  .trace-head{font-size:12px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .trace-row{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .trace-row:last-child{border-bottom:none}
+  .side{color:var(--muted);font-size:12px}
+  .via{font-size:11px;padding:1px 6px;border-radius:8px;border:1px solid var(--line);
+    text-align:center;color:var(--muted);white-space:nowrap}
+  .via-cedict{color:#7fd7a6;border-color:#2c6b48}
+  .via-mt{color:#f0c46a;border-color:#6b5827}
+  .via-none{color:#ff8b8b;border-color:#6b2f2f}
+  .cluster{color:var(--muted);font-size:11px;display:block;margin-top:2px}
+  .llmcard{background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:16px;margin-bottom:18px}
+  .llm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    flex-wrap:wrap;margin-bottom:10px}
+  .llm-verdict{font-size:16px;font-weight:600}
+  .llm-reason{font-size:13px;color:var(--fg);margin:6px 0}
+  .llm-raw{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;
+    background:var(--card);border-radius:6px;padding:8px 10px;margin-top:8px;
+    word-break:break-all}
+  .llm-flag{font-size:12px;padding:6px 10px;border-radius:6px;margin-top:10px}
+  .flag-warn{background:var(--warn-bg);color:#f0c46a;border:1px solid #6b5827}
+  .flag-ok{background:var(--neg-bg);color:#7fd7a6;border:1px solid #2c6b48}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>问题同类判定实验台</h1>
+  <div class="sub">用两个 reranker 判断两个问题是否为同一意图 · 分数基于评测集经验分布，非校准概率</div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>问题 A</label>
+        <textarea id="q1" placeholder="例：孩子 he/she 总搞混怎么教"></textarea>
+      </div>
+      <div>
+        <label>问题 B</label>
+        <textarea id="q2" placeholder="例：娃老把 his 说成 her 怎么办"></textarea>
+      </div>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="controls" style="margin-top:14px">
+      <button id="run">判定</button>
+      <select id="domain">
+        <option value="education">参考分布：教育场景（60 对）</option>
+        <option value="lcqmc">参考分布：LCQMC 同分布（300 对）</option>
+        <option value="all">参考分布：全部（360 对）</option>
+      </select>
+      <span class="hint">分位基准不同，结论可能变化——这正是跨域问题的体现</span>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <label class="chk">
+        <input type="checkbox" id="useLlm">
+        同时显示 3B 模型参考意见（慢，约 7–20 秒／次）
+      </label>
+    </div>
+  </div>
+
+  <div class="fail" id="fail"></div>
+
+  <div class="result card" id="result">
+    <div class="verdict" id="verdict"></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px" id="meta"></div>
+    <div class="slots" id="slots"></div>
+    <div id="trace"></div>
+    <div id="llm"></div>
+    <div id="models"></div>
+    <div class="note">
+      <b>怎么读：</b><b>校准概率</b>是把原始分数经 isotonic 映射后的"同类概率"，是主要判据（≥0.75 同类，≤0.35 不同类，中间灰区）。
+      白线＝原始分数位置；<b>正/负例分位</b>＝该分数超过多少同类/异类样本，辅助判断。
+      结论以 <b>bge</b> 为主（实测跨域 AUC 更高），WangA 作交叉验证；两者不一致会标注"⚠ 分歧"。
+      <b>重要局限：</b>校准是在仅 60 对（教育域）样本上拟合的，概率只是粗估，切勿当作产品级判定。
+    </div>
+  </div>
+
+  <div class="card" style="font-size:12px;color:var(--muted)">
+    <b>说明</b>：eval_pairs.jsonl 是评测集（考卷），不是训练集。网页加载的参考分布来自 360 对已标注样本上的历史打分，
+    用于把新问题的分数放进同一把尺子里比较。这是实验性工具，结论仅供探索，不可作为产品判定依据。
+  </div>
+</div>
+
+<script>
+const EXAMPLES = [
+  {label:"同义改写（应判同类）", q1:"孩子 he/she 总搞混怎么教", q2:"娃老把 his 说成 her 怎么办"},
+  {label:"跨语言同义（应判同类）", q1:"使用weird生成一段英文视频便于孩子学习这个单词", q2:"使用诡异生成一段通俗易懂的英文视频便于孩子理解这个单词的含义"},
+  {label:"中英对照（应判同类）", q1:"使用prince生成一段英文视频便于孩子学习这个单词", q2:"使用王子生成一段通俗易懂的英文视频便于孩子理解这个单词的含义"},
+  {label:"并列具体词（应判不同）", q1:"使用prince生成一段视频便于孩子理解这个单词的意思", q2:"使用king, queen生成一段通俗易懂的影像便于孩子理解这些单词的含义"},
+  {label:"文本像但意图不同", q1:"虚拟语气怎么讲", q2:"虚拟语气练习题"},
+  {label:"明显无关", q1:"米汤怎么煮", q2:"怎么教孩子数数"},
+];
+const exBox = document.getElementById('examples');
+EXAMPLES.forEach((e,i)=>{
+  const b=document.createElement('button');
+  b.textContent=e.label;
+  b.onclick=()=>{document.getElementById('q1').value=e.q1;document.getElementById('q2').value=e.q2;};
+  exBox.appendChild(b);
+});
+
+const $ = id => document.getElementById(id);
+$('run').onclick = async () => {
+  const btn=$('run'); const withLlm=$('useLlm').checked;
+  btn.disabled=true;
+  btn.textContent = withLlm ? '判定中…（含 3B 模型，较慢）' : '判定中…';
+  $('fail').style.display='none'; $('result').style.display='none';
+  try{
+    const r = await fetch('/api/judge',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({q1:$('q1').value, q2:$('q2').value,
+                           domain:$('domain').value, use_llm:withLlm})
+    }).then(x=>x.json());
+    if(r.error){ $('fail').textContent=r.error; $('fail').style.display='block'; return; }
+    render(r);
+  }catch(e){ $('fail').textContent='请求失败：'+e; $('fail').style.display='block'; }
+  finally{ btn.disabled=false; btn.textContent='判定'; }
+};
+
+const VIA_LABEL = {self:'原样', alias:'别名', cedict:'词典', mt:'机器翻译', none:'翻译失败'};
+
+function renderTrace(r){
+  const box=$('trace'); box.innerHTML='';
+  const t=r.entity_trace;
+  if(!t || (!t.q1.length && !t.q2.length)){
+    box.innerHTML = '<div class="trace"><div class="sect">实体对齐明细</div>'
+      + '<div style="font-size:13px;color:var(--muted)">两边都没抽到核心实体，无对齐过程可看。</div></div>';
+    return;
+  }
+  const wrap=document.createElement('div'); wrap.className='trace';
+  wrap.innerHTML='<div class="sect">实体对齐明细（翻译 / 同义归一的中间结果，供人工审核）</div>';
+  const head=document.createElement('div'); head.className='trace-head';
+  head.innerHTML='<span>侧</span><span>原始实体</span><span>途径</span><span>归一结果</span>';
+  wrap.appendChild(head);
+  for(const side of ['q1','q2']){
+    for(const row of t[side]){
+      const el=document.createElement('div'); el.className='trace-row';
+      const s=document.createElement('span'); s.className='side'; s.textContent=side==='q1'?'A':'B';
+      const src=document.createElement('span'); src.textContent=row.src;
+      const via=document.createElement('span');
+      via.className='via via-'+row.via;
+      via.textContent=VIA_LABEL[row.via]||row.via;
+      const norm=document.createElement('span');
+      norm.textContent=row.norm.length?row.norm.join('、'):'—';
+      if(row.clusters.length){
+        const c=document.createElement('span'); c.className='cluster';
+        c.textContent='词林簇 '+row.clusters.slice(0,3).join(' ');
+        norm.appendChild(c);
+      }
+      el.append(s,src,via,norm); wrap.appendChild(el);
+    }
+  }
+  box.appendChild(wrap);
+}
+
+function renderLlm(r){
+  const box=$('llm'); box.innerHTML='';
+  const d=r.llm;
+  if(!d) return;
+  const card=document.createElement('div'); card.className='llmcard';
+  if(d.error){
+    card.innerHTML='<div class="sect">3B 模型参考意见</div>'
+      + '<div class="llm-flag flag-warn">调用失败：'+d.error+'</div>';
+    box.appendChild(card); return;
+  }
+  const ok = d.agrees_with_pipeline;
+  const vtext = d.same_cluster===null ? '未能解析结论'
+              : d.same_cluster ? '该模型认为：同类' : '该模型认为：不同类';
+  const vcolor = d.same_cluster===null ? 'var(--warn)'
+              : d.same_cluster ? 'var(--pos)' : 'var(--neg)';
+  const flag = ok===null ? ''
+    : ok ? '<div class="llm-flag flag-ok">与上方裁决一致</div>'
+         : '<div class="llm-flag flag-warn">与上方裁决不一致——请人工复核，这正是该模型最容易出错的边界</div>';
+  card.innerHTML =
+    '<div class="sect">3B 模型参考意见（不参与裁决）</div>'
+    + '<div class="llm-top"><span class="llm-verdict" style="color:'+vcolor+'">'+vtext+'</span>'
+    + '<span class="model-tag">'+d.model+' · 耗时 '+d.sec+'s</span></div>'
+    + (d.reason ? '<div class="llm-reason">理由：'+d.reason+'</div>' : '')
+    + flag
+    + '<div class="llm-raw">原始输出：'+d.raw+'</div>'
+    + '<div style="font-size:12px;color:var(--muted);margin-top:8px">'+d.caveat+'</div>';
+  box.appendChild(card);
+}
+
+function renderSlots(slots, overridden){
+  const box=$('slots'); box.innerHTML='';
+  if(!slots){ return; }
+  const head=document.createElement('div');
+  head.className='slot-head';
+  head.innerHTML='<span>槽位</span><span>问题 A</span><span>问题 B</span>';
+  box.appendChild(head);
+  const conflictSlots=new Set((slots.compare.conflicts||[]).map(c=>c.slot));
+  const rows=[
+    ['输出模态','modality'],
+    ['意图动作','intent'],
+    ['核心实体','entities'],
+  ];
+  for(const [label,key] of rows){
+    const a=slots.q1[key]||[], b=slots.q2[key]||[];
+    const row=document.createElement('div');
+    row.className='slot-row';
+    const k=document.createElement('span'); k.className='slot-key'; k.textContent=label;
+    const va=document.createElement('span'); va.className='slot-val'+(conflictSlots.has(key)?' conflict':'');
+    const vb=document.createElement('span'); vb.className='slot-val'+(conflictSlots.has(key)?' conflict':'');
+    va.textContent=a.length?a.join('、'):'—';
+    vb.textContent=b.length?b.join('、'):'—';
+    row.append(k,va,vb); box.appendChild(row);
+  }
+  if(overridden){
+    const ov=document.createElement('div');
+    ov.className='override';
+    ov.textContent='关键槽位冲突，已否决模型的高分判定';
+    ov.style.display='block'; box.appendChild(ov);
+  } else if((slots.compare.conflicts||[]).some(c=>c.severity==='soft')){
+    const sw=document.createElement('div');
+    sw.className='softwarn';
+    sw.textContent='核心实体不一致（软信号）——不足以判不同类，但请人工确认答案能否共用';
+    sw.style.display='block'; box.appendChild(sw);
+  }
+}
+
+function render(r){
+  const v=$('verdict');
+  v.textContent = r.verdict + (r.models_agree ? '' : '  ⚠ 两模型分歧');
+  const vc = r.verdict==='倾向同类' ? 'v-pos'
+           : r.verdict==='倾向不同类'||r.verdict.startsWith('不同类') ? 'v-neg'
+           : 'v-warn';
+  v.className = 'verdict ' + vc;
+  $('meta').textContent = `字面 Jaccard=${r.jaccard} ｜ 两模型校准概率均值=${r.avg_prob} ｜ 参考域=${r.domain}`;
+  renderSlots(r.slots, r.overridden_by_slots);
+  renderTrace(r);
+  renderLlm(r);
+  const box=$('models'); box.innerHTML='';
+  let first=true;
+  for(const [name,m] of Object.entries(r.models)){
+    const pctPos=Math.round(m.pct_pos*100), pctNeg=Math.round(m.pct_neg*100);
+    const probPct=Math.round(m.prob*100);
+    const probColor = m.prob>=0.75 ? 'var(--pos)' : m.prob<=0.35 ? 'var(--neg)' : 'var(--warn)';
+    const el=document.createElement('div');
+    el.className='model';
+    el.innerHTML=`
+      <div class="model-head">
+        <span class="model-name">${name} ${first?'<span class="model-tag">主判据</span>':''}</span>
+        <span class="model-tag">${m.logit_type}</span>
+      </div>
+      <div class="prob">校准概率 <span class="num" style="color:${probColor}">${probPct}%</span></div>
+      <div class="score">原始分数 <b>${m.score.toFixed(4)}</b> <span style="margin-left:10px">（仅供记录，勿卡阈值）</span></div>
+      <div class="bar-wrap">
+        <div class="marker" style="left:${Math.max(0,Math.min(100,m.score*100))}%"></div>
+        <div class="bar-ticks"><span>异类</span><span>灰区</span><span>同类</span></div>
+      </div>
+      <div class="pct">
+        <span>正例分位 <b>${pctPos}%</b></span>
+        <span>负例分位 <b>${pctNeg}%</b></span>
+      </div>`;
+    box.appendChild(el);
+    first=false;
+  }
+  $('result').style.display='block';
+}
+</script>
+</body>
+</html>

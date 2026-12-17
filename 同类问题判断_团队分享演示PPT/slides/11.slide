@@ -1,0 +1,44 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#0A1B3D', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: 'rgba(143,189,245,0.18)', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#8FBDF5' }}>05</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#8FBDF5' }}>实测 · LLM 行不行</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>能理解，但不适合做裁决</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: 'rgba(143,189,245,0.35)' }} />
+
+  <Box style={{ position: 'absolute', left: 60, top: 202, width: 1160, flexDirection: 'row', gap: 32 }}>
+    <Animation animType="fadeIn" duration={600} startType="click">
+      <Box style={{ width: 556, height: 320, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(143,189,245,0.28)', borderRadius: 12, padding: 30, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 18, fontWeight: 'bold', color: '#8FBDF5' }}>本地 3B 量化模型</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 14, marginTop: 24 }}>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 104, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>9/12</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 20, color: '#B9C9E4', paddingBottom: 14 }}>75%</Text>
+        </Box>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 17, color: '#B9C9E4', marginTop: 18, lineHeight: 1.6 }}>单例约 6.8 秒 · 结论不稳定 · 易受语序影响</Text>
+      </Box>
+    </Animation>
+
+    <Animation animType="fadeIn" duration={600} startType="click">
+      <Box style={{ width: 556, height: 320, background: 'rgba(23,94,236,0.22)', border: '1px solid rgba(23,94,236,0.7)', borderRadius: 12, padding: 30, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 18, fontWeight: 'bold', color: '#9CC4FF' }}>确定性链（词典 + 词林 + 槽位）</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 14, marginTop: 24 }}>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 104, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1 }}>11/12</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 20, color: '#9CC4FF', paddingBottom: 14 }}>91.7%</Text>
+        </Box>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 17, color: '#B9C9E4', marginTop: 18, lineHeight: 1.6 }}>单例约 0.2 秒 · 可解释 · 结果完全可复现</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, top: 548, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ background: '#175EEC', borderRadius: 10, padding: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>两边的错误零重叠——正好互补，所以让 LLM 只补灰区</Text>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#8FBDF5' }}>同类问题判断 · 11 · 12 例含跨语言、并列实体、近义不同、意图差异</Text>
+</Slide>

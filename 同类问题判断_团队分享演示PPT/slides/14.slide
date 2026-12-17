@@ -1,0 +1,30 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#0A1B3D', padding: '0px' }}>
+  <Box style={{ position: 'absolute', top: 90, right: 70, width: 420, height: 420, borderRadius: 210, background: 'rgba(23,94,236,0.16)' }} />
+  <Box style={{ position: 'absolute', bottom: 40, left: 50, width: 300, height: 300, borderRadius: 150, background: 'rgba(140,189,245,0.07)' }} />
+
+  <Box style={{ position: 'absolute', left: 80, top: 130, width: 1120, flexDirection: 'column', gap: 30 }}>
+    <Animation animType="fadeIn" duration={650} startType="click">
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 18, fontWeight: 'bold', letterSpacing: 3, color: '#8FBDF5' }}>ONE THING TO TAKE AWAY</Text>
+    </Animation>
+
+    <Animation animType="fadeIn" duration={750} startType="afterPrevious">
+      <Text style={{ fontFamily: '思源黑体', fontSize: 52, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.4 }}>
+        "两个问题是不是同一个"，<br />本质是判定——<br />两份答案能不能互换。
+      </Text>
+    </Animation>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 80, top: 480, width: 1120 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 20, color: '#B9C9E4' }}>所有规则、词表、模型、阈值，都只是这句话的不同实现。</Text>
+        <Box style={{ width: 1120, height: 1, background: 'rgba(143,189,245,0.3)', marginTop: 12 }} />
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 20, marginTop: 8 }}>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 40, fontWeight: 'bold', color: '#FFFFFF' }}>Q&amp;A</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 17, color: '#8FBDF5' }}>谢谢 · 欢迎讨论</Text>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 16, color: '#8FBDF5' }}>2026.12.10</Text>
+        </Box>
+      </Box>
+    </Animation>
+  </Box>
+</Slide>

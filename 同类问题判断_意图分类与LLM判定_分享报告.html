@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同类问题判断 · 意图分类与 LLM 判定 · 分享报告</title>
+<style>
+  :root{
+    --ink:#1a2230; --ink-soft:#4b5566; --muted:#7b8595; --line:#e3e8ef;
+    --bg:#f6f8fb; --card:#ffffff; --accent:#137a6b; --accent-soft:#e6f4f1;
+    --red:#c8362f; --red-soft:#fdecea; --green:#1f8a52; --green-soft:#e8f6ee;
+    --amber:#a86a12; --amber-soft:#fdf3e2; --violet:#6b46c1; --violet-soft:#f1ecfb;
+    --code-bg:#1e2733; --code-ink:#e6edf3;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    font-size:14px;line-height:1.75;}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 40px 80px;}
+  .cover{background:linear-gradient(135deg,#137a6b,#0c4f47);color:#fff;border-radius:18px;
+    padding:44px 44px;margin-bottom:28px;}
+  .cover .kicker{font-size:12px;letter-spacing:2px;opacity:.8;text-transform:uppercase;}
+  .cover h1{font-size:30px;margin:12px 0 8px;line-height:1.35;font-weight:700;}
+  .cover p{opacity:.9;margin:4px 0;font-size:14px;}
+  .cover .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;}
+  .cover .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:5px 12px;border-radius:20px;font-size:12px;}
+  .note{background:var(--accent-soft);border:1px solid #bfe3dc;border-left:4px solid var(--accent);
+    border-radius:10px;padding:16px 22px;margin:24px 0;}
+  .note b{color:var(--accent);}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin-bottom:28px;}
+  .toc h3{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600;}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:36px;}
+  .toc li{margin:3px 0;break-inside:avoid;}
+  .toc a{color:var(--ink-soft);text-decoration:none;}
+  .toc a:hover{color:var(--accent);}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:26px 30px;margin-bottom:20px;}
+  h2{font-size:20px;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid var(--accent-soft);}
+  h2 .num{color:var(--accent);margin-right:10px;}
+  h3{font-size:15px;margin:22px 0 10px;color:var(--ink);}
+  h4{font-size:13.5px;margin:16px 0 6px;color:var(--ink-soft);}
+  p{margin:10px 0;}
+  ul,ol{margin:10px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  .lead{font-size:15px;color:var(--ink-soft);}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#f0f6f4;font-weight:600;color:var(--ink);}
+  tr:nth-child(even) td{background:#fafcfb;}
+  td b{color:var(--ink);}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap;}
+  .t-red{background:var(--red-soft);color:var(--red);}
+  .t-green{background:var(--green-soft);color:var(--green);}
+  .t-amber{background:var(--amber-soft);color:var(--amber);}
+  .t-blue{background:var(--accent-soft);color:var(--accent);}
+  .t-violet{background:var(--violet-soft);color:var(--violet);}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));}
+  .box{background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .box h4{margin:0 0 8px;font-size:14px;}
+  .box.red{border-left:4px solid var(--red);}
+  .box.green{border-left:4px solid var(--green);}
+  .box.amber{border-left:4px solid var(--amber);}
+  .box.blue{border-left:4px solid var(--accent);}
+  .box.violet{border-left:4px solid var(--violet);}
+  .callout{border-radius:8px;padding:14px 18px;margin:14px 0;font-size:13px;}
+  .callout.red{background:var(--red-soft);color:#7a231e;}
+  .callout.green{background:var(--green-soft);color:#155e38;}
+  .callout.blue{background:var(--accent-soft);color:#0c4f47;}
+  .callout.amber{background:var(--amber-soft);color:#7a4a0c;}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;
+    overflow-x:auto;font-size:12.5px;line-height:1.6;margin:12px 0;
+    font-family:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;}
+  code{font-family:"SF Mono",Consolas,"Liberation Mono",Menlo,monospace;}
+  p code,li code,td code{background:#eef2f5;color:var(--violet);padding:1px 5px;border-radius:4px;font-size:12px;}
+  .foot{font-size:11px;color:var(--muted);margin-top:6px;}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;}
+  .kpi .k{background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .kpi .k .lab{font-size:12px;color:var(--muted);}
+  .kpi .k .val{font-size:22px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;
+    line-height:1.3;margin-top:2px;}
+  .kpi .k .sub{font-size:11px;color:var(--muted);}
+  .diagram{background:#fbfdfc;border:1px solid var(--line);border-radius:10px;
+    padding:14px 10px 6px;margin:16px 0;overflow-x:auto;}
+  .diagram svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+  .cap{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 0 8px;}
+  .quote{border-left:3px solid var(--accent);background:#fafcfb;padding:10px 16px;margin:12px 0;
+    font-size:13px;color:var(--ink-soft);}
+  .hr{height:1px;background:var(--line);margin:22px 0;}
+  @media(max-width:640px){.wrap{padding:16px;}section{padding:20px 18px;}.toc ol{columns:1;}.cover h1{font-size:24px;}}
+  @media print{body{background:#fff;}.wrap{max-width:100%;padding:0;}section,.cover{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="kicker">Share Report · Question Clustering</div>
+  <h1>把"同一个问题"找出来<br>意图分类、同类判断与 LLM 判法</h1>
+  <p>从概念区分到可运行实现，附 12 例对照实测与失效分析；第 03 章与 IBM《Text Classification》公开课逐条对齐</p>
+  <div class="meta">
+    <span>2026-12-10</span>
+    <span>确定性链 11/12 · 0.2s</span>
+    <span>3B 量化模型 9/12 · 6.8s</span>
+    <span>词林 4.5 万词 · 词典 7.5 万译名</span>
+  </div>
+</div>
+
+<div class="note">
+  <b>一句话结论：</b>「两个问题是不是同一个」不该由"文本像不像"回答，而应由"<b>回答 A 的答案能不能直接给 B 用</b>"回答。围绕这个判据，我们把系统拆成三层——<b>意图分类</b>（单条打标签）、<b>同类判断</b>（两条判等价）、<b>答案共用决策</b>（能不能合并答案）。实测表明：确定性规则负责大部分判断题且可解释，LLM 只在它无信号的灰区补位；把 LLM 当唯一裁决者，准确率反而更低且错误不可复现。
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">摘要：五条可带走的结论</a></li>
+    <li><a href="#s2">三个被混为一谈的问题</a></li>
+    <li><a href="#s3">与参考视频对齐：文本分类的三处边界</a></li>
+    <li><a href="#s4">为什么"像不像"不是好判据</a></li>
+    <li><a href="#s5">同类判断的完整链路</a></li>
+    <li><a href="#s6">实体对齐：翻译必需，但远不够</a></li>
+    <li><a href="#s7">LLM 到底怎么判断</a></li>
+    <li><a href="#s8">3B 实测：9/12 与四种失效</a></li>
+    <li><a href="#s9">三种范式如何分工</a></li>
+    <li><a href="#s10">落地建议与边界</a></li>
+    <li><a href="#s11">附录：环境、踩坑与文件</a></li>
+  </ol>
+</div>
+
+<section id="s1">
+  <h2><span class="num">01</span>摘要：五条可带走的结论</h2>
+
+  <div class="kpi">
+    <div class="k"><div class="lab">确定性链准确率</div><div class="val">11/12</div><div class="sub">0.2 秒/例 · 可解释</div></div>
+    <div class="k"><div class="lab">3B 量化模型</div><div class="val">9/12</div><div class="sub">6.8 秒/例 · 结论不稳定</div></div>
+    <div class="k"><div class="lab">整句 vs 词级区分度</div><div class="val">0.06 → 0.62</div><div class="sub">模板噪声是主因</div></div>
+    <div class="k"><div class="lab">词林覆盖</div><div class="val">4.5 万</div><div class="sub">9988 个严格同义簇</div></div>
+  </div>
+
+  <ol>
+    <li><b>先分清三件事。</b>意图分类是"给一条 query 打标签"（封闭集）；同类判断是"两条 query 是否指向同一需求"（开放集，可两两组合）；答案共用决策是"能不能把两份答案合并"。混着做，必然在长尾和实体差异上翻车。</li>
+    <li><b>判据换掉，效果立刻不同。</b>把 prompt / 规则的目标从"语义相似度"改成"答案能否共用"，能一次性解释此前所有难题：<span class="tag t-green">he/she ↔ 第三人称代词</span> 能共用（实例与上位概念）；<span class="tag t-red">prince ↔ king/queen</span> 不能共用（并列对象）。</li>
+    <li><b>整句相似度会被模板淹没。</b>两句 90% 相同、只差一个词时，cross-encoder 把"模板相同"当成"整体相似"：同义对与异义对的均值只差 <b>0.06</b>，等于没在分辨。</li>
+    <li><b>跨语言实体必须先统一语言再比对。</b>向量模型对 <code>prince</code> 与"国王"能给 0.99（语义相邻但不等价）；翻译成"王子 vs 国王"后字面精确可比，这是纯向量做不到的。但翻译只解决"跨语言"，还需要"同义归一"解决"跨表述"。</li>
+    <li><b>LLM 不是替代品，是补位者。</b>3B 在"知识问答"上全对，却在"组合判断"上崩：few-shot 里原样给过的例子仍判错、交换 A/B 顺序结论会翻转、理由与推理脱节。它适合处理确定性层无信号的灰区，不适合做最终裁决。</li>
+  </ol>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>三个被混为一谈的问题</h2>
+
+  <p class="lead">讨论"问题归类"时，最常见的混乱是把下面三件事当成一件。它们的数据形态、评价指标、失效方式都不同。</p>
+
+  <table>
+    <tr>
+      <th style="width:16%">维度</th>
+      <th style="width:28%">意图分类<br><span class="foot">Intent Classification</span></th>
+      <th style="width:28%">同类判断 / 意图归并<br><span class="foot">Duplicate Question Detection</span></th>
+      <th>答案共用决策<br><span class="foot">Answer Reuse Decision</span></th>
+    </tr>
+    <tr><td><b>输入</b></td><td>一条 query</td><td>两条 query（pair）</td><td>两条 query + 各自的候选答案</td></tr>
+    <tr><td><b>输出</b></td><td>一个标签（多分类 / 多标签）</td><td>等价 / 不等价（或相似度分数）</td><td>可合并 / 需分区 / 不可合并</td></tr>
+    <tr><td><b>标签空间</b></td><td><b>封闭</b>：标签集事先定义</td><td><b>开放</b>：类别随数据长出来</td><td>开放，且依赖答案内容</td></tr>
+    <tr><td><b>典型指标</b></td><td>Accuracy / Macro-F1</td><td>Precision / Recall / AUC / 配对一致率</td><td>人工抽检通过率、错配投诉率</td></tr>
+    <tr><td><b>主要失效</b></td><td>标签体系覆盖不住长尾；新意图无处安放</td><td>把"相近但不等价"判成同类（误合并代价最大）</td><td>答案按整簇共用，导致问 A 的人拿到只讲 B 的答案</td></tr>
+    <tr><td><b>学术对应</b></td><td>Intent Detection / Text Classification</td><td>Semantic Textual Similarity、Question Matching、Correlation Clustering、Open Intent Discovery</td><td>多归到 cQA（community QA）的答案复用与摘要研究</td></tr>
+  </table>
+
+  <div class="callout amber">
+    <b>为什么"分类"解决不了这个问题：</b>分类要求先把标签体系定下来。可是用户会不断问出体系外的问题（长尾），而<b>同一意图下实体可以不同</b>——"用 prince 生成视频"和"用 king/queen 生成视频"按意图都是"generate 教学视频"，但答案是两份。任何以意图标签为唯一键的设计，都会在这里把不同答案强行合并。
+  </div>
+
+  <h3>关键推论：判据决定一切</h3>
+  <p>学界常用"语义等价"作为同类判据，工程上会立刻遇到两类硬骨头：</p>
+  <table>
+    <tr><th style="width:32%">关系</th><th style="width:30%">例子</th><th>按"相似"会怎么判</th><th style="width:16%">按"答案可共用"</th></tr>
+    <tr><td>同义改写</td><td>孩子怕考试怎么办 ↔ 小孩考试焦虑怎么缓解</td><td>同类 ✅</td><td>同类 ✅</td></tr>
+    <tr><td>实例 ↔ 上位概念</td><td>用 he/she 做视频 ↔ 用第三人称代词做视频</td><td>易判不同 ❌（字面几乎无交集）</td><td><span class="tag t-green">同类</span>（同一份答案）</td></tr>
+    <tr><td>中英对照</td><td>用 prince ↔ 用"王子"</td><td>看模型是否跨语言对齐</td><td><span class="tag t-green">同类</span></td></tr>
+    <tr><td>并列的具体对象</td><td>用 prince ↔ 用 king、queen</td><td><b>易判同类 ❌</b>（句式模板完全一致）</td><td><span class="tag t-red">不同类</span>（两份答案）</td></tr>
+    <tr><td>相近但不等价</td><td>princess ↔ 王子</td><td>易判同类 ❌（向量距离很近）</td><td><span class="tag t-red">不同类</span></td></tr>
+  </table>
+  <p class="foot">注意第 2 行与第 4 行的方向是相反的：字面差异大的一对应该合并，字面几乎一样的一对应该拆开。这就是纯相似度模型无法胜任的根本原因。下一章用参考视频的框架（IBM《Text Classification》）逐条核对：哪些能对上，哪些是任务形态决定的对不上。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>与参考视频对齐：文本分类的三处边界</h2>
+
+  <div class="callout blue">
+    <b>对齐对象：</b>IBM Technology《Text Classification: AI Techniques and Real-World Applications》（2024-10-15，YouTube <code>hHiPs_wICsE</code>）。以下对齐基于该视频的<b>结构化要点整理稿</b>（非逐字稿），术语沿用原文。凡标"原话要点"处均为意译，不是引用原文。
+  </div>
+
+  <p class="lead">把视频的框架逐条压到我们的实现上，结论是：<b>方法论高度一致，任务形态结构性不同</b>。它覆盖了我们链路的前三层（表征、选模型、评估纪律），但覆盖不了后两层（槽位校验、聚类与答案共用）——而后者恰恰是这两天的误判全部发生的地方。</p>
+
+  <h3>3.1 定义层：它的 topic / intent，就是我们的实体 / 意图动作</h3>
+  <p>视频第 7 节把意图分类定义为文本分类的一个具体应用，并给了一个很干净的切分：意图识别的是"用户想做什么"，而不只是"这条消息在讲什么"。它的例子是「Where is my order?」——<b>topic label = <code>order</code></b>，<b>intent label = <code>track_order</code></b>。</p>
+  <p>这正是我们槽位里的两层，而且我们是分开打、分开比的：</p>
+  <table>
+    <tr><th style="width:20%">视频里的概念</th><th style="width:26%">含义</th><th style="width:26%">我们对应的槽位</th><th>例子</th></tr>
+    <tr><td><b>topic label</b></td><td>这条消息在讲什么</td><td>核心实体 <code>entities</code></td><td>prince、king/queen、第三人称代词</td></tr>
+    <tr><td><b>intent label</b></td><td>用户想做什么</td><td>意图动作 <code>intent</code></td><td>generate（生成）、explain（讲解）、query（查问）</td></tr>
+    <tr><td><span class="tag t-amber">视频未涉及</span></td><td>答案要以什么形态交付</td><td>输出模态 <code>modality</code></td><td>video / text / audio</td></tr>
+  </table>
+  <p>视频的例子是「Where is my order? → <code>order</code> / <code>track_order</code>」，我们的例子是「用 prince 生成视频 → 实体 prince / 意图 generate」。同一套切法，只是我们多打了一层模态。</p>
+  <div class="callout green">
+    <b>这条对齐解释了一个原本只是"经验"的设计：为什么必须先比意图动作、再比实体。</b>因为两者是正交维度——意图决定<b>答案的形态</b>（讲解 vs 生成 vs 查问），实体决定<b>答案的内容</b>（讲 prince 还是讲 king/queen）。把它们压进一个标签，两者会互相污染：一条"generate 教学视频"的标签既覆盖不了模态差异（视频 vs 文本），也覆盖不了实体差异（prince vs king/queen）。
+  </div>
+
+  <h3>3.2 流程层：它的四阶段，能对上我们的五层漏斗</h3>
+  <p>视频把典型流程拆成四步：文本抽取 → 表征（embeddings）→ 选模型（BERT、ChatGPT 等）→ 预测与迭代，并要求配套标注数据、训练/验证/测试切分与评估指标。我们的五层漏斗可以逐格对上，差别在多出的那两格：</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 268" role="img" aria-label="参考视频的四阶段流程与本报告五层漏斗的对应关系，下方标注视频未覆盖的三种判定">
+      <defs>
+        <marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#9aa6b4"/>
+        </marker>
+      </defs>
+
+      <text x="14" y="47" font-size="12" font-weight="600" fill="#4b5566">视频</text>
+      <text x="14" y="63" font-size="9" fill="#7b8595">文本分类</text>
+
+      <rect x="104" y="26" width="156" height="46" rx="8" fill="#f1f4f8" stroke="#d6dfe9"/>
+      <text x="182" y="47" font-size="12" font-weight="600" fill="#1a2230" text-anchor="middle">抽取 · 表征</text>
+      <text x="182" y="63" font-size="9" fill="#7b8595" text-anchor="middle">文本 → 向量</text>
+
+      <rect x="296" y="26" width="156" height="46" rx="8" fill="#f1f4f8" stroke="#d6dfe9"/>
+      <text x="374" y="47" font-size="12" font-weight="600" fill="#1a2230" text-anchor="middle">选模型</text>
+      <text x="374" y="63" font-size="9" fill="#7b8595" text-anchor="middle">BERT · ChatGPT</text>
+
+      <rect x="488" y="26" width="156" height="46" rx="8" fill="#f1f4f8" stroke="#d6dfe9"/>
+      <text x="566" y="47" font-size="12" font-weight="600" fill="#1a2230" text-anchor="middle">打标签</text>
+      <text x="566" y="63" font-size="9" fill="#7b8595" text-anchor="middle">二分类 · 多分类 · 多标签</text>
+
+      <rect x="680" y="26" width="156" height="46" rx="8" fill="#f1f4f8" stroke="#d6dfe9"/>
+      <text x="758" y="47" font-size="12" font-weight="600" fill="#1a2230" text-anchor="middle">评估与迭代</text>
+      <text x="758" y="63" font-size="9" fill="#7b8595" text-anchor="middle">P · R · F1 · 漂移监控</text>
+
+      <line x1="262" y1="49" x2="294" y2="49" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar5)"/>
+      <line x1="454" y1="49" x2="486" y2="49" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar5)"/>
+      <line x1="646" y1="49" x2="678" y2="49" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar5)"/>
+
+      <text x="14" y="133" font-size="12" font-weight="600" fill="#0c4f47">本报告</text>
+      <text x="14" y="149" font-size="9" fill="#7b8595">同类判断</text>
+
+      <rect x="104" y="112" width="156" height="46" rx="8" fill="#e6f4f1" stroke="#bfe3dc"/>
+      <text x="182" y="133" font-size="12" font-weight="600" fill="#1a2230" text-anchor="middle">混合召回</text>
+      <text x="182" y="149" font-size="9" fill="#7b8595" text-anchor="middle">BM25 + 向量</text>
+
+      <rect x="296" y="112" width="156" height="46" rx="8" fill="#e6f4f1" stroke="#bfe3dc"/>
+      <text x="374" y="133" font-size="12" font-weight="600" fill="#1a2230" text-anchor="middle">精排打分</text>
+      <text x="374" y="149" font-size="9" fill="#7b8595" text-anchor="middle">cross-encoder</text>
+
+      <rect x="488" y="112" width="156" height="46" rx="8" fill="#c8362f" stroke="#a82a24"/>
+      <text x="566" y="133" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">槽位校验</text>
+      <text x="566" y="149" font-size="9" fill="#fdecea" text-anchor="middle">模态 · 意图 · 实体</text>
+
+      <rect x="680" y="112" width="156" height="46" rx="8" fill="#c8362f" stroke="#a82a24"/>
+      <text x="758" y="133" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">校准与人工</text>
+      <text x="758" y="149" font-size="9" fill="#fdecea" text-anchor="middle">PR 曲线 · 灰区</text>
+
+      <line x1="262" y1="135" x2="294" y2="135" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar5)"/>
+      <line x1="454" y1="135" x2="486" y2="135" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar5)"/>
+      <line x1="646" y1="135" x2="678" y2="135" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar5)"/>
+
+      <rect x="14" y="176" width="872" height="78" rx="8" fill="#fdecea" stroke="#f3c9c5"/>
+      <text x="28" y="198" font-size="11.5" fill="#7a231e">视频的四步都是 pointwise：一条文本 → 一个预定义标签；类别事先定好，数量固定，样本之间互不影响。</text>
+      <text x="28" y="218" font-size="11.5" fill="#7a231e">本报告多出的两格（红底）是 pairwise + 聚类：两两比较、簇数未知、还要传递闭包（A~B 且 B~C ⇒ A、B、C 同簇）。</text>
+      <text x="28" y="238" font-size="11.5" fill="#7a231e">分类器把"实体"这一维抹平了，所以意图判得再准，也回答不了「用 prince 的视频能不能当 king/queen 的答案」。</text>
+    </svg>
+    <div class="cap">图 1　四阶段与五层漏斗的对应：前两格同构，后两格（红底）是文本分类框架覆盖不到的部分</div>
+  </div>
+
+  <table>
+    <tr><th style="width:22%">视频的四阶段</th><th style="width:30%">原话要点</th><th style="width:26%">本报告对应的层</th><th>差异</th></tr>
+    <tr><td>Text extraction</td><td>从邮件、文档、帖子等来源取文本</td><td>字面归一 / 混合召回</td><td>我们要对<b>两条</b> query 各抽一次，再做 pair 级比较</td></tr>
+    <tr><td>Representation / embeddings</td><td>把词或段落转成数值表示，能捕捉语义关系</td><td>向量召回 + 精排打分</td><td>视频把 embedding 当通用特征；我们实测它在<b>整句粒度</b>上区分度只有 0.009～0.060</td></tr>
+    <tr><td>Model selection</td><td>按任务、数据、性能要求选模型（BERT / ChatGPT）</td><td>三种范式分工（规则 / 向量 / LLM）</td><td>它不是三选一，而是<b>分层串联</b>：确定性优先，模型兜灰区</td></tr>
+    <tr><td>Prediction and iteration</td><td>打标签、评估结果、修数据或模型</td><td>阈值校准 + 回归集 + 灰区人工</td><td>我们的"标签"是 pair 关系，指标要用 PR 曲线，不是 accuracy</td></tr>
+  </table>
+
+  <h3>3.3 评估纪律：它强调的三条，我们全部踩过</h3>
+  <p>视频第 5 节列的挑战里，有三条与我们的踩坑完全重合。这也说明这些坑不是本项目特有，而是这个任务的固有风险：</p>
+  <table>
+    <tr><th style="width:26%">视频强调的纪律</th><th style="width:30%">原话要点</th><th>我们的实测对应</th></tr>
+    <tr><td>必须用没见过的数据评估</td><td>分类器要在未参与训练的数据上评测，否则无法判断泛化</td><td>360 对里 LCQMC 同域 300 对 + 教育域 60 对：<b>同域 AUC 0.948 → 跨域 0.469</b>，低于随机</td></tr>
+    <tr><td>类别不平衡时 accuracy 不够</td><td>应用 precision / recall / F1 等指标补充</td><td>我们更极端：<b>precision 优先</b>。一次误合并 = 答案永久错配；recall 低只是用户多问一次</td></tr>
+    <tr><td>模型漂移</td><td>语言、行为、话题会变，旧模型会退化，需要监控、补数据、重训</td><td>0.914 → 0.469 是漂移的<b>极端版</b>（跨域一次性发生）；生产上还有缓慢的时间维度漂移</td></tr>
+    <tr><td>歧义与上下文</td><td>同一个词在不同语境意思不同，反讽、短文本、领域词都会加大难度</td><td>单词级 MT 把 <code>weird</code> 译成"发"、<code>bank</code> 多义、日文汉字假朋友（勉強=学习）</td></tr>
+  </table>
+
+  <h3>3.4 结构差异：三处对不上，且都不是实现问题</h3>
+  <p>视频的框架是"一条文本 → 一个标签"。我们是"两条文本 → 一个关系 → 一个簇"。这三处差异是任务形态本身的，不是模型或工程能填平的：</p>
+  <table>
+    <tr><th style="width:18%">维度</th><th style="width:38%">文本分类（视频）</th><th>同类判断（本报告）</th></tr>
+    <tr><td><b>输入形态</b></td><td>一条文本</td><td><b>两条文本</b>（pair），n 条问题有 O(n²) 个待判对</td></tr>
+    <tr><td><b>标签空间</b></td><td><b>预定义、有限</b>：二分类 / 多分类 / 多标签，标签集事先写死</td><td><b>未知、随数据长</b>：今天 10 个簇，下月可能 3000 个；新簇没有名字也没有训练样本</td></tr>
+    <tr><td><b>决策性质</b></td><td>独立判定，样本之间互不影响</td><td><b>聚类</b>：需要传递闭包——A~B 且 B~C，则 A、B、C 同簇；pair 分数必须做一致性收敛</td></tr>
+    <tr><td><b>错的代价</b></td><td>可分可退：走错流程，用户重说一遍即可</td><td><b>不可逆</b>：合并后，问 A 的人长期拿到只讲 B 的答案，且不会有人来报错</td></tr>
+  </table>
+
+  <div class="callout amber">
+    <b>关于"多标签"：</b>视频的第三类任务允许一条文本同时带多个标签（一部电影既是 action 又是 comedy）。在我们的问题里，这对应"一条问题可同时属于语法、写作两个主题"，但<b>不能</b>同时属于两个互斥的答案簇。所以多标签能力在这里帮不上忙，反而会加剧误合并——一条问题被打上多个标签，就有多个簇来收它。这也是我们坚持"每条问题一个主簇 + 簇内按实体分区"的原因。
+  </div>
+
+  <h3>3.5 最关键的一条：意图分类 100% 正确，也判不了这件事</h3>
+  <div class="callout red">
+    按视频的框架，「用 prince 生成视频」与「用 king、queen 生成视频」这两条，<b>intent label 都是 <code>generate_teaching_video</code>，topic label 都是 <code>english_vocabulary</code></b>——完全一样。但答案是两份，不能共用。<br><br>
+    这不是分类器不够准，而是分类的<b>输出粒度</b>里根本没有"实体"这一维：标签把差异抹平了，而且抹得毫无痕迹。我们用槽位把实体单独抽出来比，本质上是在补这个被标签抹掉的维度——所以槽位层不能由"更好的分类器"替代。
+  </div>
+
+  <p>更根本的差别在用途。视频第 7 节说得很清楚，意图分类的典型场景是<b>路由</b>：把一条消息送到正确的 action 或 workflow。而我们做的是<b>合并</b>。这两件事的容错空间差一个数量级：</p>
+  <div class="grid g2">
+    <div class="box blue">
+      <h4>路由：错了可以退回来</h4>
+      <p>判错意图 → 用户被送到错误的流程 → 发现不对，重说一遍或点"转人工"。失败是<b>可逆</b>的，而且<b>用户会主动报错</b>。所以 90% 准确率在工程上完全可用。</p>
+    </div>
+    <div class="box red">
+      <h4>合并：错了就沉下去</h4>
+      <p>判错同类 → 两份答案挂到同一簇 → 此后问 A 的人拿到的都是只讲 B 的答案。失败<b>不可逆</b>，且<b>没人会来报错</b>（用户以为系统就是这样）。所以宁可漏合并，不可误合并。</p>
+    </div>
+  </div>
+  <p>这个代价差直接决定了指标取向：视频可以谈 accuracy，我们必须把 precision 放在 recall 前面。"保留灰区、交人工确认"不是保守，而是这个代价结构下的最优解。</p>
+
+  <h3>3.6 各取所需：能借的三样，借不到的四样</h3>
+  <div class="grid g2">
+    <div class="box green">
+      <h4>可以借</h4>
+      <p><b>① 表征手段</b>：embeddings / BERT / LLM 都是候选，按延迟与可解释性选。<br>
+      <b>② 评估纪律</b>：未见数据、P/R/F1、漂移监控——这三条我们直接照搬。<br>
+      <b>③ topic / intent 的正交切分</b>：这是槽位设计的理论依据。</p>
+    </div>
+    <div class="box amber">
+      <h4>借不到</h4>
+      <p><b>① 等价关系</b>：要判"是不是同一个"，不是"像不像"。<br>
+      <b>② 簇的数量与边界</b>：开放集，没有标签集可学。<br>
+      <b>③ 传递闭包</b>：聚类算法问题，分类器不提供。<br>
+      <b>④ 答案能否共用</b>：依赖答案内容，超出文本本身。</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    一句话概括两者的关系：<b>视频讲的是"给一条文本归类"，我们做的是"给一堆文本找等价类"。</b>前者是有监督 + 封闭集 + pointwise；后者是弱监督或无监督 + 开放集 + pairwise，还要再做聚类收敛。前者的方法论可以借，后者的判定层必须自己造。
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>为什么"像不像"不是好判据</h2>
+
+  <p class="lead">我们把同一批判定任务交给两种模型（reranker 与句向量），并在"整句"与"只比实体词"两种粒度上各测一遍。结论很干脆：模型没选错，任务建模错了。</p>
+
+  <h3>实验一：整句模板淹没了词义差异</h3>
+  <p>输入形如「使用 <b>X</b> 生成一段英文视频便于孩子学习这个单词」，只有 X 不同。X 取 6 组同义对（happy/开心、teacher/老师…）与 5 组异义对（happy/生气、prince/国王…）。</p>
+
+  <table>
+    <tr><th style="width:34%">配置</th><th>同义均值</th><th>异义均值</th><th>区分度（同义−异义）</th><th>能否区分</th></tr>
+    <tr><td>bge-reranker · <b>词级</b>（只喂两个词）</td><td>0.996</td><td>0.377</td><td><b>0.620</b></td><td><span class="tag t-green">能</span></td></tr>
+    <tr><td>multilingual-e5-small · 词级</td><td>0.886</td><td>0.820</td><td>0.066</td><td><span class="tag t-red">不能</span></td></tr>
+    <tr><td>bge-reranker · 整句</td><td>0.996</td><td>0.936</td><td>0.060</td><td><span class="tag t-red">不能</span></td></tr>
+    <tr><td>multilingual-e5-small · 整句</td><td>0.967</td><td>0.958</td><td>0.009</td><td><span class="tag t-red">完全不能</span></td></tr>
+  </table>
+
+  <div class="callout red">
+    <b>最刺眼的一组数字：</b><code>prince</code> vs "国王" 在整句下拿到 <b>0.9986</b>，<code>happy</code> vs "生气" 拿到 <b>0.9637</b>。模型根本没在分辨同义/异义，它只是在判断"这两句话是不是同一个模板"。
+  </div>
+
+  <p><b>换成 embedding 模型能救吗？不能。</b>e5-small 在整句上的区分度只有 0.009，比 reranker 更差；即使降到词级也只有 0.066。原因不在模型质量：两个词嵌在几乎相同的长句里，句子表征被模板主导，词级别的微小差异被平均掉。</p>
+
+  <h3>实验二：跨域会让精排模型失效</h3>
+  <p>用 360 对标注数据（LCQMC 300 对 + 教育场景 60 对）评测两个 cross-encoder：</p>
+  <table>
+    <tr><th style="width:30%">模型</th><th>LCQMC AUC</th><th>教育域 AUC</th><th>说明</th></tr>
+    <tr><td>bge-reranker-base</td><td>0.914</td><td><b>0.733</b></td><td>跨域有衰减，但仍在可用区间</td></tr>
+    <tr><td>LCQMC 微调的 bert-base</td><td><b>0.948</b></td><td><b>0.469</b></td><td><span class="tag t-red">低于随机</span> 跨域彻底失效</td></tr>
+  </table>
+  <p>配对 bootstrap 检验：教育域差值 0.264，95% CI [0.130, 0.401]，p ≈ 0.0002。根因是数据分布：LCQMC 正例的字面 Jaccard 为 <b>0.734</b>，而教育域正例只有 <b>0.296</b>——微调模型学到的是"字面重叠"这个捷径，一旦目标域改写幅度变大，捷径就失效了。</p>
+
+  <div class="callout blue">
+    <b>可迁移的经验：</b>在 A 数据集上微调的相似度模型，不要直接搬到 B 场景。判断它能不能迁移，先算一下两个域正例的字面重叠度——重叠度差得远，AUC 就会掉得远。这一条比看论文指标有用。
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>同类判断的完整链路</h2>
+
+  <p class="lead">工程上不能只用一个模型分数。我们把判定拆成五层漏斗，越靠前越便宜、越确定；越靠后越贵、越模糊。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 210" role="img" aria-label="五层判定漏斗：字面归一、混合召回、精排打分、槽位校验、决策与校准">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#9aa6b4"/>
+        </marker>
+      </defs>
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <rect x="12" y="46" width="150" height="86" rx="10" fill="#e6f4f1" stroke="#bfe3dc"/>
+        <text x="87" y="72" font-size="13" font-weight="600" fill="#0c4f47" text-anchor="middle">① 字面归一</text>
+        <text x="87" y="93" font-size="11" fill="#4b5566" text-anchor="middle">去标点·全半角</text>
+        <text x="87" y="110" font-size="11" fill="#4b5566" text-anchor="middle">同义簇键</text>
+
+        <rect x="188" y="46" width="150" height="86" rx="10" fill="#e6f4f1" stroke="#bfe3dc"/>
+        <text x="263" y="72" font-size="13" font-weight="600" fill="#0c4f47" text-anchor="middle">② 混合召回</text>
+        <text x="263" y="93" font-size="11" fill="#4b5566" text-anchor="middle">BM25 + 向量</text>
+        <text x="263" y="110" font-size="11" fill="#4b5566" text-anchor="middle">top-k 候选</text>
+
+        <rect x="364" y="46" width="150" height="86" rx="10" fill="#fdf3e2" stroke="#f0dcc0"/>
+        <text x="439" y="72" font-size="13" font-weight="600" fill="#7a4a0c" text-anchor="middle">③ 精排打分</text>
+        <text x="439" y="93" font-size="11" fill="#4b5566" text-anchor="middle">cross-encoder</text>
+        <text x="439" y="110" font-size="11" fill="#4b5566" text-anchor="middle">→ 校准概率</text>
+
+        <rect x="540" y="46" width="160" height="86" rx="10" fill="#f1ecfb" stroke="#d9cdf3"/>
+        <text x="620" y="72" font-size="13" font-weight="600" fill="#4c2f92" text-anchor="middle">④ 槽位校验</text>
+        <text x="620" y="93" font-size="11" fill="#4b5566" text-anchor="middle">模态 / 意图 / 实体</text>
+        <text x="620" y="110" font-size="11" fill="#4b5566" text-anchor="middle">硬否决 · 软降级</text>
+
+        <rect x="726" y="46" width="162" height="86" rx="10" fill="#e8f6ee" stroke="#c3e6d2"/>
+        <text x="807" y="72" font-size="13" font-weight="600" fill="#155e38" text-anchor="middle">⑤ 决策与校准</text>
+        <text x="807" y="93" font-size="11" fill="#4b5566" text-anchor="middle">双阈值 · 灰区</text>
+        <text x="807" y="110" font-size="11" fill="#4b5566" text-anchor="middle">人工确认</text>
+
+        <line x1="162" y1="89" x2="186" y2="89" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar)"/>
+        <line x1="338" y1="89" x2="362" y2="89" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar)"/>
+        <line x1="514" y1="89" x2="538" y2="89" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar)"/>
+        <line x1="700" y1="89" x2="724" y2="89" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar)"/>
+
+        <text x="87" y="28" font-size="11" fill="#7b8595" text-anchor="middle">确定 · 微秒</text>
+        <text x="439" y="28" font-size="11" fill="#7b8595" text-anchor="middle">概率 · 毫秒</text>
+        <text x="807" y="28" font-size="11" fill="#7b8595" text-anchor="middle">需业务规则</text>
+
+        <text x="12" y="168" font-size="11.5" fill="#4b5566">前两层负责"别漏"（高召回），第三层负责"排序"，第四层负责"纠错"，第五层负责"别过度自信"。</text>
+        <text x="12" y="188" font-size="11.5" fill="#c8362f">只做第二到第三层（纯向量检索）就会把 prince 与 king/queen 合并——这是最常见的工程事故。</text>
+      </g>
+    </svg>
+    <div class="cap">图 2　五层判定漏斗：越靠前越确定，越靠后越模糊</div>
+  </div>
+
+  <h3>5.1 第四层是分水岭：槽位校验</h3>
+  <p>精排模型只看"两句话整体有多像"，分不清"在做什么"和"作用于什么"。我们把 query 拆成三个槽位，冲突时按严重度处理：</p>
+
+  <table>
+    <tr><th style="width:14%">槽位</th><th style="width:26%">抽取方式</th><th>冲突处理</th></tr>
+    <tr><td><b>输出模态</b></td><td>受控词表（视频/文本/音频/图片…）</td><td><b>硬冲突</b>：视频 vs 文本对话，答案形态不同，直接不同类</td></tr>
+    <tr><td><b>意图动作</b></td><td>受控词表（生成/解释/查询/对比…）</td><td><b>硬冲突</b>：做什么不同，答案不能互换</td></tr>
+    <tr><td><b>核心实体</b></td><td>开放集合（分词 + 停用词过滤 + 跨语言对齐）</td><td><b>按意图分级</b>：generate 下实体即内容本体 → 硬冲突；explain/query 下实体多为举例 → 软信号，只降级为"需人工确认"</td></tr>
+  </table>
+
+  <p>实体为什么必须"按意图分级"，看两个长得很像的案例就明白了：</p>
+  <table>
+    <tr><th style="width:22%">案例</th><th style="width:18%">意图</th><th style="width:24%">实体关系</th><th>答案能否共用</th><th style="width:14%">判定</th></tr>
+    <tr><td>用 prince 生视频 ↔ 用 king/queen 生视频</td><td>generate</td><td>并列的不同具体词</td><td>否，视频内容完全不同</td><td><span class="tag t-red">不同类</span></td></tr>
+    <tr><td>he/she 做视频 ↔ 第三人称代词做视频</td><td>generate</td><td>实例 ↔ 上位概念</td><td>是，都在讲第三人称代词</td><td><span class="tag t-green">同类</span></td></tr>
+    <tr><td>he/she 分不清怎么教 ↔ his 说成 her 怎么办</td><td>explain</td><td>同族举例</td><td>是，同一份教学建议</td><td><span class="tag t-green">同类</span></td></tr>
+  </table>
+  <div class="callout amber">
+    <b>这里藏着一个反直觉的设计：</b>槽位冲突必须能<b>否决模型的高分</b>。实测中 <code>prince</code> vs "king, queen" 的校准概率是 0.737，若只看分数会判同类——但这是错的。规则层的一票否决在这里不是"打补丁"，而是判据本身的体现：句子像不等于答案能共用。
+  </div>
+
+  <h3>5.2 第五层：阈值不是拍出来的</h3>
+  <p>初版的 0.88 / 0.72 是经验假设值，直接照抄到新场景会立刻失效。正确做法是三步：</p>
+  <ol>
+    <li><b>画 PR 曲线定区间</b>：不用单点，看"宁可漏合并也不误合并"的业务代价决定工作点。</li>
+    <li><b>概率校准</b>：用 isotonic 回归（PAVA）把原始分数映射成同类概率，让 0.7 真的意味着"大约七成是同类"。</li>
+    <li><b>留出灰区</b>：≥0.75 判同类、≤0.35 判不同类，中间不做自动决策，交人工或更强的模型。</li>
+  </ol>
+  <p class="foot">注意：校准样本量决定概率可信度。我们在教育域只有 60 对样本，所以页面上的概率只能当粗估——这也是为什么必须保留灰区，而不是把 0.5 当分界线。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>实体对齐：翻译必需，但远不够</h2>
+
+  <p class="lead">实体是判定的核心，而实体会跨语言、跨表述。一条可靠的链路是"先统一语言，再统一表述，最后精确比对"——注意这里没有任何一步依赖向量相似度。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 258" role="img" aria-label="实体对齐三步链：别名与词典反查、同义归一、字面比对，机器翻译仅作兜底">
+      <defs>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#9aa6b4"/>
+        </marker>
+      </defs>
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <rect x="14" y="34" width="132" height="60" rx="9" fill="#f1ecfb" stroke="#d9cdf3"/>
+        <text x="80" y="58" font-size="12.5" font-weight="600" fill="#4c2f92" text-anchor="middle">原始实体</text>
+        <text x="80" y="77" font-size="11" fill="#4b5566" text-anchor="middle">weird / prince</text>
+
+        <rect x="176" y="34" width="150" height="60" rx="9" fill="#e6f4f1" stroke="#bfe3dc"/>
+        <text x="251" y="56" font-size="12.5" font-weight="600" fill="#0c4f47" text-anchor="middle">① 别名 / 词典反查</text>
+        <text x="251" y="75" font-size="11" fill="#4b5566" text-anchor="middle">weird → 古怪</text>
+
+        <rect x="356" y="34" width="150" height="60" rx="9" fill="#e6f4f1" stroke="#bfe3dc"/>
+        <text x="431" y="56" font-size="12.5" font-weight="600" fill="#0c4f47" text-anchor="middle">② 同义归一</text>
+        <text x="431" y="75" font-size="11" fill="#4b5566" text-anchor="middle">古怪 → 簇 Ed43C01</text>
+
+        <rect x="536" y="34" width="150" height="60" rx="9" fill="#e8f6ee" stroke="#c3e6d2"/>
+        <text x="611" y="56" font-size="12.5" font-weight="600" fill="#155e38" text-anchor="middle">③ 精确比对</text>
+        <text x="611" y="75" font-size="11" fill="#4b5566" text-anchor="middle">簇键取交集</text>
+
+        <rect x="716" y="34" width="168" height="60" rx="9" fill="#ffffff" stroke="#e3e8ef"/>
+        <text x="800" y="56" font-size="12.5" font-weight="600" fill="#1a2230" text-anchor="middle">诡异 → 同簇</text>
+        <text x="800" y="75" font-size="11" fill="#1f8a52" text-anchor="middle">判定：可共用</text>
+
+        <rect x="176" y="126" width="330" height="52" rx="9" fill="#fdf3e2" stroke="#f0dcc0" stroke-dasharray="4 3"/>
+        <text x="341" y="147" font-size="12" font-weight="600" fill="#7a4a0c" text-anchor="middle">兜底：机器翻译（仅词典未收录时）</text>
+        <text x="341" y="165" font-size="11" fill="#4b5566" text-anchor="middle">weird → "发" ✗　必须加质检</text>
+
+        <line x1="146" y1="64" x2="174" y2="64" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar2)"/>
+        <line x1="326" y1="64" x2="354" y2="64" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar2)"/>
+        <line x1="506" y1="64" x2="534" y2="64" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar2)"/>
+        <line x1="686" y1="64" x2="714" y2="64" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar2)"/>
+        <line x1="251" y1="94" x2="251" y2="124" stroke="#d9a441" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#ar2)"/>
+
+        <text x="14" y="208" font-size="11.5" fill="#4b5566">前两步是确定性的、可解释的；第三步只做集合交集。整条链路的输出可以逐条打印出来给人工审。</text>
+        <text x="14" y="228" font-size="11.5" fill="#c8362f">把不可靠的神经翻译放在链路开头（而不是末尾兜底），是这类系统最常见的架构错误。</text>
+        <text x="14" y="246" font-size="11.5" fill="#7b8595">注：单字（如"奇"）不展开同义簇——单字多义严重，展开会把不相干的词并到一起。</text>
+      </g>
+    </svg>
+    <div class="cap">图 3　实体对齐链：确定性优先，神经翻译只做兜底并强制质检</div>
+  </div>
+
+  <h3>6.1 为什么先做词典、而不是直接翻译</h3>
+  <p>实测单词级机器翻译的失效率是 <b>3/18</b>。这不是调参问题，是任务不匹配——句子级 MT 模型看到孤立单词时会"填空式"输出：</p>
+  <table>
+    <tr><th style="width:16%">输入</th><th style="width:22%">MT 输出</th><th>问题</th></tr>
+    <tr><td>weird</td><td><span class="tag t-red">发</span></td><td>5 个 beam 候选全是"发/发性/发型/发病"，多候选救不回来</td></tr>
+    <tr><td>eerie</td><td><span class="tag t-red">尔里</span></td><td>音译幻觉，与语义无关</td></tr>
+    <tr><td>odd</td><td><span class="tag t-amber">奇数</span></td><td>义项选错（应为"奇怪"）</td></tr>
+    <tr><td>child</td><td><span class="tag t-amber">儿 孩 儿</span></td><td>重复 artifact，需正则清洗</td></tr>
+  </table>
+  <p>整句翻译更糟：把中英混杂的 query 喂进去，模型会输出字幕样式标记（<code>{\fn黑体...}</code>）这类完全无关的内容。所以正确顺序是：<b>词典反查（可解释）→ 同义词库（可解释）→ 神经翻译（兜底 + 质检）</b>。</p>
+
+  <h3>6.2 词典反查的精度控制</h3>
+  <p>CC-CEDICT 有 12.5 万条目，直接按"释义里出现该词"建索引会得到大量脏候选：<code>child</code> 会反查出"一胎制""421"。控制办法是<b>只认"释义项里恰好有一个实词"的条目</b>（容忍 a/the/to/be 等虚词）：</p>
+  <table>
+    <tr><th style="width:26%">规则</th><th>效果</th></tr>
+    <tr><td>释义项 = 单个实词</td><td>weird → 古怪/怪诞/怪气；prince → 王子；king → 国王；queen → 王后</td></tr>
+    <tr><td>排除多实词释义</td><td>挡住 "a person who..." 这类解释性释义，避免把近义描述当成译名</td></tr>
+    <tr><td>清洗 artifact</td><td>去重复、去孤立字母（"K 国王"→"国王"）</td></tr>
+  </table>
+  <p class="foot">规模：CC-CEDICT 建成 26019 个英文键 / 75507 条译名；同义词词林解析出 45366 个词 / 9988 个严格同义簇（只取 <code>=</code> 严格同义，<code>#</code> 同类与 <code>@</code> 相关一律不合并）。</p>
+
+  <h3>6.3 为什么只取严格同义簇</h3>
+  <div class="callout blue">
+    词林用三种标记区分关系：<code>=</code> 同义、<code>#</code> 同类（如"货主/船主/车主"）、<code>@</code> 相关。我们只合并 <code>=</code>。原因是代价不对称：<b>误合并</b>会把两份不同答案塞进同一簇，用户问 A 拿到只讲 B 的答案；<b>漏合并</b>只是多了一个重复簇，用户仍能自己搜到。宁可漏，不可错。
+  </div>
+
+  <h3>6.4 这一层的边界（必须承认）</h3>
+  <ul>
+    <li><b>同义 ≠ 近义不同。</b>词林能表达"等价"，表达不了"王子和国王都属王室但不等价"。后者需要概念层级（上下位关系），是完全不同的数据结构。</li>
+    <li><b>多义词会把多个译名一起拉进来。</b><code>queen</code> 反查出"女王/王后/娘娘"，对方提到任一个都算同类。教育场景基本正确，但若要"同一义项"而非"同一词"，必须加义项消歧。</li>
+    <li><b>同义词库仍需维护。</b>换了词林只是把"穷举中英词对"降级成"维护中文同义词"，规模小很多，性质没变。</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>LLM 到底怎么判断</h2>
+
+  <p class="lead">LLM 的做法和我们的三层显式链路本质上不同：它把"翻译 → 词典 → 同义归一"压缩成一步隐式对齐，再用推理直接输出结论。理解这一点，才能判断它该放在哪。</p>
+
+  <h3>7.1 表征层：跨语言对齐是训练副产物</h3>
+  <p>LLM 的预训练语料天然混合多语言，语义相同的表达会在语料共现统计中被推到相近位置。所以 <code>weird</code> 与"诡异"在模型内部是相邻的，而 <code>weird</code> 与"发"几乎无关——我们的 <code>opus-mt</code> 却会输出"发"。代码里没有任何"翻译模块"，这是训练的结果。</p>
+  <p>这也是它相对向量模型的关键优势：向量模型对齐的是"距离"，LLM 对齐的是"用法与关系"。<code>prince</code> 与"国王"在向量空间里很近（都是王室），但在语言模型的用法分布里是明确不同的两个词。</p>
+
+  <h3>7.2 判定层：四步内部推理</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 900 168" role="img" aria-label="LLM 判定的四个内部步骤：抽取实体、概念对齐、关系判定、输出决策">
+      <defs>
+        <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#9aa6b4"/>
+        </marker>
+      </defs>
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <rect x="12" y="40" width="196" height="76" rx="10" fill="#f1ecfb" stroke="#d9cdf3"/>
+        <text x="110" y="64" font-size="12.5" font-weight="600" fill="#4c2f92" text-anchor="middle">① 抽核心实体</text>
+        <text x="110" y="83" font-size="11" fill="#4b5566" text-anchor="middle">要教的是哪个词</text>
+        <text x="110" y="100" font-size="11" fill="#7b8595" text-anchor="middle">weird / 诡异</text>
+
+        <rect x="234" y="40" width="196" height="76" rx="10" fill="#f1ecfb" stroke="#d9cdf3"/>
+        <text x="332" y="64" font-size="12.5" font-weight="600" fill="#4c2f92" text-anchor="middle">② 概念对齐</text>
+        <text x="332" y="83" font-size="11" fill="#4b5566" text-anchor="middle">同一语言 + 同一概念</text>
+        <text x="332" y="100" font-size="11" fill="#7b8595" text-anchor="middle">隐式完成，无需词典</text>
+
+        <rect x="456" y="40" width="196" height="76" rx="10" fill="#fdf3e2" stroke="#f0dcc0"/>
+        <text x="554" y="64" font-size="12.5" font-weight="600" fill="#7a4a0c" text-anchor="middle">③ 关系判定</text>
+        <text x="554" y="83" font-size="11" fill="#4b5566" text-anchor="middle">等价 / 并列 / 相近</text>
+        <text x="554" y="100" font-size="11" fill="#7b8595" text-anchor="middle">这一步最难，也最不稳</text>
+
+        <rect x="678" y="40" width="206" height="76" rx="10" fill="#e8f6ee" stroke="#c3e6d2"/>
+        <text x="781" y="64" font-size="12.5" font-weight="600" fill="#155e38" text-anchor="middle">④ 输出决策</text>
+        <text x="781" y="83" font-size="11" fill="#4b5566" text-anchor="middle">same_cluster</text>
+        <text x="781" y="100" font-size="11" fill="#7b8595" text-anchor="middle">+ 一句理由（事后生成）</text>
+
+        <line x1="210" y1="78" x2="232" y2="78" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar3)"/>
+        <line x1="432" y1="78" x2="454" y2="78" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar3)"/>
+        <line x1="654" y1="78" x2="676" y2="78" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar3)"/>
+
+        <text x="12" y="142" font-size="11.5" fill="#4b5566">与我们显式链路的对应关系：①≈实体抽取，②≈翻译+词林归一，③≈没有对应物（这是我们靠词表硬编码的部分）。</text>
+        <text x="12" y="160" font-size="11.5" fill="#c8362f">③ 是整条链唯一"真正需要理解"的一步，也是小模型最容易用标签模仿糊弄过去的一步。</text>
+      </g>
+    </svg>
+    <div class="cap">图 4　LLM 的四步内部流程：前三步我们能用确定性手段复现，第三步不能</div>
+  </div>
+
+  <h3>7.3 Prompt 的关键只有一句话</h3>
+  <p>把判定目标从"是否相似"换成"答案能否共用"，比调阈值、加规则都有效：</p>
+  <pre>你是问题聚类判定器。判断 Q1 与 Q2 是否属于同一问题簇。
+判据不是文本相似度，而是：回答 Q1 的答案能否直接用于 Q2。
+三类关系必须区分：
+  - 等价：同义改写、中英对照、实例与上位概念 → same_cluster = true
+  - 并列：两个不同的具体对象 → same_cluster = false
+  - 相近但不等价：语义相邻的不同概念 → same_cluster = false
+只输出 JSON：{"same_cluster": true/false, "reason": "不超过20字"}</pre>
+  <p>few-shot 只放三类边界的代表例（同义改写 / 实例与上位 / 并列对象），不逐例调参——否则测出来的是"调参能力"，不是"判断能力"。</p>
+
+  <div class="callout green">
+    <b>LLM 最不可替代的地方：</b>概念层级。词林编码同义，向量编码距离，只有语言模型真正掌握"he/she 是第三人称代词的实例"这类关系。我们的做法是把它写进 <code>CONCEPT_ALIASES</code> 词表——能work，但要人工维护，且遇到词表外的别名就会漏。
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>3B 实测：9/12 与四种失效</h2>
+
+  <p class="lead">我们用同一套 12 个案例（覆盖同义改写、跨语言、中英对照、并列实体、近义不同、模态替换、意图差异、多义词）分别跑本地 3B 量化模型和确定性判定链。结论比分数更值得看。</p>
+
+  <table>
+    <tr><th style="width:44%">案例</th><th style="width:14%">标准答案</th><th style="width:21%">3B 量化模型</th><th>确定性链</th></tr>
+    <tr><td>weird ↔ 诡异（跨语言同义）</td><td>同类</td><td><span class="tag t-red">✗ 判不同</span></td><td><span class="tag t-green">✓ 同类</span></td></tr>
+    <tr><td>happy ↔ 开心（跨语言同义）</td><td>同类</td><td><span class="tag t-red">✗ 判不同</span></td><td><span class="tag t-green">✓ 同类</span></td></tr>
+    <tr><td>prince ↔ 王子（中英对照）</td><td>同类</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>prince ↔ king/queen（并列实体）</td><td>不同</td><td><span class="tag t-red">✗ 判同类</span></td><td><span class="tag t-green">✓ 不同</span></td></tr>
+    <tr><td>princess ↔ 王子（近义不同）</td><td>不同</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>prince ↔ 国王（近义不同）</td><td>不同</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>he/she ↔ 第三人称代词（实例上位）</td><td>同类</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>怕考试 ↔ 考试焦虑（同义改写）</td><td>同类</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>虚拟语气怎么讲 ↔ 练习题（意图差异）</td><td>不同</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-red">✗ 判同类</span></td></tr>
+    <tr><td>weird 生视频 ↔ 生文本（模态替换）</td><td>不同</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>番茄炒蛋 ↔ 西红柿炒鸡蛋（同义改写）</td><td>同类</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><td>bank 是什么意思 ↔ 河岸英文（同词不同义）</td><td>不同</td><td><span class="tag t-green">✓</span></td><td><span class="tag t-green">✓</span></td></tr>
+    <tr><th>准确率 / 单例耗时</th><th>—</th><th>9/12 = 75% · 6.8s</th><th>11/12 = 91.7% · 0.2s</th></tr>
+  </table>
+
+  <div class="callout blue">
+    <b>注意最后一行：</b>两边的错误<b>零重叠</b>。3B 唯一做对的独有项（虚拟语气"讲" vs "练习题"），正好是确定性链唯一的错项；而确定性链做对的三个跨语言/并列案例，3B 全错。这不是巧合，而是两种判据的结构性差异。
+  </div>
+
+  <h3>四种失效模式（这部分比准确率重要）</h3>
+
+  <div class="grid g2">
+    <div class="box red">
+      <h4>① 不学规则，只抄标签</h4>
+      <p>把 few-shot 里原样给过的一对（"用 prince 生成视频" vs "用 king、queen 生成视频"，例子中标准答案是 <code>false</code>）重新喂回去，模型仍输出 <code>true</code>，还编了个事实错误的理由：<b>"prince 是 king/queen 的实例"</b>。</p>
+      <p class="foot">含义：few-shot 教不会它判据，它只是在模仿 JSON 结构和标签词。</p>
+    </div>
+    <div class="box red">
+      <h4>② 语序敏感</h4>
+      <p>同一对问题，英文在前（Q1=weird, Q2=诡异）判"不同"；中文在前（Q1=诡异, Q2=weird）判"同类"。结论因谁写在 A 位而翻转。</p>
+      <p class="foot">含义：这是最危险的失效——结论不可复现，且无法从输出表面看出它错在哪。</p>
+    </div>
+    <div class="box amber">
+      <h4>③ 知识在，组合崩</h4>
+      <p>单独问"weird 的中文意思"→ 正确答"奇怪"；"诡异对应哪个英文词"→ 答"Strange"。但在长句模板里，它正确抽出了两个实体，仍然判定 <code>same_concept = false</code>。</p>
+      <p class="foot">含义：不是知识缺口，是长上下文下的推理脆弱。加"先列实体再判定"的结构化 prompt，能救回部分案例，但救不回全部。</p>
+    </div>
+    <div class="box amber">
+      <h4>④ 理由是事后编的</h4>
+      <p>理由字段与结论高度相关，但真实性不可验证：判错时也能给出流畅、自信的解释（"相近但不等价的不同词"）。</p>
+      <p class="foot">含义：理由只能当提示，不能当审计依据。要审计得看中间产物（实体、对齐结果）。</p>
+    </div>
+  </div>
+
+  <h3>为什么小模型会这样</h3>
+  <p>3B 级别模型在"长模板 + 单点差异"的输入上，注意力容易被模板主导；few-shot 提供的模式它更倾向于复制表层格式（JSON 键、标签词），而不是抽取判据。这不是 prompt 写得不够好——同样的 prompt 在更大模型上表现会明显不同，但在 8GB 内存的机器上，7B 的推理成本（约 2 秒/词）已经不适合交互使用。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>三种范式如何分工</h2>
+
+  <table>
+    <tr><th style="width:18%">维度</th><th style="width:27%">确定性规则<br><span class="foot">词典 / 词林 / 槽位</span></th><th style="width:27%">向量与精排<br><span class="foot">embedding / cross-encoder</span></th><th>LLM</th></tr>
+    <tr><td><b>跨语言</b></td><td>需显式词典或翻译</td><td>天然支持（但只对齐"距离"）</td><td>天然支持，无需翻译</td></tr>
+    <tr><td><b>概念层级</b></td><td>要人工写上下位表</td><td>完全做不到</td><td><b>天然具备</b></td></tr>
+    <tr><td><b>可解释性</b></td><td><b>强</b>：能说明"同属簇 Ed43C01"</td><td>弱：只有一个分数</td><td>中：有理由，但理由可能是事后编的</td></tr>
+    <tr><td><b>延迟 / 成本</b></td><td>微秒级，零成本</td><td>毫秒级，可预计算</td><td>百毫秒至数秒，按调用计费</td></tr>
+    <tr><td><b>稳定性</b></td><td>完全确定</td><td>确定</td><td>有随机性，版本更新会漂移</td></tr>
+    <tr><td><b>归纳偏差</b></td><td>覆盖率有限（词表穷举不完）</td><td>语义相邻的分不开（prince/国王 0.99）</td><td>长尾实体上容易过度合并或不稳定</td></tr>
+    <tr><td><b>适合的位置</b></td><td>一线判定 + 硬否决</td><td>召回与粗排</td><td>灰区裁决建议 / 人工复核辅助</td></tr>
+  </table>
+
+  <p>工业界的标准做法不是"用 LLM 取代前面各层"，而是<b>分层</b>：向量召回 → 确定性规则做硬判 → 只有落在灰区的少数 pair 才调模型。百万级 pair 不可能每次调用大模型；即使调得动，延迟和成本也不允许。</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 900 176" role="img" aria-label="分层裁决架构：确定性层处理大部分流量，只有灰区才交给模型，结论需缓存与抽检">
+      <defs>
+        <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#9aa6b4"/>
+        </marker>
+      </defs>
+      <g font-family="-apple-system,PingFang SC,sans-serif">
+        <rect x="14" y="36" width="180" height="72" rx="9" fill="#e6f4f1" stroke="#bfe3dc"/>
+        <text x="104" y="60" font-size="12.5" font-weight="600" fill="#0c4f47" text-anchor="middle">确定性层</text>
+        <text x="104" y="79" font-size="11" fill="#4b5566" text-anchor="middle">槽位 + 词林 + 词典</text>
+        <text x="104" y="96" font-size="11" fill="#7b8595" text-anchor="middle">≈90% 流量 · 0.2s</text>
+
+        <rect x="226" y="36" width="130" height="72" rx="9" fill="#fbfdfc" stroke="#e3e8ef"/>
+        <text x="291" y="60" font-size="12.5" font-weight="600" fill="#1a2230" text-anchor="middle">有结论？</text>
+        <text x="291" y="79" font-size="11" fill="#4b5566" text-anchor="middle">硬冲突 / 同簇</text>
+        <text x="291" y="96" font-size="11" fill="#7b8595" text-anchor="middle">直接输出</text>
+
+        <rect x="388" y="36" width="196" height="72" rx="9" fill="#fdf3e2" stroke="#f0dcc0"/>
+        <text x="486" y="60" font-size="12.5" font-weight="600" fill="#7a4a0c" text-anchor="middle">灰区（少数）</text>
+        <text x="486" y="79" font-size="11" fill="#4b5566" text-anchor="middle">0.35 – 0.75</text>
+        <text x="486" y="96" font-size="11" fill="#7b8595" text-anchor="middle">或槽位无信号</text>
+
+        <rect x="616" y="36" width="150" height="72" rx="9" fill="#f1ecfb" stroke="#d9cdf3"/>
+        <text x="691" y="60" font-size="12.5" font-weight="600" fill="#4c2f92" text-anchor="middle">模型裁决建议</text>
+        <text x="691" y="79" font-size="11" fill="#4b5566" text-anchor="middle">+ 人工抽检</text>
+        <text x="691" y="96" font-size="11" fill="#7b8595" text-anchor="middle">不直接对外</text>
+
+        <rect x="798" y="36" width="88" height="72" rx="9" fill="#e8f6ee" stroke="#c3e6d2"/>
+        <text x="842" y="64" font-size="12" font-weight="600" fill="#155e38" text-anchor="middle">缓存</text>
+        <text x="842" y="84" font-size="10.5" fill="#4b5566" text-anchor="middle">hash</text>
+
+        <line x1="194" y1="72" x2="224" y2="72" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar4)"/>
+        <line x1="356" y1="72" x2="386" y2="72" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar4)"/>
+        <line x1="584" y1="72" x2="614" y2="72" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar4)"/>
+        <line x1="766" y1="72" x2="796" y2="72" stroke="#9aa6b4" stroke-width="1.4" marker-end="url(#ar4)"/>
+
+        <text x="14" y="140" font-size="11.5" fill="#4b5566">缓存 key 必须包含：两句话 + 模型版本 + prompt 版本。任一项变了就要重新判，否则版本升级后结论会错得莫名其妙。</text>
+        <text x="14" y="160" font-size="11.5" fill="#c8362f">不要让模型直接对外输出：它的错误不可复现，用户会把它当成系统 bug，而你就无法复现和修复。</text>
+      </g>
+    </svg>
+    <div class="cap">图 5　分层裁决：确定性优先，模型只处理灰区，结果必须缓存并抽检</div>
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>落地建议与边界</h2>
+
+  <h3>九条可执行建议</h3>
+  <ol>
+    <li><b>先把判据写死</b>：一句话——"回答 A 的答案能否直接给 B 用"。所有规则、prompt、标注指南都围绕它，不要在"相似度"和"等价"之间来回摇摆。</li>
+    <li><b>槽位校验不可省</b>：模态与意图做硬否决，实体按意图分级。纯分数判定一定会把同模板换词判成同类。</li>
+    <li><b>实体对齐做成可插拔链</b>：别名 → 词典 → 同义库 → 翻译兜底。每层输出可打印，便于人工审核。</li>
+    <li><b>只合并严格同义</b>：同类、相关关系不要合并。误合并的代价远大于漏合并。</li>
+    <li><b>阈值必须校准</b>：用目标域的 300–500 对标注数据画 PR 曲线 + isotonic 校准，不要照搬别的场景的数字。</li>
+    <li><b>保留灰区</b>：不确定就不自动决策。灰区比例本身就是系统健康度的指标。</li>
+    <li><b>LLM 只做建议</b>：至少在 7B 以下，让它出"参考意见 + 理由"，由规则或人拍板。并要求双向交叉验证（A/B 交换各跑一次）。</li>
+    <li><b>答案按实体挂载</b>：这是产品层的根治办法——同一簇内答案按实体分区，而不是整簇共用。这样即使归类略宽，用户也不会拿到只讲别的词的答案。</li>
+    <li><b>把失效案例做成回归集</b>：每踩一个坑就加一条带标准答案的用例。我们这次的 12 例全部来自真实踩坑，比通用评测集有用得多。</li>
+  </ol>
+
+  <h3>三个必须承认的边界</h3>
+  <div class="grid g3">
+    <div class="box amber">
+      <h4>同义 ≠ 近义不同</h4>
+      <p>词林解决前者，"王子 vs 国王"这类需要上下位概念结构。当前用"generate 意图硬冲突"粗略兜住，是权宜之计，不是解法。</p>
+    </div>
+    <div class="box amber">
+      <h4>词表永远不够</h4>
+      <p>概念别名、同义词、停用词都要人工维护。换词林只是降低了规模，没有消除这层维护成本。</p>
+    </div>
+    <div class="box red">
+      <h4>小模型不可靠</h4>
+      <p>3B 的错误不稳定且不可复现。它适合做辅助，不适合做裁决；要做裁决需 7B 以上并在目标域重新校准。</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    如果只能记住一句话：<b>判定"两个问题是不是同一个"，本质是判定"两份答案能不能互换"，而不是判定"两句话像不像"。</b>所有规则、词表、模型、阈值，都只是这句话的不同实现手段。
+  </div>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>附录：环境、踩坑与文件</h2>
+
+  <h3>实验环境</h3>
+  <table>
+    <tr><th style="width:24%">项</th><th>配置</th></tr>
+    <tr><td>机器</td><td>Intel i5（4 逻辑核）· 8GB 内存 · macOS 12.7.6</td></tr>
+    <tr><td>Python</td><td>3.12（3.13 无 torch wheel，不可用）</td></tr>
+    <tr><td>框架</td><td>torch 2.2.2（Intel Mac 上限）· numpy 1.26.4（必须 &lt;2）</td></tr>
+    <tr><td>推理引擎</td><td>llama-cpp-python 0.3.38（本地源码编译，14m40s）</td></tr>
+    <tr><td>模型</td><td>bge-reranker-base · multilingual-e5-small · opus-mt-en-zh · Qwen2.5-3B-Instruct Q4_K_M</td></tr>
+    <tr><td>词表数据</td><td>同义词词林（45366 词 / 9988 簇）· CC-CEDICT（26019 键 / 75507 译名）</td></tr>
+  </table>
+
+  <h3>踩过的坑（按代价排序）</h3>
+  <table>
+    <tr><th style="width:30%">坑</th><th>表现与解法</th></tr>
+    <tr><td><code>pip install --no-binary :all:</code></td><td>会把<b>所有依赖</b>（包括 numpy）拉去源码编译，17 分钟无进展，且可能破坏已钉住的 numpy&lt;2。<b>正确写法是包级</b> <code>--no-binary llama-cpp-python</code>。</td></tr>
+    <tr><td>sentencepiece 无 wheel</td><td>源码编译失败；改用 <code>--only-binary=:all:</code> 装预编译 wheel 解决。</td></tr>
+    <tr><td>HF 直连 502</td><td>改用 <code>HF_ENDPOINT=https://hf-mirror.com</code>。</td></tr>
+    <tr><td>单词级 MT 幻觉</td><td>weird→"发"、eerie→"尔里"。改用词典反查，MT 只做兜底并强制质检（非纯汉字 / 长度&lt;2 直接丢弃）。</td></tr>
+    <tr><td>实体抽取混入泛词</td><td>"单词/意思/学习/区分/英文"这类句式词被当成实体，导致两边"共享"泛词而掩埋真实差异。需维护停用词表。</td></tr>
+    <tr><td>冲突高亮从不生效</td><td>前端用的 key 是 <code>entities</code>（复数），后端返回 <code>entity</code>（单数），单复数不匹配导致高亮逻辑静默失效。这类 bug 不报错，只影响可读性。</td></tr>
+    <tr><td>后台进程被回收</td><td>用 <code>cmd &amp;</code> 起的服务会随命令结束被终止，需用工具的后台任务机制常驻。</td></tr>
+  </table>
+
+  <h3>实验与代码产物</h3>
+  <table>
+    <tr><th style="width:36%">文件</th><th>用途</th></tr>
+    <tr><td><code>slot_extract.py</code></td><td>槽位抽取与对比、实体对齐链（别名/词典/词林/MT）、对齐轨迹输出</td></tr>
+    <tr><td><code>cilin_syn.py</code></td><td>同义词词林解析与查询（只取严格同义簇）</td></tr>
+    <tr><td><code>cedict_gloss.py</code></td><td>CC-CEDICT 英中反查索引（单实词释义精度控制）</td></tr>
+    <tr><td><code>web_app.py</code> + <code>judge.html</code></td><td>判定实验台（8851 端口）：判定链 + 对齐明细 + 3B 参考意见</td></tr>
+    <tr><td><code>bench_llm.py</code></td><td>12 例 × 3B 模型评测，含逐例输出与耗时</td></tr>
+    <tr><td><code>bench_pipeline.py</code></td><td>同套 12 例 × 确定性链对照</td></tr>
+    <tr><td><code>diag_llm.py</code></td><td>四组诊断探针：few-shot 复现 / 词义问答 / 语序交换 / 结构化 prompt</td></tr>
+    <tr><td><code>probe_models.py</code> / <code>probe_wordlevel.py</code> / <code>probe_translate.py</code></td><td>模型区分度与翻译对齐的验证脚本</td></tr>
+  </table>
+
+  <h3>延伸参考</h3>
+  <ul>
+    <li>参考视频：IBM Technology，《Text Classification: AI Techniques and Real-World Applications》，2024-10-15。<br>
+      <a href="https://www.youtube.com/watch?v=hHiPs_wICsE">https://www.youtube.com/watch?v=hHiPs_wICsE</a><br>
+      <span class="foot">第 03 章的对齐基于该视频的结构化要点整理稿（含 topic/intent 切分、四阶段流程、五类挑战），非逐字稿；"原话要点"列均为意译。</span></li>
+    <li>同义词词林（哈工大扩展版）：注意授权为<b>非商业研究用途</b>，商用需另行确认。</li>
+    <li>CC-CEDICT：CC BY-SA 授权的中英词典，可商用但需署名与同协议分发。</li>
+    <li>相关学术方向：Semantic Textual Similarity、Duplicate Question Detection、Correlation Clustering、Open Intent Discovery、cQA 答案复用。<br>
+      <span class="foot">其中 Correlation Clustering 与 Open Intent Discovery 正是视频（封闭集分类）未覆盖的那一支。</span></li>
+  </ul>
+
+  <p class="foot" style="margin-top:24px">本报告数据均来自本地实测（2026-12-09 至 2026-12-10），案例集来自真实踩坑，非公开基准。所有数字可在上述脚本中复现。</p>
+</section>
+
+</div>
+</body>
+</html>

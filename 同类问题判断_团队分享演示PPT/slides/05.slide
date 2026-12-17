@@ -1,0 +1,40 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>02</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>判据</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>三件经常被混为一谈的事</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  {/* 表头 */}
+  <Box style={{ position: 'absolute', left: 60, top: 190, width: 1160, flexDirection: 'row', paddingBottom: 10, borderBottom: '1px solid #C9DCF5' }}>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, fontWeight: 'bold', color: '#5A6B86', width: 300 }}>任务</Text>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, fontWeight: 'bold', color: '#5A6B86', width: 360 }}>输入 → 输出</Text>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, fontWeight: 'bold', color: '#5A6B86', width: 500 }}>判错了会怎样</Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, top: 240, width: 1160, flexDirection: 'column' }}>
+    {[
+      { name: '意图分类', io: '一条问题 → 一个标签', fail: '用户重说一遍即可', tag: '可逆', color: '#1E8449', bg: '#E8F6EE' },
+      { name: '同类判断', io: '两条问题 → 一个关系', fail: '两份答案挂到同一簇', tag: '半可逆', color: '#A86A12', bg: '#FDF3E2' },
+      { name: '答案共用决策', io: '一个簇 → 能否合并', fail: '问 A 的人永远拿到只讲 B 的答案', tag: '不可逆', color: '#C0392B', bg: '#FDECEA' },
+    ].map((r, i) => (
+      <Animation animType="fadeIn" duration={520} startType={i === 0 ? 'click' : 'afterPrevious'}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', width: 1160, paddingTop: 22, paddingBottom: 22, borderBottom: '1px solid #E6EAF2' }}>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 24, fontWeight: 'bold', color: '#12377F', width: 300 }}>{r.name}</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 18, color: '#4B5566', width: 360 }}>{r.io}</Text>
+          <Box style={{ width: 500, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Text style={{ fontFamily: '思源黑体', fontSize: 18, color: '#4B5566' }}>{r.fail}</Text>
+            <Box style={{ background: r.bg, borderRadius: 6, paddingLeft: 9, paddingRight: 9, paddingTop: 3, paddingBottom: 3 }}>
+              <Text style={{ fontFamily: '思源黑体', fontSize: 14, fontWeight: 'bold', color: r.color }}>{r.tag}</Text>
+            </Box>
+          </Box>
+        </Box>
+      </Animation>
+    ))}
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 05</Text>
+</Slide>

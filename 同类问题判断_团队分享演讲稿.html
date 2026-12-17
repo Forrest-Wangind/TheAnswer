@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>团队分享演讲稿 · 把"同一个问题"找出来</title>
+<style>
+  :root{
+    --ink:#1a2230; --ink-soft:#4b5566; --muted:#7b8595; --line:#e3e8ef;
+    --bg:#f6f8fb; --card:#ffffff; --accent:#137a6b; --accent-soft:#e6f4f1;
+    --red:#c8362f; --red-soft:#fdecea; --green:#1f8a52; --green-soft:#e8f6ee;
+    --amber:#a86a12; --amber-soft:#fdf3e2; --violet:#6b46c1; --violet-soft:#f1ecfb;
+    --code-bg:#1e2733; --code-ink:#e6edf3;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+    font-size:15px;line-height:1.85;}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 40px 80px;}
+
+  /* header */
+  .cover{background:linear-gradient(135deg,#137a6b,#0c4f47);color:#fff;border-radius:16px;
+    padding:36px 40px;margin-bottom:22px;}
+  .cover .kicker{font-size:11px;letter-spacing:2px;opacity:.8;text-transform:uppercase;}
+  .cover h1{font-size:27px;margin:10px 0 6px;line-height:1.35;}
+  .cover p{opacity:.92;margin:3px 0;font-size:13.5px;}
+  .cover .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px;}
+  .cover .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:4px 11px;border-radius:16px;font-size:12px;}
+
+  .howto{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin-bottom:22px;font-size:13px;color:var(--ink-soft);}
+  .howto b{color:var(--accent);}
+  .howto .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;}
+  .howto .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+
+  /* timeline */
+  .tl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:26px;}
+  .tl h3{margin:0 0 12px;font-size:14px;color:var(--muted);}
+  .tl table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tl th,.tl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;}
+  .tl th{color:var(--muted);font-weight:600;}
+  .tl td:last-child,.tl th:last-child{text-align:right;color:var(--accent);font-variant-numeric:tabular-nums;}
+
+  /* segment */
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:24px 28px;margin-bottom:18px;}
+  .seg-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--accent-soft);
+    padding-bottom:12px;margin-bottom:18px;}
+  .seg-head .no{font-size:13px;font-weight:700;color:#fff;background:var(--accent);
+    border-radius:7px;padding:3px 9px;white-space:nowrap;}
+  .seg-head h2{font-size:18px;margin:0;flex:1;}
+  .seg-head .time{font-size:12px;color:var(--accent);border:1px solid #bfe3dc;background:var(--accent-soft);
+    border-radius:14px;padding:2px 10px;white-space:nowrap;}
+
+  .cue{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;
+    padding:10px 16px;margin:0 0 16px;font-size:12.5px;color:#7a4a0c;}
+  .cue b{color:#7a4a0c;}
+
+  .speech{border-left:3px solid var(--accent);background:#fafcfb;border-radius:0 8px 8px 0;
+    padding:12px 18px;margin:12px 0;font-size:16px;line-height:1.95;color:var(--ink);}
+  .speech p{margin:9px 0;}
+
+  .golden{background:linear-gradient(135deg,#f1ecfb,#e6f4f1);border:1px solid #d9cdf3;
+    border-left:5px solid var(--violet);border-radius:10px;padding:16px 22px;margin:16px 0;
+    font-size:18px;font-weight:600;line-height:1.7;color:#3d2a6b;}
+  .golden .lbl{display:block;font-size:11px;font-weight:600;color:var(--violet);letter-spacing:1px;margin-bottom:6px;}
+
+  .data{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+  .data .d{background:#fafcfb;border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-width:120px;}
+  .data .d .lab{font-size:11px;color:var(--muted);}
+  .data .d .val{font-size:19px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .data .d .sub{font-size:10.5px;color:var(--muted);}
+
+  .qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;}
+  .qa h3{margin:0 0 6px;font-size:17px;}
+  .qa .q{border-top:1px solid var(--line);padding:14px 0 4px;}
+  .qa .q:first-of-type{border-top:none;}
+  .qa .qq{font-weight:600;color:var(--ink);font-size:14px;}
+  .qa .aa{color:var(--ink-soft);font-size:13.5px;margin-top:4px;}
+  .qa .aa b{color:var(--accent);}
+
+  .foot{font-size:11px;color:var(--muted);text-align:center;margin-top:24px;}
+
+  @media(max-width:640px){.wrap{padding:16px;}section,.qa{padding:18px 18px;}.cover h1{font-size:22px;}}
+  @media print{
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .wrap{max-width:100%;padding:0;}
+    section,.qa,.cover,.howto,.tl{break-inside:avoid;page-break-inside:avoid;}
+    @page{size:A4;margin:14mm 13mm;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <div class="kicker">Team Talk · Speaker Script</div>
+  <h1>把"同一个问题"找出来<br>意图分类、同类判断与 LLM 判法</h1>
+  <p>团队内分享演讲稿 · 依据 2026-12-10 分享报告改写，可直接照读</p>
+  <div class="meta">
+    <span>正文约 22 分钟 + Q&amp;A 5–8 分钟</span>
+    <span>听众：技术 + 产品</span>
+    <span>确定性链 11/12 · 0.2s</span>
+    <span>3B 量化模型 9/12 · 6.8s</span>
+  </div>
+</div>
+
+<div class="howto">
+  <b>怎么用这份稿：</b>灰色左框是"照着说的话"，可直接朗读；黄色框是给你自己的舞台提示（停顿、翻页、强调）；紫色大字是要投到大屏的金句；数据卡片念到时指一下即可。
+  <div class="legend">
+    <span><i style="background:#137a6b"></i>讲述词（照读）</span>
+    <span><i style="background:#a86a12"></i>讲者提示</span>
+    <span><i style="background:#6b46c1"></i>金句（上大屏）</span>
+    <span><i style="background:#137a6b"></i>数据（指读）</span>
+  </div>
+</div>
+
+<div class="tl">
+  <h3>时间轴</h3>
+  <table>
+    <tr><th>环节</th><th>要点</th><th>时长</th></tr>
+    <tr><td>① 开场钩子</td><td>两个"长得一样"的问题，抛给全场</td><td>2 min</td></tr>
+    <tr><td>② 立判据</td><td>一句话结论 + 五条带走</td><td>1 min</td></tr>
+    <tr><td>③ 概念澄清</td><td>三件被混为一谈的事、代价不对称</td><td>3 min</td></tr>
+    <tr><td>④ 实验证据</td><td>0.06 区分度、跨域 AUC 0.469</td><td>3 min</td></tr>
+    <tr><td>⑤ 方案主体</td><td>五层漏斗、槽位校验、阈值校准</td><td>4 min</td></tr>
+    <tr><td>⑥ 实体对齐</td><td>词典优先、词林归一、三层边界</td><td>3 min</td></tr>
+    <tr><td>⑦ LLM 实测</td><td>9/12 vs 11/12、四种失效</td><td>4 min</td></tr>
+    <tr><td>⑧ 收尾</td><td>金句带走 + 落地建议 + 边界</td><td>2 min</td></tr>
+    <tr><td>⑨ Q&amp;A</td><td>八问预案（见文末）</td><td>5–8 min</td></tr>
+  </table>
+</div>
+
+<!-- 1 -->
+<section>
+  <div class="seg-head"><span class="no">01</span><h2>开场：两个"长得一样"的问题</h2><span class="time">2 min</span></div>
+  <div class="cue"><b>提示：</b>先别放标题页。直接口头抛问题，停两秒，环视全场，让所有人真的想一下再揭晓。</div>
+  <div class="speech">
+    <p>先给大家看两个问题。第一个：<b>"用 prince 生成一个英语教学视频"</b>。第二个：<b>"用 king 和 queen 生成一个英语教学视频"</b>。大家想三秒钟——这两个问题，是不是同一个问题？</p>
+    <p>（停顿）</p>
+    <p>如果你拿任何一个语义相似度模型去算，它们几乎一模一样：句式相同、意图相同、连模板都相同，分数会接近 1。但我的答案是：<b>它们必须是两个不同的问题，答案不能共用。</b>因为第一个视频讲的是 prince，第二个讲的是 king 和 queen。你把第一个的答案交给第二个用户，他拿到的是错的。</p>
+    <p>这就是今天分享的核心：判断两个问题是不是同一个，真正要问的不是"这两句话像不像"，而是——<b>回答 A 的答案，能不能直接给 B 用。</b>这一个问题，决定了我们后面所有的设计。</p>
+  </div>
+  <div class="cue"><b>提示：</b>此时再切出标题页，一句话带过："我今天就讲这一件事，怎么把它工程化。"</div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="seg-head"><span class="no">02</span><h2>立判据：先给结论</h2><span class="time">1 min</span></div>
+  <div class="cue"><b>提示：</b>结论先行。这一页不要展开，报告里都有，这里只让听众记住"有五条"。</div>
+  <div class="speech">
+    <p>先把结论摆出来，后面逐条展开。我们做了大约两天的本地实测，得到五条结论：</p>
+    <p><b>一，</b>先把三件事分开——意图分类、同类判断、答案共用决策，混着做一定翻车。<b>二，</b>判据换成"答案能否共用"之后，之前所有纠结的案例一次性都能解释清楚。<b>三，</b>整句相似度会被模板淹没，几乎没有分辨力。<b>四，</b>跨语言实体必须先统一语言再比对，但翻译只是第一步。<b>五，也是最重要的——大模型不是替代品，是补位者。</b></p>
+  </div>
+  <div class="golden"><span class="lbl">今天唯一要记住的一句话</span>判定"两个问题是不是同一个"，本质是判定"两份答案能不能互换"，而不是"两句话像不像"。</div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="seg-head"><span class="no">03</span><h2>概念澄清：三件被混为一谈的事</h2><span class="time">3 min</span></div>
+  <div class="cue"><b>提示：</b>翻到报告的三列表格。用手指着三列念，重点讲最后一列的"失效方式"。</div>
+  <div class="speech">
+    <p>第一件事，快速把概念分清。<b>意图分类</b>，是给一条问题打一个标签——封闭集，标签事先定好。<b>同类判断</b>，是拿两条问题比，看是不是指向同一个需求——开放集，类别随数据长出来。<b>答案共用决策</b>，是再进一步问：这两份答案到底能不能合并。</p>
+    <p>关键区别不在定义，在<b>失效方式</b>。意图分类错了，用户可以重说一遍，是可逆的。但我们做的是"合并"：一旦判错，两份答案挂到同一个簇，从此问 A 的人一直拿到只讲 B 的答案——而且<b>没有人会来报错</b>，因为用户以为系统本来就是这样。</p>
+    <p>所以这里有个非常重要的取舍：<b>宁可漏合并，不可误合并。</b>漏了，用户多问一次；错了，答案永久错配。这个代价差，决定了我们后面所有指标都要把 precision 放在 recall 前面——也决定了"保留灰区、交人工确认"不是保守，而是这个代价结构下的最优解。</p>
+  </div>
+  <div class="cue"><b>提示：</b>这里可以补一句给产品同学："这就是我们为什么不敢用'准确率'这一个数字汇报。"</div>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="seg-head"><span class="no">04</span><h2>实验证据：为什么"像不像"不靠谱</h2><span class="time">3 min</span></div>
+  <div class="cue"><b>提示：</b>翻到实验一表格。念到两个刺眼数字时放慢、加重。</div>
+  <div class="speech">
+    <p>第二个结论：'像不像'是个坏判据，而且有实测证据。</p>
+    <p>我们做了个实验。句子模板完全一样——"使用 X 生成一段英文视频，便于孩子学习这个单词"，只有 X 不同。X 取同义词对，比如 happy 和开心；也取异义词对，比如 happy 和生气。看模型能不能分出来。</p>
+  </div>
+  <div class="data">
+    <div class="d"><div class="lab">整句区分度（同义−异义）</div><div class="val">0.06</div><div class="sub">近乎没有分辨力</div></div>
+    <div class="d"><div class="lab">prince vs 国王（整句）</div><div class="val">0.9986</div><div class="sub">异义词却最接近</div></div>
+    <div class="d"><div class="lab">happy vs 生气（整句）</div><div class="val">0.9637</div><div class="sub">模型在看模板</div></div>
+    <div class="d"><div class="lab">词级区分度</div><div class="val">0.62</div><div class="sub">只喂两个词就行</div></div>
+  </div>
+  <div class="speech">
+    <p>bge-reranker 在整句上，同义对和异义对的均分只差 <b>0.06</b>，等于没在分辨。最刺眼的一组：<b>prince 对"国王"拿到 0.9986，happy 对"生气"拿到 0.9637</b>。模型根本没在看词义，它只是在判断"这两句话是不是同一个模板"。</p>
+    <p>那换 embedding 模型呢？更差，整句区分度只有 0.009。这不是模型质量问题——两个词嵌在几乎一模一样的长句里，句子表征被模板主导，词的差异被平均掉了。有意思的是，把模板砍掉、只喂两个词，区分度立刻从 0.06 跳到 <b>0.62</b>。问题不在模型，在我们怎么建模。</p>
+    <p>第二个实验更值得警惕。一个在 LCQMC 数据集上微调的模型，同域 AUC 0.948，看着很好；换到我们的教育场景，掉到 <b>0.469——低于随机</b>。原因是正例的字面重叠度：我们是 0.296，LCQMC 是 0.734。模型学到的是"字面重叠"这个捷径，换个域，捷径就断了。</p>
+  </div>
+  <div class="golden"><span class="lbl">可迁移的一条经验</span>在 A 数据集上微调的相似度模型，别直接搬到 B 场景。先算两个域正例的字面重叠度——差得远，AUC 就会掉得远。</div>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="seg-head"><span class="no">05</span><h2>方案主体：五层漏斗与槽位校验</h2><span class="time">4 min</span></div>
+  <div class="cue"><b>提示：</b>翻到五层漏斗图（图 2），从左到右指着讲。第四层是分水岭，要停一下。</div>
+  <div class="speech">
+    <p>第三个结论，也是方案主体：我们不用一个模型分数做决定，而是拆成<b>五层漏斗</b>。越靠前越便宜、越确定；越靠后越贵、越模糊。</p>
+    <p>第一层字面归一，去标点、全半角、同义簇键，微秒级。第二层混合召回，BM25 加向量，把候选捞出来。这两层负责"别漏"，要高召回。第三层精排打分，cross-encoder 出一个分数，再校准成概率。第四层——这是分水岭——<b>槽位校验</b>。第五层，双阈值加灰区，人工确认。</p>
+    <p>重点讲第四层。精排模型只看"两句话整体有多像"，它分不清"在做什么"和"作用于什么"。所以我们把一条问题拆成三个槽位：<b>输出模态、意图动作、核心实体</b>。模态和意图冲突，直接一票否决；实体要按意图分级——在"生成"意图下，实体就是内容本体，冲突是硬冲突；在"讲解、查问"意图下，实体多为举例，只作软信号、降级为人工确认。</p>
+    <p>这里有个反直觉的设计：<b>槽位冲突必须能否决模型的高分。</b>实测里 prince 对 king、queen 的校准概率是 0.737，只看分数会判同类，但这是错的。规则的一票否决不是打补丁，它就是判据本身——句子像，不等于答案能共用。</p>
+    <p>第五层的阈值也不是拍脑袋的。0.88、0.72 这种数字直接照搬会立刻失效。正确做法三步：用目标域 300 到 500 对标注数据画 PR 曲线定工作点；用 isotonic 回归把分数校准成"0.7 真的意味着大约七成是同类"；然后留出灰区——大于等于 0.75 判同类，小于等于 0.35 判不同类，中间不自动决策。</p>
+  </div>
+  <div class="cue"><b>提示：</b>如果时间紧，第五层阈值三句话可以压成一句："阈值要用目标域数据校准，并且必须留灰区。"</div>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="seg-head"><span class="no">06</span><h2>实体对齐：翻译必需，但远不够</h2><span class="time">3 min</span></div>
+  <div class="cue"><b>提示：</b>翻到实体对齐链图（图 3）。重点讲"为什么词典在翻译前面"。</div>
+  <div class="speech">
+    <p>第四个结论：实体是判定的核心，而实体会跨语言、跨表述。我们的链路是三步——<b>先统一语言，再统一表述，最后精确比对</b>。注意，这三步没有任何一步依赖向量相似度。</p>
+    <p>第一步，别名和词典反查。这里有个坑：我们一开始用机器翻译把单词翻成中文，结果 <b>weird 翻成了"发"</b>，五个 beam 候选全是"发、发性、发型、发病"，救都救不回来。单词级翻译的失效率是 3/18——这不是调参问题，是任务不匹配：句子级翻译模型看到孤立单词，会"填空式"输出。</p>
+    <p>所以正确顺序是：<b>词典反查优先，同义词库其次，神经翻译只做兜底，而且必须加质检。</b>用 CC-CEDICT，只认那种"释义里恰好只有一个实词"的条目，prince 就是王子、king 就是国王，干净利落，而且可解释。</p>
+    <p>第二步同义归一，用哈工大的同义词词林，四万五千词、九千多个严格同义簇。关键是我们<b>只合并"严格同义"这一种关系</b>，"同类"和"相关"一律不合并——因为误合并的代价远大于漏合并。这样 weird 翻成"古怪"，"古怪"和"诡异"同属一个簇，精确比对就命中了。</p>
+    <p>但这一层有边界，我也想坦诚：词林能表达"等价"，表达不了"王子和国王都属王室、但不等价"，那是上下位概念结构，是另一回事。多义词也会把多个译名一起拉进来。词表永远要维护——换词林只是把规模降下来了，性质没变。</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="seg-head"><span class="no">07</span><h2>LLM 到底行不行：9/12 与四种失效</h2><span class="time">4 min</span></div>
+  <div class="cue"><b>提示：</b>全场高潮。先翻对比表，再翻四种失效。慢一点，让数字自己说话。</div>
+  <div class="speech">
+    <p>第五个结论，也是大家可能最关心的：LLM 到底能不能做这个判断？我们的答案是——<b>能理解，但不适合做裁决。</b></p>
+    <p>我们用同一套 12 个案例，覆盖同义改写、跨语言、中英对照、并列实体、近义不同、模态替换、意图差异和多义词，分别跑本地 3B 量化模型和我们的确定性链：</p>
+  </div>
+  <div class="data">
+    <div class="d"><div class="lab">3B 量化模型</div><div class="val">9/12</div><div class="sub">75% · 6.8 秒/例</div></div>
+    <div class="d"><div class="lab">确定性链</div><div class="val">11/12</div><div class="sub">91.7% · 0.2 秒/例</div></div>
+  </div>
+  <div class="speech">
+    <p>但比分数更值得注意的是两件事。<b>第一，两边的错误零重叠。</b>3B 唯一做对的那个案例——"虚拟语气怎么讲"对"虚拟语气练习题"——正好是确定性链唯一做错的；而确定性链做对的三个跨语言和并列案例，3B 全错。这不是巧合，是两种判据的结构性差异。</p>
+    <p><b>第二，3B 的失效方式，比准确率更值得看。</b>我总结成四种：</p>
+    <p><b>一，不学规则，只抄标签。</b>我们把 few-shot 里原样给过的一对重新喂回去，它还是判错，还编了个事实错误的理由，说"prince 是 king/queen 的实例"。<b>二，语序敏感。</b>同一对问题，英文在前判"不同"，中文在前判"同类"——结论因谁写在 A 位而翻转，这是最危险的，因为它不可复现，你从输出表面看不出它错在哪。<b>三，知识在、组合崩。</b>单独问它 weird 什么意思，它答对了；放进长句里，它抽取出了两个实体，还是判错。<b>四，理由是事后编的。</b>判错的时候它也能给出流畅自信的解释，所以理由只能当提示，不能当审计依据。</p>
+    <p>所以定位很清楚：<b>确定性层处理大约九成流量，微秒级、可解释、完全确定；只有落在灰区的少数情况，才让模型出个参考意见，而且不直接对外，要加人工抽检和缓存。</b>百万级的 pair 不可能每次调大模型，就算调得动，延迟和成本也不允许。把 LLM 当唯一裁决者，准确率反而更低，而且错误不可复现——你连复现和修复都做不到。</p>
+  </div>
+  <div class="golden"><span class="lbl">这一段的落点</span>LLM 是补位者，不是替代者。让它出建议，由规则或人拍板。</div>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="seg-head"><span class="no">08</span><h2>收尾：一句话带走</h2><span class="time">2 min</span></div>
+  <div class="cue"><b>提示：</b>切到大屏金句，念完停两秒再往下。最后落在"产品层根治办法"上，给产品同学一个明确抓手。</div>
+  <div class="speech">
+    <p>最后，如果今天只记住一句话——</p>
+  </div>
+  <div class="golden"><span class="lbl">带走这一句</span>判定"两个问题是不是同一个"，本质是判定"两份答案能不能互换"，而不是"两句话像不像"。</div>
+  <div class="speech">
+    <p>所有规则、词表、模型、阈值，都只是这句话的不同实现。围绕它我留了九条落地建议，其中我认为最容易被忽略、但最有效的一条是：<b>答案按实体挂载。</b>同一簇内答案按实体分区，而不是整簇共用——这样即使归类略宽，用户也不会拿到只讲别的词的答案。这是产品层的根治办法。</p>
+    <p>同时坦诚三个边界：<b>同义不等于近义不同，词表永远不够，小模型不可靠。</b>这三个我们都没有完美解法，只能工程上兜住。我今天就讲到这里，谢谢大家。</p>
+  </div>
+</section>
+
+<!-- Q&A -->
+<div class="qa">
+  <h3>Q&amp;A 预案</h3>
+  <div class="cue"><b>提示：</b>不用主动念，备着。被问到时照着要点答即可。</div>
+
+  <div class="q"><div class="qq">Q1：为什么不直接用一个大模型端到端判断？</div>
+    <div class="aa">三句话：<b>不可复现</b>（同输入输出会翻转）、<b>成本与延迟</b>（百万级 pair 调不动）、<b>准确率更低</b>（9/12 对 11/12）。当唯一裁决者，三项全输。</div></div>
+
+  <div class="q"><div class="qq">Q2：换更大的模型（7B 以上）是不是就好了？</div>
+    <div class="aa">概念层级确实是它的强项，会改善"实例 ↔ 上位概念"这类判断。但代价是：8GB 机器推理太慢不适合交互；而且<b>仍需在目标域重新校准</b>。它是补位的加强，不是免校准的银弹。</div></div>
+
+  <div class="q"><div class="qq">Q3：词表要人工维护，会不会是无底洞？</div>
+    <div class="aa">是成本，但换词林把规模从"穷举中英词对"降成"维护中文同义词"，小一个量级。真正的根治在<b>答案按实体挂载</b>——归类略宽也不影响用户体验，等于给词表不完备兜了底。</div></div>
+
+  <div class="q"><div class="qq">Q4：既然相似度不行，为什么召回层还用向量？</div>
+    <div class="aa">分工不同。向量负责<b>高召回</b>（别漏），粗排即可；判定交给后面的槽位和规则。把它放在判定层会出错，放在召回层是合适的。</div></div>
+
+  <div class="q"><div class="qq">Q5：日语、其他语言支持吗？</div>
+    <div class="aa">链路本身语言无关——词典反查、同义归一、翻译兜底三步通用。但需要对应语言的词典和同义词库，这是一次性数据成本。日文要额外注意汉字"假朋友"（如"勉強"是学习，不是勉强）。</div></div>
+
+  <div class="q"><div class="qq">Q6：阈值 0.75 / 0.35 是怎么来的，能直接用吗？</div>
+    <div class="aa">不能照搬。这是示例工作点。正确做法是用目标域 <b>300–500 对</b>标注数据画 PR 曲线、做 isotonic 校准后再定。我们教育域只有 60 对，页面上的概率只作粗估，所以才留灰区。</div></div>
+
+  <div class="q"><div class="qq">Q7：误合并和漏合并的代价，能量化吗？</div>
+    <div class="aa">误合并：答案永久错配，且<b>无人报错</b>（用户以为系统如此），发现时已污染大量查询。漏合并：多一个重复簇，用户仍能自己搜到，代价几乎为零。所以我们的指标是 precision 优先。</div></div>
+
+  <div class="q"><div class="qq">Q8：这套东西落地，主要成本在哪？</div>
+    <div class="aa">词表数据基本免费（注意授权：词林非商用、CC-CEDICT 需署名）。主要成本是<b>标注 300–500 对目标域数据</b>做校准，以及把踩过的坑做成回归集——我们这 12 个案例全部来自真实踩坑，比通用评测集有用得多。</div></div>
+</div>
+
+<div class="foot">依据《同类问题判断 · 意图分类与 LLM 判定 · 分享报告》改写 · 所有数字来自本地实测，可在对应脚本中复现</div>
+
+</div>
+</body>
+</html>

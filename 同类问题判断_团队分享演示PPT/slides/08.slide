@@ -1,0 +1,55 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'absolute', left: 60, top: 56, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+    <Box style={{ background: '#E0ECFA', borderRadius: 6, paddingLeft: 10, paddingRight: 10, paddingTop: 3, paddingBottom: 3 }}>
+      <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 15, fontWeight: 'bold', color: '#175EEC' }}>03</Text>
+    </Box>
+    <Text style={{ fontFamily: '思源黑体', fontSize: 15, color: '#5A6B86' }}>实验证据</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 100, fontFamily: '思源黑体', fontSize: 36, fontWeight: 'bold', color: '#12377F' }}>换个场景，AUC 掉到随机以下</Text>
+  <Box style={{ position: 'absolute', left: 60, top: 162, width: 1160, height: 1, background: '#C9DCF5' }} />
+
+  {/* 两个 KPI */}
+  <Box style={{ position: 'absolute', left: 60, top: 208, width: 1160, flexDirection: 'row', gap: 32 }}>
+    <Animation animType="fadeIn" duration={550} startType="click">
+      <Box style={{ width: 556, background: '#F5F8FE', border: '1px solid #C9DCF5', borderRadius: 12, padding: 26, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 17, fontWeight: 'bold', color: '#5A6B86' }}>LCQMC 微调模型 · 同域</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 12 }}>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 92, fontWeight: 'bold', color: '#1E8449', lineHeight: 1 }}>0.948</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 18, color: '#1E8449', paddingBottom: 12 }}>AUC · 看着很好</Text>
+        </Box>
+      </Box>
+    </Animation>
+    <Animation animType="fadeIn" duration={550} startType="click">
+      <Box style={{ width: 556, background: '#FDECEA', border: '1px solid #E8B4AE', borderRadius: 12, padding: 26, flexDirection: 'column' }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 17, fontWeight: 'bold', color: '#A8362E' }}>同一个模型 · 教育域</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 12 }}>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 92, fontWeight: 'bold', color: '#C0392B', lineHeight: 1 }}>0.469</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 18, color: '#C0392B', paddingBottom: 12 }}>AUC · 低于随机</Text>
+        </Box>
+      </Box>
+    </Animation>
+  </Box>
+
+  {/* 原因 */}
+  <Box style={{ position: 'absolute', left: 60, top: 440, width: 1160 }}>
+    <Animation animType="fadeIn" duration={600} startType="afterPrevious">
+      <Box style={{ background: '#FFFFFF', border: '1px solid #C9DCF5', borderRadius: 10, padding: 22, flexDirection: 'column', gap: 12 }}>
+        <Text style={{ fontFamily: '思源黑体', fontSize: 18, fontWeight: 'bold', color: '#12377F' }}>根因：模型学到的是"字面重叠"这个捷径</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 17, color: '#4B5566' }}>正例字面 Jaccard 重叠度</Text>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 24, color: '#1E8449', fontWeight: 'bold' }}>LCQMC 0.734</Text>
+          <Text style={{ fontFamily: '思源黑体', fontSize: 20, color: '#8FA0BC' }}>→</Text>
+          <Text style={{ fontFamily: 'Barlow Condensed', fontSize: 24, color: '#C0392B', fontWeight: 'bold' }}>教育域 0.296</Text>
+        </Box>
+      </Box>
+    </Animation>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, top: 568, width: 1160 }}>
+    <Animation animType="fadeIn" duration={550} startType="afterPrevious">
+      <Text style={{ fontFamily: '思源黑体', fontSize: 19, fontWeight: 'bold', color: '#175EEC' }}>经验：换域前先算两个数据集正例的字面重叠度，差得远，AUC 就会掉。</Text>
+    </Animation>
+  </Box>
+
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontFamily: 'Barlow Condensed', fontSize: 14, color: '#5A6B86' }}>同类问题判断 · 08 · 配对 bootstrap：差值 0.264，95%CI [0.130, 0.401]</Text>
+</Slide>
